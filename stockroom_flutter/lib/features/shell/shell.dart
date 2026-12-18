@@ -1,6 +1,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../../core/design.dart';
+import '../sales/cart_view_model.dart';
+import '../sales/sales_view.dart';
 import '../../core/states.dart';
 import 'shell_view_model.dart';
 import '../inventory/inventory_repository.dart';
@@ -32,11 +34,13 @@ class WorkspaceShell extends StatelessWidget {
   final VoidCallback signOut;
   final ProductRepository products;
   final InventoryRepository inventory;
+  final CartViewModel cart;
   const WorkspaceShell({
     super.key,
     required this.model,
     required this.products,
     required this.inventory,
+    required this.cart,
     required this.signOut,
   });
 
@@ -231,16 +235,25 @@ class WorkspaceShell extends StatelessWidget {
                           _Overview(model)
                         else if (active == Destination.inventory &&
                             member.role == 'manager')
-                          InventoryView(
-                            key: ValueKey(member.id),
-                            inventory: inventory,
-                            products: products,
-                            member: member.id,
+                          ListenableBuilder(
+                            listenable: cart,
+                            builder: (context, _) => InventoryView(
+                              key: ValueKey((member.id, cart.receipt?.id)),
+                              inventory: inventory,
+                              products: products,
+                              member: member.id,
+                            ),
                           )
+                        else if (active == Destination.sales)
+                          SalesView(cart: cart)
                         else if (active == Destination.products)
-                          ProductList(
-                            repository: products,
-                            manager: member.role == "manager",
+                          ListenableBuilder(
+                            listenable: cart,
+                            builder: (context, _) => ProductList(
+                              key: ValueKey(cart.receipt?.id),
+                              repository: products,
+                              manager: member.role == "manager",
+                            ),
                           )
                         else
                           EmptyState(

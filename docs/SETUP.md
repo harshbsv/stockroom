@@ -277,3 +277,35 @@ under .serverpod/fresh-*/pgdata and retains it. The normal restart test
 reuses .serverpod/restart/pgdata. Both exercise three server lifetimes,
 check SQL protections and replay a sale without a second deduction.
 See the [sales study guide](SALES.md).
+
+## M2.4 Flutter sales verification
+
+The M2.3 backend and migration remain unchanged. All three supplemental SQL
+scripts remain necessary after installation. Serverpod's schema comparison
+still flags the partial index and composite foreign keys. Do not automatically
+repair them. Local restart tests can warn that Insights is disabled because
+of the test service secret. Fresh-install test clusters are retained. Sales
+history uses offset pages, so concurrent writes can shift rows between pages.
+There is no read-only request-status endpoint. See [Sales](SALES.md) for
+safe retry behavior.
+
+Use the existing fictional manager and staff accounts on the isolated
+development server. From the workspace root, run the sales tests with
+`cd stockroom_flutter && flutter test --no-pub test/sales_test.dart`.
+The browser walkthrough below creates persistent transactions. Use a new
+fictional SKU if repeating it.
+
+1. As manager create a product, set its selling price to ₹29.95 and receive
+   five units in Inventory. Sign out.
+2. As staff add the product twice in Sales. Review the two-unit estimate
+   and confirm once. For a recovery check, simulate loss of the successful
+   response only in the local browser. Reload the same tab, review the
+   pending sale and retry unchanged.
+3. Check the receipt for two units and ₹59.90. Check Products for three
+   remaining units. Try a quantity above three and confirm review is blocked.
+4. After a server restart reopen the receipt. As manager check Inventory for
+   exactly one sale movement from five to three.
+
+The [Chrome captures](screenshots/m2.4/) use the retained fictional
+M24-ALDER product. No development records need to be reset for the automated
+tests.

@@ -1,3 +1,4 @@
+import 'fake_sales.dart';
 import 'dart:async';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -42,6 +43,7 @@ void main() {
     addTearDown(() => t.binding.setSurfaceSize(null));
     await t.pumpWidget(
       StockroomApp(
+        sales: fakeSales(),
         repository: auth,
         inventory: fakeInventory(stock),
         products: products,
@@ -217,6 +219,7 @@ void main() {
       final auth = FakeAuth()..changes.value = 'manager';
       await t.pumpWidget(
         StockroomApp(
+          sales: fakeSales(),
           repository: auth,
           inventory: fakeInventory(stock),
           products: products,

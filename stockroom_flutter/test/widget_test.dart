@@ -1,3 +1,4 @@
+import 'fake_sales.dart';
 import 'fake_inventory.dart';
 import 'fake_products.dart';
 import 'package:stockroom/features/shell/shell_view_model.dart';
@@ -72,6 +73,7 @@ void main() {
     final repo = FakeAuth()..failure = AuthFailure.credentials;
     await tester.pumpWidget(
       StockroomApp(
+        sales: fakeSales(),
         inventory: fakeInventory(),
         products: FakeProducts(),
         repository: repo,
@@ -135,6 +137,7 @@ void main() {
         repo.changes.value = 'restored';
         await tester.pumpWidget(
           StockroomApp(
+            sales: fakeSales(),
             inventory: fakeInventory(),
             products: FakeProducts(),
             repository: repo,
@@ -167,7 +170,7 @@ void main() {
           await tester.tap(find.widgetWithText(ListTile, 'Sales'));
         }
         await tester.pumpAndSettle();
-        expect(find.text('Coming soon'), findsOneWidget);
+        expect(find.text('New sale'), findsOneWidget);
         expect(tester.takeException(), isNull);
         repo.changes.value = null;
         await tester.pumpAndSettle();
@@ -181,6 +184,7 @@ void main() {
   testWidgets('empty form stays on sign in', (tester) async {
     await tester.pumpWidget(
       StockroomApp(
+        sales: fakeSales(),
         inventory: fakeInventory(),
         products: FakeProducts(),
         repository: FakeAuth(),
@@ -210,6 +214,7 @@ void main() {
     repo.changes.value = 'restored';
     await tester.pumpWidget(
       StockroomApp(
+        sales: fakeSales(),
         inventory: fakeInventory(),
         products: FakeProducts(),
         repository: repo,

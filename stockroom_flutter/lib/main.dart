@@ -1,6 +1,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'client.dart';
+import 'features/sales/sales_repository.dart';
+import 'features/sales/cart_view_model.dart';
 import 'features/inventory/inventory_repository.dart';
 import 'features/inventory/pending_store.dart'
     if (dart.library.js_interop) 'features/inventory/browser_store.dart'
@@ -20,6 +22,7 @@ Future<void> main() async {
   runApp(
     StockroomApp(
       repository: ServerpodAuthRepository(client),
+      sales: SalesRepository(client.sale, createPendingStore(client.host)),
       inventory: InventoryRepository(
         client.stock,
         createPendingStore(client.host),
@@ -33,10 +36,12 @@ class StockroomApp extends StatefulWidget {
   final AuthRepository repository;
   final ProductRepository products;
   final InventoryRepository inventory;
+  final SalesRepository sales;
   const StockroomApp({
     super.key,
     required this.products,
     required this.inventory,
+    required this.sales,
     required this.repository,
   });
   @override
@@ -52,7 +57,7 @@ class _StockroomAppState extends State<StockroomApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     auth = AuthViewModel(widget.repository);
-    router = _Router(auth, widget.products, widget.inventory);
+    router = _Router(auth, widget.products, widget.inventory, widget.sales);
     auth.initialize();
   }
 
@@ -96,12 +101,14 @@ class _Router extends RouterDelegate<String>
   final AuthViewModel auth;
   final ProductRepository products;
   final InventoryRepository inventory;
-  _Router(this.auth, this.products, this.inventory) {
+  final SalesRepository sales;
+  _Router(this.auth, this.products, this.inventory, this.sales) {
     auth.addListener(_sync);
   }
   @override
   var navigatorKey = GlobalKey<NavigatorState>();
   ShellViewModel? shell;
+  CartViewModel? cart;
   String pending = '/overview';
 
   void _sync() {
@@ -114,10 +121,17 @@ class _Router extends RouterDelegate<String>
       shell = null;
     }
     if (member != null) {
+      // Revalidating the same session on resume should preserve a draft.
+      if (cart?.member != member.id) {
+        cart?.dispose();
+        cart = CartViewModel(sales, products, member.id);
+      }
       shell = ShellViewModel(member)
         ..open(pending)
         ..addListener(notifyListeners);
     } else if (auth.state != AuthState.loading) {
+      cart?.dispose();
+      cart = null;
       pending = '/overview';
     }
     notifyListeners();
@@ -127,6 +141,7 @@ class _Router extends RouterDelegate<String>
   void dispose() {
     auth.removeListener(_sync);
     shell?.dispose();
+    cart?.dispose();
     super.dispose();
   }
 
@@ -156,6 +171,7 @@ class _Router extends RouterDelegate<String>
             model: shell!,
             products: products,
             inventory: inventory,
+            cart: cart!,
             signOut: auth.signOut,
           ),
           AuthState.initializing ||

@@ -89,3 +89,70 @@ Inspect the SQLSTATE and constraint name on a duplicate, roll back before
 re-reading on a fresh transaction, and preserve the fingerprint format if
 both implementations share a database. Exercise contention using independent
 pool connections and a database lock barrier.
+
+## M2.4 Flutter study guide
+
+### Five files to read first
+
+1. [cart_view_model.dart](../stockroom_flutter/lib/features/sales/cart_view_model.dart) owns one session's draft, derived estimates, validation, confirmation and recovery.
+2. [sales_repository.dart](../stockroom_flutter/lib/features/sales/sales_repository.dart) wraps the generated sale client and distinguishes domain errors, denials and uncertain outcomes.
+3. [sales_view.dart](../stockroom_flutter/lib/features/sales/sales_view.dart) connects product selection, quantity edits, confirmation and the responsive history panel.
+4. [sales_history_view_model.dart](../stockroom_flutter/lib/features/sales/sales_history_view_model.dart) translates India dates to UTC, pages the results and rejects late responses.
+5. [receipt.dart](../stockroom_flutter/lib/features/sales/receipt.dart) renders the same immutable details after checkout and when reopening a sale through SaleDetailsViewModel.
+
+### Cart and money
+
+The router owns a CartViewModel for the verified membership. Leaving Sales
+and returning preserves the draft. Sign-out or a changed membership removes
+the protected cart. Each product ID maps to one immutable row with the label,
+selling price, selected quantity and reported availability. Selecting the same
+product increments its quantity. The estimated total is derived each time
+from the sum of integer price times quantity. For example, two items at
+2,995 paise total 5,990 paise. Integer division and a padded remainder render
+₹59.90. No conversion to double is involved.
+
+The client checks 1–100,000 units, availability, 50 distinct products and
+the sale total ceiling. It displays an estimate. PostgreSQL row locks and
+the backend price checks determine what can commit.
+
+### Confirmation and network failure
+
+Review shows the actual lines and estimate. Cancel leaves the draft alone.
+Explicit confirmation freezes one UUID and the generated SaleCommand in
+JSON alongside product labels. The repository saves it before sending and
+refuses to overwrite a different outstanding command. The cart locks while
+sending. A typed business rejection keeps quantities, refreshes quotes and
+availability and requires another review. An unavailable line can be removed.
+
+A lost response may follow a commit. The locked cart offers explicit replay
+with the frozen UUID and command. This can execute a previously undelivered
+sale. A later access denial cannot establish the original result. Only a
+confirmed success clears the purchased rows. After a confirmed rejection
+the next reviewed attempt gets a fresh ID.
+
+Web uses sessionStorage scoped by origin, tab, API host and membership,
+separate from inventory operations. Only submitted, unresolved sales are
+recoverable on reload. Drafts are in memory. The saved payload contains
+product labels, IDs, quantities and quotes, with no costs or credentials.
+Same-origin scripts can read it. Closing a tab, clearing data, switching
+devices or restarting a native app can lose the pending record. Tabs do not
+coordinate. Check history and reconcile manually before re-entering a lost
+request. A storage failure prevents a new submission.
+
+### Receipts and synchronization
+
+A successful or replayed sale supplies immutable receipt details. Reopening
+a receipt calls sale.get. Both paths display stored name, SKU, units, quoted
+sale-time price, line totals, time and server total without catalog lookups.
+The post-sale product reads are separate availability checks. A failed
+availability check never turns a confirmed sale into a retry.
+
+ChangeNotifier listeners react to the new receipt ID. Sales history reloads
+its first page with active filters. Products and manager Inventory reload
+when opened, or remount if a pending sale finishes while they are visible.
+Staff have no movement-history access. Other tabs require a manual refresh.
+No sockets or background resubmission are involved.
+
+The Rust patterns above apply unchanged to this client contract. In
+particular, keep the UUID and canonical fingerprint format stable during
+a backend migration so outstanding retries can still be reconciled.

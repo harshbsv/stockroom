@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../../core/design.dart';
+import '../products/product_form_view_model.dart' show rupees;
 import '../../core/states.dart';
 import '../products/product_list_view_model.dart';
 import '../products/product_repository.dart';
@@ -9,15 +10,16 @@ Future<ProductDetails?> pickProduct(
   BuildContext context,
   ProductRepository products, {
   bool history = false,
+  bool sale = false,
 }) => showDialog<ProductDetails>(
   context: context,
-  builder: (_) => _Picker(products, history),
+  builder: (_) => _Picker(products, history, sale),
 );
 
 class _Picker extends StatefulWidget {
   final ProductRepository products;
-  final bool history;
-  const _Picker(this.products, this.history);
+  final bool history, sale;
+  const _Picker(this.products, this.history, this.sale);
   @override
   State<_Picker> createState() => _PickerState();
 }
@@ -90,7 +92,12 @@ class _PickerState extends State<_Picker> {
                             ListTile(
                               contentPadding: EdgeInsets.zero,
                               title: Text(p.name),
-                              subtitle: Text(p.sku),
+                              subtitle: Text(
+                                widget.sale
+                                    ? '${p.sku} · ₹${rupees(p.sellingPriceMinor)}'
+                                    : p.sku,
+                              ),
+                              enabled: !widget.sale || p.onHand > 0,
                               trailing: Text('${p.onHand} units'),
                               onTap: () => Navigator.pop(context, p),
                             ),
