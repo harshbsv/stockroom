@@ -1,0 +1,7 @@
+class: LowStockProduct
+fields:
+  id: int
+  name: String
+  sku: String
+  onHand: int
+  reorderThreshold: int

@@ -32,6 +32,7 @@ import 'package:stockroom_server/src/generated/stock/receipt_command.dart'
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../catalog/product_endpoint.dart' as _i1mmzh3f;
+import '../dashboard/dashboard_endpoint.dart' as _izwoh05q;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../sales/sale_endpoint.dart' as _ix66b8hl;
 import '../session/session_endpoint.dart' as _i1tblwjg;
@@ -66,6 +67,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'product',
+          null,
+        ),
+      'dashboard': _izwoh05q.DashboardEndpoint()
+        ..initialize(
+          server,
+          'dashboard',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -521,6 +528,22 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['id'],
                   ),
+        ),
+      },
+    );
+    connectors['dashboard'] = _is.EndpointConnector(
+      name: 'dashboard',
+      endpoint: endpoints['dashboard']!,
+      methodConnectors: {
+        'summary': _is.MethodConnector(
+          name: 'summary',
+          params: {},
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['dashboard'] as _izwoh05q.DashboardEndpoint)
+                  .summary(session),
         ),
       },
     );

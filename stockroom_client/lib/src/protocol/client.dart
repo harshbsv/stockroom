@@ -25,6 +25,8 @@ import 'package:stockroom_client/src/protocol/catalog/product_input.dart'
     as _i01o3lcv;
 import 'package:stockroom_client/src/protocol/catalog/product_page.dart'
     as _i2w09823;
+import 'package:stockroom_client/src/protocol/dashboard/dashboard_summary.dart'
+    as _i468wute;
 import 'package:stockroom_client/src/protocol/greetings/greeting.dart'
     as _iedjosuv;
 import 'package:stockroom_client/src/protocol/sales/sale_command.dart'
@@ -441,6 +443,21 @@ class EndpointProduct extends _isc.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointDashboard extends _isc.EndpointRef {
+  EndpointDashboard(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'dashboard';
+
+  _ida.Future<_i468wute.DashboardSummary> summary() =>
+      caller.callServerEndpoint<_i468wute.DashboardSummary>(
+        'dashboard',
+        'summary',
+        {},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -578,6 +595,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointProduct product = EndpointProduct(this);
 
+  late final EndpointDashboard dashboard = EndpointDashboard(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final EndpointSale sale = EndpointSale(this);
@@ -593,6 +612,7 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'product': product,
+    'dashboard': dashboard,
     'greeting': greeting,
     'sale': sale,
     'session': session,

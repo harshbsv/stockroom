@@ -1,0 +1,8 @@
+class: DashboardSummary
+fields:
+  businessDate: String
+  todaySaleCount: int
+  lowStockCount: int
+  lowStockProducts: List<LowStockProduct>
+  recentSales: List<SaleSummary>
+  finances: DashboardFinances?

@@ -21,6 +21,11 @@ import 'catalog/product_details.dart' as _iyzr4vr9;
 import 'catalog/product_error.dart' as _i5dqoqhc;
 import 'catalog/product_input.dart' as _i5nkar4i;
 import 'catalog/product_page.dart' as _ifn227yg;
+import 'dashboard/daily_revenue.dart' as _i5g9cswm;
+import 'dashboard/dashboard_error.dart' as _i0xl213i;
+import 'dashboard/dashboard_finances.dart' as _ixu1j9sg;
+import 'dashboard/dashboard_summary.dart' as _i3wz8gxu;
+import 'dashboard/low_stock_product.dart' as _ieenwgit;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership_role.dart' as _iur1rrwm;
 import 'sales/cart_line_input.dart' as _iz4ubkvd;
@@ -45,6 +50,11 @@ export 'catalog/product_details.dart';
 export 'catalog/product_error.dart';
 export 'catalog/product_input.dart';
 export 'catalog/product_page.dart';
+export 'dashboard/daily_revenue.dart';
+export 'dashboard/dashboard_error.dart';
+export 'dashboard/dashboard_finances.dart';
+export 'dashboard/dashboard_summary.dart';
+export 'dashboard/low_stock_product.dart';
 export 'greetings/greeting.dart';
 export 'membership_role.dart';
 export 'sales/cart_line_input.dart';
@@ -84,6 +94,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i5dqoqhc.ProductError>,
           _isc.getType<_i5nkar4i.ProductInput>,
           _isc.getType<_ifn227yg.ProductPage>,
+          _isc.getType<_i5g9cswm.DailyRevenue>,
+          _isc.getType<_i0xl213i.DashboardError>,
+          _isc.getType<_ixu1j9sg.DashboardFinances>,
+          _isc.getType<_i3wz8gxu.DashboardSummary>,
+          _isc.getType<_ieenwgit.LowStockProduct>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_iur1rrwm.MembershipRole>,
           _isc.getType<_iz4ubkvd.CartLineInput>,
@@ -108,6 +123,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_i5dqoqhc.ProductError?>,
           _isc.getType<_i5nkar4i.ProductInput?>,
           _isc.getType<_ifn227yg.ProductPage?>,
+          _isc.getType<_i5g9cswm.DailyRevenue?>,
+          _isc.getType<_i0xl213i.DashboardError?>,
+          _isc.getType<_ixu1j9sg.DashboardFinances?>,
+          _isc.getType<_i3wz8gxu.DashboardSummary?>,
+          _isc.getType<_ieenwgit.LowStockProduct?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_iur1rrwm.MembershipRole?>,
           _isc.getType<_iz4ubkvd.CartLineInput?>,
@@ -128,9 +148,11 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iu65y5ng.ReceiptCommand?>,
           _isc.getType<_i46ztnyk.StockError?>,
           _isc.getType<List<_iyzr4vr9.ProductDetails>>,
+          _isc.getType<List<_i5g9cswm.DailyRevenue>>,
+          _isc.getType<List<_ieenwgit.LowStockProduct>>,
+          _isc.getType<List<_ijc92h1g.SaleSummary>>,
           _isc.getType<List<_iz4ubkvd.CartLineInput>>,
           _isc.getType<List<_ikzxpo5y.SaleLineDetails>>,
-          _isc.getType<List<_ijc92h1g.SaleSummary>>,
           _isc.getType<List<_i27mxcok.MovementResult>>,
         ],
         modules: const [
@@ -143,6 +165,11 @@ class Protocol extends _isc.SerializationManager
           'ProductError',
           'ProductInput',
           'ProductPage',
+          'DailyRevenue',
+          'DashboardError',
+          'DashboardFinances',
+          'DashboardSummary',
+          'LowStockProduct',
           'Greeting',
           'MembershipRole',
           'CartLineInput',
@@ -203,6 +230,21 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _ifn227yg.ProductPage) {
       return _ifn227yg.ProductPage.fromJson(data) as T;
+    }
+    if (t == _i5g9cswm.DailyRevenue) {
+      return _i5g9cswm.DailyRevenue.fromJson(data) as T;
+    }
+    if (t == _i0xl213i.DashboardError) {
+      return _i0xl213i.DashboardError.fromJson(data) as T;
+    }
+    if (t == _ixu1j9sg.DashboardFinances) {
+      return _ixu1j9sg.DashboardFinances.fromJson(data) as T;
+    }
+    if (t == _i3wz8gxu.DashboardSummary) {
+      return _i3wz8gxu.DashboardSummary.fromJson(data) as T;
+    }
+    if (t == _ieenwgit.LowStockProduct) {
+      return _ieenwgit.LowStockProduct.fromJson(data) as T;
     }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
@@ -278,6 +320,25 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_ifn227yg.ProductPage?>()) {
       return (data != null ? _ifn227yg.ProductPage.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_i5g9cswm.DailyRevenue?>()) {
+      return (data != null ? _i5g9cswm.DailyRevenue.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i0xl213i.DashboardError?>()) {
+      return (data != null ? _i0xl213i.DashboardError.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ixu1j9sg.DashboardFinances?>()) {
+      return (data != null ? _ixu1j9sg.DashboardFinances.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i3wz8gxu.DashboardSummary?>()) {
+      return (data != null ? _i3wz8gxu.DashboardSummary.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ieenwgit.LowStockProduct?>()) {
+      return (data != null ? _ieenwgit.LowStockProduct.fromJson(data) : null)
+          as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
@@ -349,6 +410,24 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_i5g9cswm.DailyRevenue>) {
+      return (data as List)
+              .map((e) => deserialize<_i5g9cswm.DailyRevenue>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ieenwgit.LowStockProduct>) {
+      return (data as List)
+              .map((e) => deserialize<_ieenwgit.LowStockProduct>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ijc92h1g.SaleSummary>) {
+      return (data as List)
+              .map((e) => deserialize<_ijc92h1g.SaleSummary>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_iz4ubkvd.CartLineInput>) {
       return (data as List)
               .map((e) => deserialize<_iz4ubkvd.CartLineInput>(e))
@@ -358,12 +437,6 @@ class Protocol extends _isc.SerializationManager
     if (t == List<_ikzxpo5y.SaleLineDetails>) {
       return (data as List)
               .map((e) => deserialize<_ikzxpo5y.SaleLineDetails>(e))
-              .toList()
-          as T;
-    }
-    if (t == List<_ijc92h1g.SaleSummary>) {
-      return (data as List)
-              .map((e) => deserialize<_ijc92h1g.SaleSummary>(e))
               .toList()
           as T;
     }
@@ -393,6 +466,11 @@ class Protocol extends _isc.SerializationManager
       _i5dqoqhc.ProductError => 'ProductError',
       _i5nkar4i.ProductInput => 'ProductInput',
       _ifn227yg.ProductPage => 'ProductPage',
+      _i5g9cswm.DailyRevenue => 'DailyRevenue',
+      _i0xl213i.DashboardError => 'DashboardError',
+      _ixu1j9sg.DashboardFinances => 'DashboardFinances',
+      _i3wz8gxu.DashboardSummary => 'DashboardSummary',
+      _ieenwgit.LowStockProduct => 'LowStockProduct',
       _izw8z7ou.Greeting => 'Greeting',
       _iur1rrwm.MembershipRole => 'MembershipRole',
       _iz4ubkvd.CartLineInput => 'CartLineInput',
@@ -436,6 +514,16 @@ class Protocol extends _isc.SerializationManager
         return 'ProductInput';
       case _ifn227yg.ProductPage():
         return 'ProductPage';
+      case _i5g9cswm.DailyRevenue():
+        return 'DailyRevenue';
+      case _i0xl213i.DashboardError():
+        return 'DashboardError';
+      case _ixu1j9sg.DashboardFinances():
+        return 'DashboardFinances';
+      case _i3wz8gxu.DashboardSummary():
+        return 'DashboardSummary';
+      case _ieenwgit.LowStockProduct():
+        return 'LowStockProduct';
       case _izw8z7ou.Greeting():
         return 'Greeting';
       case _iur1rrwm.MembershipRole():
@@ -510,6 +598,21 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'ProductPage') {
       return deserialize<_ifn227yg.ProductPage>(data['data']);
+    }
+    if (dataClassName == 'DailyRevenue') {
+      return deserialize<_i5g9cswm.DailyRevenue>(data['data']);
+    }
+    if (dataClassName == 'DashboardError') {
+      return deserialize<_i0xl213i.DashboardError>(data['data']);
+    }
+    if (dataClassName == 'DashboardFinances') {
+      return deserialize<_ixu1j9sg.DashboardFinances>(data['data']);
+    }
+    if (dataClassName == 'DashboardSummary') {
+      return deserialize<_i3wz8gxu.DashboardSummary>(data['data']);
+    }
+    if (dataClassName == 'LowStockProduct') {
+      return deserialize<_ieenwgit.LowStockProduct>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);

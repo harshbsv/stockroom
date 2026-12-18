@@ -7,7 +7,7 @@ These are proposed logical names and DTO shapes, not generated Dart signatures. 
 | Endpoint method | Input | Output | Permission |
 | --- | --- | --- | --- |
 | session.me | none | SessionContext (memberId, workspace display, role, currency, timeZone) | any active member |
-| dashboard.summary | optional as-of local date (prefer server today) | DashboardSummary (sales, low-stock, recent sales, optional manager-only inventory value) | members |
+| dashboard.summary | none (server today) | DashboardSummary with manager-only finances | active members |
 | product.list | query, archived, lowStockOnly, category, offset, limit | ProductPage<Row>, total/hasMore | members |
 | product.get | productId | ProductDetails | members |
 | stock.history | productId?, date interval?, offset, limit | MovementPage | manager |
@@ -90,3 +90,31 @@ contains productId, skuSnapshot, productNameSnapshot, quantity, unitPriceMinor
 and lineTotalMinor. The server keeps request keys, fingerprints, actor IDs
 and costs private. SaleError identifies business errors. Session and
 membership failures use the existing authentication and AccessDenied paths.
+
+## M3.1 dashboard.summary
+
+Call `client.dashboard.summary()` after authentication. The server resolves
+one active membership. The caller cannot choose a workspace, role or clock.
+
+| DashboardSummary field | Meaning |
+| --- | --- |
+| businessDate | Server's current Asia/Kolkata date, YYYY-MM-DD |
+| todaySaleCount | Number of committed sales for that day |
+| lowStockCount | All active products with onHand at or below reorderThreshold |
+| lowStockProducts | First five matching products by name then ID, ascending. Only id, name, sku, onHand and reorderThreshold |
+| recentSales | Latest five committed SaleSummary records across all dates by soldAt then ID, descending |
+| finances | DashboardFinances for managers only. Omitted on the staff wire response |
+
+Both roles already have sale.list permission, including each individual
+receipt total. Staff get no aggregate money, cost, valuation or trend.
+Managers receive todayRevenueMinor, inventoryValueMinor and revenueTrend.
+The trend has seven DailyRevenue entries ordered oldest to newest through
+businessDate. Each has businessDate and revenueMinor. Missing days use "0".
+All three aggregate monetary fields are **unsigned decimal strings of integer
+INR paise**, including small values. Parse with BigInt.parse, never double.
+Existing SaleSummary.totalMinor remains an integer under the single-sale limit.
+
+Business days use inclusive local midnight and exclusive next midnight.
+Inventory metrics describe current active products. Authentication and
+AccessDenied errors follow the existing session contracts. DashboardError
+with code overflow prevents returning unsafe numeric identifiers or counts.

@@ -27,6 +27,8 @@ import 'package:stockroom_server/src/generated/catalog/product_input.dart'
     as _ikjqe8kv;
 import 'package:stockroom_server/src/generated/catalog/product_page.dart'
     as _iln716a5;
+import 'package:stockroom_server/src/generated/dashboard/dashboard_summary.dart'
+    as _iis06ukl;
 import 'package:stockroom_server/src/generated/greetings/greeting.dart'
     as _ijcqfjq8;
 import 'package:stockroom_server/src/generated/sales/sale_command.dart'
@@ -188,6 +190,8 @@ class TestEndpoints {
 
   late final _ProductEndpoint product;
 
+  late final _DashboardEndpoint dashboard;
+
   late final _GreetingEndpoint greeting;
 
   late final _SaleEndpoint sale;
@@ -213,6 +217,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     product = _ProductEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    dashboard = _DashboardEndpoint(
       endpoints,
       serializationManager,
     );
@@ -859,6 +867,47 @@ class _ProductEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_iqy03elw.ProductDetails>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _DashboardEndpoint {
+  _DashboardEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_iis06ukl.DashboardSummary> summary(
+    _ist.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'dashboard',
+            method: 'summary',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'dashboard',
+          methodName: 'summary',
+          parameters: _ist.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_iis06ukl.DashboardSummary>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

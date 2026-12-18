@@ -309,3 +309,24 @@ fictional SKU if repeating it.
 The [Chrome captures](screenshots/m2.4/) use the retained fictional
 M24-ALDER product. No development records need to be reset for the automated
 tests.
+
+## M3.1 dashboard backend
+
+The dashboard adds only an endpoint and transport models. Run
+`dart test test/integration/dashboard_endpoint_test.dart -r expanded` from
+stockroom_server. The fixtures use isolated PostgreSQL and all three SQL
+extensions. The existing schema verifier differences and test Insights
+warning described above remain expected. Do not repair away the supplemental
+protections or delete retained test clusters. No dashboard migration or
+development seed is required. See the [dashboard guide](DASHBOARD.md).
+
+### M2.4 recovery and verification limits
+
+Submitted sales use a membership-scoped same-tab journal. Reloading the
+same tab can restore a pending sale. Drafts and native recovery are in
+memory. Clearing storage, closing the tab or moving devices can lose the
+request. Tabs do not coordinate. Check history before re-entering a lost
+request. M2.4 verification used automated headless Chrome and local tests.
+Physical-device interaction and remote CI were not verified. The oversized
+browser cart was blocked locally. Server rejection was verified separately
+by integration tests.

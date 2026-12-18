@@ -1,0 +1,4 @@
+class: DailyRevenue
+fields:
+  businessDate: String
+  revenueMinor: String

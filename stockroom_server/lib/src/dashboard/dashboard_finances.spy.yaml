@@ -1,0 +1,6 @@
+### Exact integer paise encoded in base 10 for web clients.
+class: DashboardFinances
+fields:
+  todayRevenueMinor: String
+  inventoryValueMinor: String
+  revenueTrend: List<DailyRevenue>

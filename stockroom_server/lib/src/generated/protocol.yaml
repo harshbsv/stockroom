@@ -19,6 +19,8 @@ product:
   - create:
   - update:
   - archive:
+dashboard:
+  - summary:
 greeting:
   - hello:
 sale:
