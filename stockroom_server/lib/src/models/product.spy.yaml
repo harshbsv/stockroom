@@ -6,6 +6,7 @@ fields:
   sku: String
   name: String
   description: String?
+  category: ProductCategory?
   unitCostMinor: int
   sellingPriceMinor: int
   onHand: int, default=0

@@ -1,0 +1,9 @@
+class: ProductInput
+fields:
+  sku: String
+  name: String
+  description: String?
+  category: ProductCategory?
+  unitCostMinor: int
+  sellingPriceMinor: int
+  reorderThreshold: int

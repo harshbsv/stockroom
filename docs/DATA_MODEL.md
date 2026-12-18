@@ -24,7 +24,7 @@ Each business object belongs to a workspace even where association through a par
 - index on authUserId for session lookup.
 
 ### Product
-- id, workspaceId FK, sku (uppercase normalized, 1–40 characters), name (1–120), optional description (max 500), unitCostMinor, sellingPriceMinor, onHand, reorderThreshold, isActive, createdAt UTC, updatedAt UTC.
+- id, workspaceId FK, sku (uppercase normalized, 1–40 characters), name (1–120), optional description (max 500), optional category (stationery, kitchen, home or accessories), unitCostMinor, sellingPriceMinor, onHand, reorderThreshold, isActive, createdAt UTC, updatedAt UTC.
 - unique workspaceId + sku (including archived records). Use normalized SKU, constrain characters (A–Z, 0–9, hyphen, underscore, period).
 - onHand >= 0; threshold >= 0; prices >= 0. On hand is server-managed, never a product create/update input.
 - index for workspace + status + name + id; SKU index provides SKU lookup. Add search index only after measuring need.

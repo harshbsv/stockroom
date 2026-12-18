@@ -17,16 +17,7 @@ Future<void> provisionDevelopmentAccounts(Serverpod pod) async {
       jsonDecode(await request.readAsString()) as Map<String, dynamic>;
   const name = 'Cedar & Finch Supply';
   await pod.withSession((session) async {
-    final db = await session.db.unsafeSimpleQuery(
-      'SELECT current_database(), current_setting(\'data_directory\')',
-    );
-    if (db.single[0] != 'stockroom' ||
-        db.single[1] !=
-            Directory(
-              '.serverpod/development/pgdata',
-            ).resolveSymbolicLinksSync()) {
-      throw StateError('Provisioning requires the local development database.');
-    }
+    await requireLocalDatabase(session);
     await session.db.transaction((tx) async {
       final existing = await Workspace.db.find(
         session,
@@ -91,4 +82,17 @@ Future<void> provisionDevelopmentAccounts(Serverpod pod) async {
     });
   }, enableLogging: false);
   await request.delete();
+}
+
+Future<void> requireLocalDatabase(Session session) async {
+  final db = await session.db.unsafeSimpleQuery(
+    'SELECT current_database(), current_setting(\'data_directory\')',
+  );
+  if (db.single[0] != 'stockroom' ||
+      db.single[1] !=
+          Directory(
+            '.serverpod/development/pgdata',
+          ).resolveSymbolicLinksSync()) {
+    throw StateError('Provisioning requires the local development database.');
+  }
 }

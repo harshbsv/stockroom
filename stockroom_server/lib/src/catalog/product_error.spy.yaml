@@ -1,0 +1,4 @@
+exception: ProductError
+fields:
+  code: String
+  message: String

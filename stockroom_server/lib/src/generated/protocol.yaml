@@ -13,6 +13,12 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
+product:
+  - list:
+  - get:
+  - create:
+  - update:
+  - archive:
 greeting:
   - hello:
 session:

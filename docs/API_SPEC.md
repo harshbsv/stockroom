@@ -8,7 +8,7 @@ These are proposed logical names and DTO shapes, not generated Dart signatures. 
 | --- | --- | --- | --- |
 | session.me | none | SessionContext (memberId, workspace display, role, currency, timeZone) | any active member |
 | dashboard.summary | optional as-of local date (prefer server today) | DashboardSummary (sales, low-stock, recent sales, optional manager-only inventory value) | members |
-| product.list | query, status, lowStockOnly, offset, limit | ProductPage<Row>, total/hasMore | members |
+| product.list | query, archived, lowStockOnly, category, offset, limit | ProductPage<Row>, total/hasMore | members |
 | product.get | productId | ProductDetails | members |
 | stock.history | productId?, date interval?, offset, limit | MovementPage | manager |
 | sale.list | date interval?, offset, limit | SalePage | members |
@@ -21,7 +21,7 @@ DTO projections ensure staff never receive unit cost, inventory value or private
 ## Write calls
 
 ### product.create(input)
-Manager only. Input: sku, name, description?, sellingPriceMinor, unitCostMinor, reorderThreshold. Create at onHand=0, active. Return safe product details. Normalize/check SKU. Duplicate SKU → conflict.
+Manager only. Input: sku, name, description?, category?, sellingPriceMinor, unitCostMinor, reorderThreshold. Create at onHand=0, active. Return safe product details. Normalize/check SKU. Duplicate SKU → conflict.
 
 ### product.update(id, input)
 Manager only. Input same editable fields, no onHand. Apply inside a transaction using a scoped lock or atomic conditional update so concurrent stock changes are not overwritten. Do not hard-delete product or allow price edit to change past sales.

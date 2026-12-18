@@ -188,3 +188,23 @@ For each future protected operation require login, resolve Authorization
 again, require managerOnly where appropriate and include the resolved
 workspaceId in database predicates. Use the operation's transaction for
 authorization when performing transactional writes.
+
+## M1.4 product catalog
+
+The generated migration `20261218105246619-product_category` adds a nullable
+category to the existing product table. On fresh databases, also run the
+M1.1 SQL extension as documented above. No new SQL extension is needed.
+
+After provisioning the development workspace, from stockroom_server run
+`touch .dart_tool/seed-products` and hot-restart the server (or start the
+runner if stopped). The request is consumed after a successful transaction.
+The seed requires development mode and the local embedded PostgreSQL data
+directory, and targets Cedar & Finch Supply. It inserts missing demo SKUs
+across four categories, leaving existing rows and archived SKUs alone.
+The SKU is the seed key. Renaming a seeded SKU makes the original eligible
+for insertion on a subsequent explicit seed. No stock movements are created.
+
+The Products screen uses ten rows per page. Low stock includes active
+products with zero on hand. All seeded products start out of stock.
+Managers can add products and use the row menu to edit or archive.
+Archived SKUs remain reserved. Staff receive selling prices only.

@@ -17,6 +17,14 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'package:stockroom_client/src/protocol/catalog/product_category.dart'
+    as _ijtsbw03;
+import 'package:stockroom_client/src/protocol/catalog/product_details.dart'
+    as _i0k5vvgz;
+import 'package:stockroom_client/src/protocol/catalog/product_input.dart'
+    as _i01o3lcv;
+import 'package:stockroom_client/src/protocol/catalog/product_page.dart'
+    as _i2w09823;
 import 'package:stockroom_client/src/protocol/greetings/greeting.dart'
     as _iedjosuv;
 import 'package:stockroom_client/src/protocol/session/session_context.dart'
@@ -354,6 +362,67 @@ class EndpointJwtRefresh extends _iacc.EndpointRefreshJwtTokens {
       );
 }
 
+/// {@category Endpoint}
+class EndpointProduct extends _isc.EndpointRef {
+  EndpointProduct(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'product';
+
+  _ida.Future<_i2w09823.ProductPage> list({
+    required String query,
+    required bool archived,
+    required bool lowStockOnly,
+    _ijtsbw03.ProductCategory? category,
+    required int offset,
+    required int limit,
+  }) => caller.callServerEndpoint<_i2w09823.ProductPage>(
+    'product',
+    'list',
+    {
+      'query': query,
+      'archived': archived,
+      'lowStockOnly': lowStockOnly,
+      'category': category,
+      'offset': offset,
+      'limit': limit,
+    },
+  );
+
+  _ida.Future<_i0k5vvgz.ProductDetails> get(int id) =>
+      caller.callServerEndpoint<_i0k5vvgz.ProductDetails>(
+        'product',
+        'get',
+        {'id': id},
+      );
+
+  _ida.Future<_i0k5vvgz.ProductDetails> create(_i01o3lcv.ProductInput input) =>
+      caller.callServerEndpoint<_i0k5vvgz.ProductDetails>(
+        'product',
+        'create',
+        {'input': input},
+      );
+
+  _ida.Future<_i0k5vvgz.ProductDetails> update(
+    int id,
+    _i01o3lcv.ProductInput input,
+  ) => caller.callServerEndpoint<_i0k5vvgz.ProductDetails>(
+    'product',
+    'update',
+    {
+      'id': id,
+      'input': input,
+    },
+  );
+
+  _ida.Future<_i0k5vvgz.ProductDetails> archive(int id) =>
+      caller.callServerEndpoint<_i0k5vvgz.ProductDetails>(
+        'product',
+        'archive',
+        {'id': id},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -429,6 +498,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointJwtRefresh jwtRefresh = EndpointJwtRefresh(this);
 
+  late final EndpointProduct product = EndpointProduct(this);
+
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
   late final EndpointSession session = EndpointSession(this);
@@ -439,6 +510,7 @@ class Client extends _isc.ServerpodClientShared {
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'product': product,
     'greeting': greeting,
     'session': session,
   };

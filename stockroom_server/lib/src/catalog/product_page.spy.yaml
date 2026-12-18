@@ -1,0 +1,4 @@
+class: ProductPage
+fields:
+  items: List<ProductDetails>
+  total: int

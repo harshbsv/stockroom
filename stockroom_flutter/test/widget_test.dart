@@ -1,3 +1,4 @@
+import 'fake_products.dart';
 import 'package:stockroom/features/shell/shell_view_model.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
@@ -68,7 +69,9 @@ void main() {
     tester,
   ) async {
     final repo = FakeAuth()..failure = AuthFailure.credentials;
-    await tester.pumpWidget(StockroomApp(repository: repo));
+    await tester.pumpWidget(
+      StockroomApp(products: FakeProducts(), repository: repo),
+    );
     await tester.pumpAndSettle();
     Future<void> tap(String text) async {
       await tester.tap(find.text(text));
@@ -125,7 +128,9 @@ void main() {
         addTearDown(tester.view.reset);
         final repo = FakeAuth()..role = role;
         repo.changes.value = 'restored';
-        await tester.pumpWidget(StockroomApp(repository: repo));
+        await tester.pumpWidget(
+          StockroomApp(products: FakeProducts(), repository: repo),
+        );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         expect(
@@ -165,7 +170,9 @@ void main() {
   }
 
   testWidgets('empty form stays on sign in', (tester) async {
-    await tester.pumpWidget(StockroomApp(repository: FakeAuth()));
+    await tester.pumpWidget(
+      StockroomApp(products: FakeProducts(), repository: FakeAuth()),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign in'));
     await tester.pumpAndSettle();
@@ -188,7 +195,9 @@ void main() {
   testWidgets('expiry closes an open account menu', (tester) async {
     final repo = FakeAuth();
     repo.changes.value = 'restored';
-    await tester.pumpWidget(StockroomApp(repository: repo));
+    await tester.pumpWidget(
+      StockroomApp(products: FakeProducts(), repository: repo),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Account menu'));
     await tester.pumpAndSettle();

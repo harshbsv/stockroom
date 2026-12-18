@@ -1,0 +1,12 @@
+class: ProductDetails
+fields:
+  id: int
+  sku: String
+  name: String
+  description: String?
+  category: ProductCategory?
+  unitCostMinor: int?
+  sellingPriceMinor: int
+  reorderThreshold: int
+  onHand: int
+  isActive: bool

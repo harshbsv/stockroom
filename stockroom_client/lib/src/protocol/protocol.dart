@@ -16,10 +16,20 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
+import 'catalog/product_category.dart' as _imfzopnj;
+import 'catalog/product_details.dart' as _iyzr4vr9;
+import 'catalog/product_error.dart' as _i5dqoqhc;
+import 'catalog/product_input.dart' as _i5nkar4i;
+import 'catalog/product_page.dart' as _ifn227yg;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership_role.dart' as _iur1rrwm;
 import 'session/access_denied.dart' as _im82x1wp;
 import 'session/session_context.dart' as _ilkhvn4y;
+export 'catalog/product_category.dart';
+export 'catalog/product_details.dart';
+export 'catalog/product_error.dart';
+export 'catalog/product_input.dart';
+export 'catalog/product_page.dart';
 export 'greetings/greeting.dart';
 export 'membership_role.dart';
 export 'session/access_denied.dart';
@@ -39,20 +49,36 @@ class Protocol extends _isc.SerializationManager
       _isc.ProtocolDeserialization.cached(
         this,
         types: const [
+          _isc.getType<_imfzopnj.ProductCategory>,
+          _isc.getType<_iyzr4vr9.ProductDetails>,
+          _isc.getType<_i5dqoqhc.ProductError>,
+          _isc.getType<_i5nkar4i.ProductInput>,
+          _isc.getType<_ifn227yg.ProductPage>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_iur1rrwm.MembershipRole>,
           _isc.getType<_im82x1wp.AccessDenied>,
           _isc.getType<_ilkhvn4y.SessionContext>,
+          _isc.getType<_imfzopnj.ProductCategory?>,
+          _isc.getType<_iyzr4vr9.ProductDetails?>,
+          _isc.getType<_i5dqoqhc.ProductError?>,
+          _isc.getType<_i5nkar4i.ProductInput?>,
+          _isc.getType<_ifn227yg.ProductPage?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_iur1rrwm.MembershipRole?>,
           _isc.getType<_im82x1wp.AccessDenied?>,
           _isc.getType<_ilkhvn4y.SessionContext?>,
+          _isc.getType<List<_iyzr4vr9.ProductDetails>>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
         classNames: const [
+          'ProductCategory',
+          'ProductDetails',
+          'ProductError',
+          'ProductInput',
+          'ProductPage',
           'Greeting',
           'MembershipRole',
           'AccessDenied',
@@ -84,6 +110,21 @@ class Protocol extends _isc.SerializationManager
       }
     }
 
+    if (t == _imfzopnj.ProductCategory) {
+      return _imfzopnj.ProductCategory.fromJson(data) as T;
+    }
+    if (t == _iyzr4vr9.ProductDetails) {
+      return _iyzr4vr9.ProductDetails.fromJson(data) as T;
+    }
+    if (t == _i5dqoqhc.ProductError) {
+      return _i5dqoqhc.ProductError.fromJson(data) as T;
+    }
+    if (t == _i5nkar4i.ProductInput) {
+      return _i5nkar4i.ProductInput.fromJson(data) as T;
+    }
+    if (t == _ifn227yg.ProductPage) {
+      return _ifn227yg.ProductPage.fromJson(data) as T;
+    }
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
@@ -95,6 +136,23 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _ilkhvn4y.SessionContext) {
       return _ilkhvn4y.SessionContext.fromJson(data) as T;
+    }
+    if (t == _isc.getType<_imfzopnj.ProductCategory?>()) {
+      return (data != null ? _imfzopnj.ProductCategory.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iyzr4vr9.ProductDetails?>()) {
+      return (data != null ? _iyzr4vr9.ProductDetails.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i5dqoqhc.ProductError?>()) {
+      return (data != null ? _i5dqoqhc.ProductError.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i5nkar4i.ProductInput?>()) {
+      return (data != null ? _i5nkar4i.ProductInput.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ifn227yg.ProductPage?>()) {
+      return (data != null ? _ifn227yg.ProductPage.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
@@ -108,6 +166,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_ilkhvn4y.SessionContext?>()) {
       return (data != null ? _ilkhvn4y.SessionContext.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_iyzr4vr9.ProductDetails>) {
+      return (data as List)
+              .map((e) => deserialize<_iyzr4vr9.ProductDetails>(e))
+              .toList()
           as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
@@ -125,6 +189,11 @@ class Protocol extends _isc.SerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _imfzopnj.ProductCategory => 'ProductCategory',
+      _iyzr4vr9.ProductDetails => 'ProductDetails',
+      _i5dqoqhc.ProductError => 'ProductError',
+      _i5nkar4i.ProductInput => 'ProductInput',
+      _ifn227yg.ProductPage => 'ProductPage',
       _izw8z7ou.Greeting => 'Greeting',
       _iur1rrwm.MembershipRole => 'MembershipRole',
       _im82x1wp.AccessDenied => 'AccessDenied',
@@ -143,6 +212,16 @@ class Protocol extends _isc.SerializationManager
     }
 
     switch (data) {
+      case _imfzopnj.ProductCategory():
+        return 'ProductCategory';
+      case _iyzr4vr9.ProductDetails():
+        return 'ProductDetails';
+      case _i5dqoqhc.ProductError():
+        return 'ProductError';
+      case _i5nkar4i.ProductInput():
+        return 'ProductInput';
+      case _ifn227yg.ProductPage():
+        return 'ProductPage';
       case _izw8z7ou.Greeting():
         return 'Greeting';
       case _iur1rrwm.MembershipRole():
@@ -172,6 +251,21 @@ class Protocol extends _isc.SerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'ProductCategory') {
+      return deserialize<_imfzopnj.ProductCategory>(data['data']);
+    }
+    if (dataClassName == 'ProductDetails') {
+      return deserialize<_iyzr4vr9.ProductDetails>(data['data']);
+    }
+    if (dataClassName == 'ProductError') {
+      return deserialize<_i5dqoqhc.ProductError>(data['data']);
+    }
+    if (dataClassName == 'ProductInput') {
+      return deserialize<_i5nkar4i.ProductInput>(data['data']);
+    }
+    if (dataClassName == 'ProductPage') {
+      return deserialize<_ifn227yg.ProductPage>(data['data']);
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);

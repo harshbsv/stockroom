@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/design.dart';
 import '../../core/states.dart';
 import 'shell_view_model.dart';
+import '../products/product_repository.dart';
+import '../products/product_list.dart';
 
 extension on Destination {
   IconData get icon => switch (this) {
@@ -26,7 +28,13 @@ extension on Destination {
 class WorkspaceShell extends StatelessWidget {
   final ShellViewModel model;
   final VoidCallback signOut;
-  const WorkspaceShell({super.key, required this.model, required this.signOut});
+  final ProductRepository products;
+  const WorkspaceShell({
+    super.key,
+    required this.model,
+    required this.products,
+    required this.signOut,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -217,6 +225,11 @@ class WorkspaceShell extends StatelessWidget {
                         const SizedBox(height: Design.xl),
                         if (active == Destination.overview)
                           _Overview(model)
+                        else if (active == Destination.products)
+                          ProductList(
+                            repository: products,
+                            manager: member.role == "manager",
+                          )
                         else
                           EmptyState(
                             icon: active.icon,
@@ -273,7 +286,7 @@ class _Overview extends StatelessWidget {
                         ),
                         const SizedBox(height: Design.sm),
                         const Text(
-                          'Explore your workspace. Catalog and sales tools are still in development.',
+                          'Browse your product catalog and check current stock levels.',
                         ),
                       ],
                     ),

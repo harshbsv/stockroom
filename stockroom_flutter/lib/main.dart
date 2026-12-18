@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'client.dart';
+import 'features/products/product_repository.dart';
 import 'core/design.dart';
 import 'core/states.dart';
 import 'features/session/auth_repository.dart';
@@ -12,12 +13,22 @@ import 'screens/sign_in_screen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final client = await createClient();
-  runApp(StockroomApp(repository: ServerpodAuthRepository(client)));
+  runApp(
+    StockroomApp(
+      repository: ServerpodAuthRepository(client),
+      products: ServerpodProductRepository(client),
+    ),
+  );
 }
 
 class StockroomApp extends StatefulWidget {
   final AuthRepository repository;
-  const StockroomApp({super.key, required this.repository});
+  final ProductRepository products;
+  const StockroomApp({
+    super.key,
+    required this.products,
+    required this.repository,
+  });
   @override
   State<StockroomApp> createState() => _StockroomAppState();
 }
@@ -31,7 +42,7 @@ class _StockroomAppState extends State<StockroomApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     auth = AuthViewModel(widget.repository);
-    router = _Router(auth);
+    router = _Router(auth, widget.products);
     auth.initialize();
   }
 
@@ -73,7 +84,8 @@ class _Paths extends RouteInformationParser<String> {
 class _Router extends RouterDelegate<String>
     with ChangeNotifier, PopNavigatorRouterDelegateMixin<String> {
   final AuthViewModel auth;
-  _Router(this.auth) {
+  final ProductRepository products;
+  _Router(this.auth, this.products) {
     auth.addListener(_sync);
   }
   @override
@@ -131,6 +143,7 @@ class _Router extends RouterDelegate<String>
         child: switch (auth.state) {
           AuthState.authenticated => WorkspaceShell(
             model: shell!,
+            products: products,
             signOut: auth.signOut,
           ),
           AuthState.initializing ||

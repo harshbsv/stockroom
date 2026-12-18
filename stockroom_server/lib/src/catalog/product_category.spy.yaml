@@ -1,0 +1,7 @@
+enum: ProductCategory
+serialized: byName
+values:
+  - stationery
+  - kitchen
+  - home
+  - accessories

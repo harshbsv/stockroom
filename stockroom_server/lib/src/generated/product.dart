@@ -12,6 +12,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 import 'package:serverpod/serverpod.dart' as _is;
+import 'catalog/product_category.dart' as _imfzopnj;
 
 abstract class Product
     implements _is.TableRow<int?>, _is.ProtocolSerialization {
@@ -21,6 +22,7 @@ abstract class Product
     required this.sku,
     required this.name,
     this.description,
+    this.category,
     required this.unitCostMinor,
     required this.sellingPriceMinor,
     int? onHand,
@@ -39,6 +41,7 @@ abstract class Product
     required String sku,
     required String name,
     String? description,
+    _imfzopnj.ProductCategory? category,
     required int unitCostMinor,
     required int sellingPriceMinor,
     int? onHand,
@@ -55,6 +58,11 @@ abstract class Product
       sku: jsonSerialization['sku'] as String,
       name: jsonSerialization['name'] as String,
       description: jsonSerialization['description'] as String?,
+      category: jsonSerialization['category'] == null
+          ? null
+          : _imfzopnj.ProductCategory.fromJson(
+              (jsonSerialization['category'] as String),
+            ),
       unitCostMinor: jsonSerialization['unitCostMinor'] as int,
       sellingPriceMinor: jsonSerialization['sellingPriceMinor'] as int,
       onHand: jsonSerialization['onHand'] as int?,
@@ -86,6 +94,8 @@ abstract class Product
 
   String? description;
 
+  _imfzopnj.ProductCategory? category;
+
   int unitCostMinor;
 
   int sellingPriceMinor;
@@ -112,6 +122,7 @@ abstract class Product
     String? sku,
     String? name,
     String? description,
+    _imfzopnj.ProductCategory? category,
     int? unitCostMinor,
     int? sellingPriceMinor,
     int? onHand,
@@ -129,6 +140,7 @@ abstract class Product
       'sku': sku,
       'name': name,
       if (description != null) 'description': description,
+      if (category != null) 'category': category?.toJson(),
       'unitCostMinor': unitCostMinor,
       'sellingPriceMinor': sellingPriceMinor,
       'onHand': onHand,
@@ -181,6 +193,7 @@ class _ProductImpl extends Product {
     required String sku,
     required String name,
     String? description,
+    _imfzopnj.ProductCategory? category,
     required int unitCostMinor,
     required int sellingPriceMinor,
     int? onHand,
@@ -194,6 +207,7 @@ class _ProductImpl extends Product {
          sku: sku,
          name: name,
          description: description,
+         category: category,
          unitCostMinor: unitCostMinor,
          sellingPriceMinor: sellingPriceMinor,
          onHand: onHand,
@@ -213,6 +227,7 @@ class _ProductImpl extends Product {
     String? sku,
     String? name,
     Object? description = _Undefined,
+    Object? category = _Undefined,
     int? unitCostMinor,
     int? sellingPriceMinor,
     int? onHand,
@@ -227,6 +242,9 @@ class _ProductImpl extends Product {
       sku: sku ?? this.sku,
       name: name ?? this.name,
       description: description is String? ? description : this.description,
+      category: category is _imfzopnj.ProductCategory?
+          ? category
+          : this.category,
       unitCostMinor: unitCostMinor ?? this.unitCostMinor,
       sellingPriceMinor: sellingPriceMinor ?? this.sellingPriceMinor,
       onHand: onHand ?? this.onHand,
@@ -258,6 +276,12 @@ class ProductUpdateTable extends _is.UpdateTable<ProductTable> {
 
   _is.ColumnValue<String, String> description(String? value) => _is.ColumnValue(
     table.description,
+    value,
+  );
+
+  _is.ColumnValue<_imfzopnj.ProductCategory, _imfzopnj.ProductCategory>
+  category(_imfzopnj.ProductCategory? value) => _is.ColumnValue(
+    table.category,
     value,
   );
 
@@ -318,6 +342,11 @@ class ProductTable extends _is.Table<int?> {
       'description',
       this,
     );
+    category = _is.ColumnEnum(
+      'category',
+      this,
+      _is.EnumSerialization.byName,
+    );
     unitCostMinor = _is.ColumnInt(
       'unitCostMinor',
       this,
@@ -362,6 +391,8 @@ class ProductTable extends _is.Table<int?> {
 
   late final _is.ColumnString description;
 
+  late final _is.ColumnEnum<_imfzopnj.ProductCategory> category;
+
   late final _is.ColumnInt unitCostMinor;
 
   late final _is.ColumnInt sellingPriceMinor;
@@ -383,6 +414,7 @@ class ProductTable extends _is.Table<int?> {
     sku,
     name,
     description,
+    category,
     unitCostMinor,
     sellingPriceMinor,
     onHand,

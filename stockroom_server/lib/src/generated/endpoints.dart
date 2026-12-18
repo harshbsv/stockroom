@@ -15,8 +15,13 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _iacs;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
     as _iais;
+import 'package:stockroom_server/src/generated/catalog/product_category.dart'
+    as _iwsp9yij;
+import 'package:stockroom_server/src/generated/catalog/product_input.dart'
+    as _ikjqe8kv;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
+import '../catalog/product_endpoint.dart' as _i1mmzh3f;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../session/session_endpoint.dart' as _i1tblwjg;
 
@@ -43,6 +48,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'jwtRefresh',
+          null,
+        ),
+      'product': _i1mmzh3f.ProductEndpoint()
+        ..initialize(
+          server,
+          'product',
           null,
         ),
       'greeting': _il624ik7.GreetingEndpoint()
@@ -349,6 +360,143 @@ class Endpoints extends _is.EndpointDispatch {
                         session,
                         refreshToken: params['refreshToken'],
                       ),
+        ),
+      },
+    );
+    connectors['product'] = _is.EndpointConnector(
+      name: 'product',
+      endpoint: endpoints['product']!,
+      methodConnectors: {
+        'list': _is.MethodConnector(
+          name: 'list',
+          params: {
+            'query': _is.ParameterDescription(
+              name: 'query',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'archived': _is.ParameterDescription(
+              name: 'archived',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+            'lowStockOnly': _is.ParameterDescription(
+              name: 'lowStockOnly',
+              type: _is.getType<bool>(),
+              nullable: false,
+            ),
+            'category': _is.ParameterDescription(
+              name: 'category',
+              type: _is.getType<_iwsp9yij.ProductCategory?>(),
+              nullable: true,
+            ),
+            'offset': _is.ParameterDescription(
+              name: 'offset',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['product'] as _i1mmzh3f.ProductEndpoint).list(
+                    session,
+                    query: params['query'],
+                    archived: params['archived'],
+                    lowStockOnly: params['lowStockOnly'],
+                    category: params['category'],
+                    offset: params['offset'],
+                    limit: params['limit'],
+                  ),
+        ),
+        'get': _is.MethodConnector(
+          name: 'get',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['product'] as _i1mmzh3f.ProductEndpoint).get(
+                    session,
+                    params['id'],
+                  ),
+        ),
+        'create': _is.MethodConnector(
+          name: 'create',
+          params: {
+            'input': _is.ParameterDescription(
+              name: 'input',
+              type: _is.getType<_ikjqe8kv.ProductInput>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['product'] as _i1mmzh3f.ProductEndpoint).create(
+                    session,
+                    params['input'],
+                  ),
+        ),
+        'update': _is.MethodConnector(
+          name: 'update',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'input': _is.ParameterDescription(
+              name: 'input',
+              type: _is.getType<_ikjqe8kv.ProductInput>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['product'] as _i1mmzh3f.ProductEndpoint).update(
+                    session,
+                    params['id'],
+                    params['input'],
+                  ),
+        ),
+        'archive': _is.MethodConnector(
+          name: 'archive',
+          params: {
+            'id': _is.ParameterDescription(
+              name: 'id',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['product'] as _i1mmzh3f.ProductEndpoint).archive(
+                    session,
+                    params['id'],
+                  ),
         ),
       },
     );
