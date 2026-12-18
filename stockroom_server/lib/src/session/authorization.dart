@@ -30,6 +30,8 @@ class Authorization {
       where: (m) =>
           m.authUserId.equals(identity.authUserId) & m.active.equals(true),
       limit: 2,
+      // Hold the verified role stable until a transactional write commits.
+      lockMode: transaction == null ? null : LockMode.forShare,
       transaction: transaction,
     );
     if (members.length != 1) _deny();

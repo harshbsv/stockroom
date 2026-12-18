@@ -1,0 +1,10 @@
+### FK target only. Sale fields and checkout are deferred to the sales milestone.
+class: Sale
+serverOnly: true
+table: sale
+fields:
+  workspaceId: int, relation(parent=workspace, onDelete=Restrict)
+indexes:
+  sale_workspace_id:
+    fields: workspaceId, id
+    unique: true

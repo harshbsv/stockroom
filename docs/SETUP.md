@@ -208,3 +208,26 @@ The Products screen uses ten rows per page. Low stock includes active
 products with zero on hand. All seeded products start out of stock.
 Managers can add products and use the row menu to edit or archive.
 Archived SKUs remain reserved. Staff receive selling prices only.
+
+## M2.1 stock ledger
+
+The runner applies the generated stock_ledger migration. After the M1.1
+SQL extension, run this additional step in stockroom_server for both new
+and upgraded local databases. It is safe to repeat.
+
+    psql -X -w -h "$PWD/.serverpod/development/run" -p 5432 -U postgres -d stockroom -v ON_ERROR_STOP=1 -f sql/002_stock_constraints.sql
+
+The extension enforces the balance equation, movement sources, same-workspace
+foreign keys and the append-only trigger. Serverpod 4.2 can report schema
+differences for objects absent from the generated definitions, including
+membership_one_active and movement_product_scope, movement_actor_scope and
+movement_sale_scope. Verify these in PostgreSQL before considering repairs.
+Do not apply a repair that removes the supplemental protections.
+
+    dart test test/integration/stock_endpoint_test.dart test/integration/stock_restart_test.dart -r expanded
+
+The endpoint tests force independent sessions to overlap using PostgreSQL
+locks and check committed rows. The restart test starts and shuts down two
+test-mode servers against a dedicated embedded cluster under
+.serverpod/restart/pgdata. It retains synthetic fixtures between runs, each
+in its own workspace. Neither test writes to the development catalog.

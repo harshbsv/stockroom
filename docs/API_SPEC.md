@@ -30,7 +30,12 @@ Manager only. Input same editable fields, no onHand. Apply inside a transaction 
 Manager only. Scoped lock, require onHand=0, then set active=false. Repeated archive may return same state. Archive rule is enforced with stock writes, not just a UI button.
 
 ### stock.receive(command) / stock.adjust(command)
-Manager only. Input: requestId, productId, quantity (receive positive), signed delta (adjust), reason. Resolve actor. Lock scoped active product, validate, update quantity, append movement and commit. Match repeated ID to canonical payload, return original movement result; same ID different intent conflict. Return new stock and movement ID. Receipt is a separate operation rather than implicit new stock.
+Manager only. ReceiptCommand accepts productId, requestId, positive quantity and optional reason. AdjustmentCommand accepts productId, requestId, nonzero signed delta and required reason. Trimmed reasons are limited to 500 characters. The maximum magnitude is 100,000 units and balances must stay within 0–1,000,000.
+
+Use one standard UUID per manual command, retaining it for retries. The workspace-scoped key covers both methods. The canonical payload includes actor membership, movement type, product, signed delta and normalized reason. A matching retry returns the original MovementResult even after later changes. Changed intent returns idempotencyConflict. New commands lock the product and update its balance in the same transaction as the append.
+
+### stock.history(query)
+Managers only. MovementQuery accepts optional productId and UTC instants from (inclusive) and until (exclusive). When both are given, the interval must be positive and at most 90 days. Offset starts at 0 and limit defaults to 25 (1–100). MovementPage contains items and hasMore, newest first by createdAt then id. MovementResult contains id, productId, actorMembershipId, type, quantityBefore, quantityDelta, quantityAfter, reason and createdAt. Internal fingerprints and authentication identifiers stay on the server.
 
 ### sale.create(command)
 Manager or staff. Input:

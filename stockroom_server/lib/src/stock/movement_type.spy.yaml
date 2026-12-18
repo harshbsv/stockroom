@@ -1,0 +1,6 @@
+enum: MovementType
+serialized: byName
+values:
+  - receipt
+  - adjustment
+  - sale

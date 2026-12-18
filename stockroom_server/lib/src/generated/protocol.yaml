@@ -23,3 +23,7 @@ greeting:
   - hello:
 session:
   - me:
+stock:
+  - receive:
+  - adjust:
+  - history:

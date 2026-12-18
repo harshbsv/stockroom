@@ -29,6 +29,16 @@ import 'package:stockroom_client/src/protocol/greetings/greeting.dart'
     as _iedjosuv;
 import 'package:stockroom_client/src/protocol/session/session_context.dart'
     as _i18b37z8;
+import 'package:stockroom_client/src/protocol/stock/adjustment_command.dart'
+    as _incwzkrs;
+import 'package:stockroom_client/src/protocol/stock/movement_page.dart'
+    as _in8vu6td;
+import 'package:stockroom_client/src/protocol/stock/movement_query.dart'
+    as _i6q8zj68;
+import 'package:stockroom_client/src/protocol/stock/movement_result.dart'
+    as _iyc2zinu;
+import 'package:stockroom_client/src/protocol/stock/receipt_command.dart'
+    as _ii8mh4jk;
 import 'protocol.dart' as _il2as5qe;
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
@@ -456,6 +466,37 @@ class EndpointSession extends _isc.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointStock extends _isc.EndpointRef {
+  EndpointStock(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'stock';
+
+  _ida.Future<_iyc2zinu.MovementResult> receive(
+    _ii8mh4jk.ReceiptCommand command,
+  ) => caller.callServerEndpoint<_iyc2zinu.MovementResult>(
+    'stock',
+    'receive',
+    {'command': command},
+  );
+
+  _ida.Future<_iyc2zinu.MovementResult> adjust(
+    _incwzkrs.AdjustmentCommand command,
+  ) => caller.callServerEndpoint<_iyc2zinu.MovementResult>(
+    'stock',
+    'adjust',
+    {'command': command},
+  );
+
+  _ida.Future<_in8vu6td.MovementPage> history(_i6q8zj68.MovementQuery query) =>
+      caller.callServerEndpoint<_in8vu6td.MovementPage>(
+        'stock',
+        'history',
+        {'query': query},
+      );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -504,6 +545,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointSession session = EndpointSession(this);
 
+  late final EndpointStock stock = EndpointStock(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -513,6 +556,7 @@ class Client extends _isc.ServerpodClientShared {
     'product': product,
     'greeting': greeting,
     'session': session,
+    'stock': stock,
   };
 
   @override

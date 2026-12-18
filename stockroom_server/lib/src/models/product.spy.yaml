@@ -20,3 +20,6 @@ indexes:
     unique: true
   product_workspace_catalog:
     fields: workspaceId, isActive, name, id
+  product_workspace_id:
+    fields: workspaceId, id
+    unique: true

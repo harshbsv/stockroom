@@ -1,0 +1,11 @@
+class: MovementResult
+fields:
+  id: int
+  productId: int
+  actorMembershipId: int
+  type: MovementType
+  quantityDelta: int
+  quantityBefore: int
+  quantityAfter: int
+  reason: String?
+  createdAt: DateTime

@@ -28,6 +28,15 @@ import 'membership_role.dart' as _iur1rrwm;
 import 'product.dart' as _i8ctgxfn;
 import 'session/access_denied.dart' as _im82x1wp;
 import 'session/session_context.dart' as _ilkhvn4y;
+import 'stock/adjustment_command.dart' as _iwfw834j;
+import 'stock/movement_page.dart' as _ibmqpqf8;
+import 'stock/movement_query.dart' as _i8gobowz;
+import 'stock/movement_result.dart' as _i27mxcok;
+import 'stock/movement_type.dart' as _iu46gsdm;
+import 'stock/receipt_command.dart' as _iu65y5ng;
+import 'stock/sale.dart' as _icgzzu3v;
+import 'stock/stock_error.dart' as _i46ztnyk;
+import 'stock/stock_movement.dart' as _iq6rmlux;
 import 'workspace.dart' as _io6eoug6;
 export 'catalog/product_category.dart';
 export 'catalog/product_details.dart';
@@ -40,6 +49,15 @@ export 'membership_role.dart';
 export 'product.dart';
 export 'session/access_denied.dart';
 export 'session/session_context.dart';
+export 'stock/adjustment_command.dart';
+export 'stock/movement_page.dart';
+export 'stock/movement_query.dart';
+export 'stock/movement_result.dart';
+export 'stock/movement_type.dart';
+export 'stock/receipt_command.dart';
+export 'stock/sale.dart';
+export 'stock/stock_error.dart';
+export 'stock/stock_movement.dart';
 export 'workspace.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
@@ -66,6 +84,15 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i8ctgxfn.Product>,
           _is.getType<_im82x1wp.AccessDenied>,
           _is.getType<_ilkhvn4y.SessionContext>,
+          _is.getType<_iwfw834j.AdjustmentCommand>,
+          _is.getType<_ibmqpqf8.MovementPage>,
+          _is.getType<_i8gobowz.MovementQuery>,
+          _is.getType<_i27mxcok.MovementResult>,
+          _is.getType<_iu46gsdm.MovementType>,
+          _is.getType<_iu65y5ng.ReceiptCommand>,
+          _is.getType<_icgzzu3v.Sale>,
+          _is.getType<_i46ztnyk.StockError>,
+          _is.getType<_iq6rmlux.StockMovement>,
           _is.getType<_io6eoug6.Workspace>,
           _is.getType<_imfzopnj.ProductCategory?>,
           _is.getType<_iyzr4vr9.ProductDetails?>,
@@ -78,8 +105,18 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i8ctgxfn.Product?>,
           _is.getType<_im82x1wp.AccessDenied?>,
           _is.getType<_ilkhvn4y.SessionContext?>,
+          _is.getType<_iwfw834j.AdjustmentCommand?>,
+          _is.getType<_ibmqpqf8.MovementPage?>,
+          _is.getType<_i8gobowz.MovementQuery?>,
+          _is.getType<_i27mxcok.MovementResult?>,
+          _is.getType<_iu46gsdm.MovementType?>,
+          _is.getType<_iu65y5ng.ReceiptCommand?>,
+          _is.getType<_icgzzu3v.Sale?>,
+          _is.getType<_i46ztnyk.StockError?>,
+          _is.getType<_iq6rmlux.StockMovement?>,
           _is.getType<_io6eoug6.Workspace?>,
           _is.getType<List<_iyzr4vr9.ProductDetails>>,
+          _is.getType<List<_i27mxcok.MovementResult>>,
         ],
         modules: const [
           _iais.Protocol.new,
@@ -98,6 +135,15 @@ class Protocol extends _is.DatabaseSerializationManager
           'Product',
           'AccessDenied',
           'SessionContext',
+          'AdjustmentCommand',
+          'MovementPage',
+          'MovementQuery',
+          'MovementResult',
+          'MovementType',
+          'ReceiptCommand',
+          'Sale',
+          'StockError',
+          'StockMovement',
           'Workspace',
         ],
       );
@@ -207,6 +253,23 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'membership_workspace_id',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
           isPrimary: false,
         ),
       ],
@@ -357,6 +420,289 @@ class Protocol extends _is.DatabaseSerializationManager
           isUnique: false,
           isPrimary: false,
         ),
+        _isp.IndexDefinition(
+          indexName: 'product_workspace_id',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'sale',
+      dartName: 'Sale',
+      schema: 'public',
+      module: 'stockroom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'workspaceId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sale_fk_0',
+          columns: ['workspaceId'],
+          referenceTable: 'workspace',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'sale_workspace_id',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'stock_movement',
+      dartName: 'StockMovement',
+      schema: 'public',
+      module: 'stockroom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'workspaceId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'productId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'actorMembershipId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'type',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'protocol:MovementType',
+        ),
+        _isp.ColumnDefinition(
+          name: 'quantityDelta',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'quantityBefore',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'quantityAfter',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'reason',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'saleId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'manualRequestId',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: true,
+          dartType: 'UuidValue?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'requestFingerprint',
+          columnType: _isp.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+          columnDefault: 'now',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'stock_movement_fk_0',
+          columns: ['workspaceId'],
+          referenceTable: 'workspace',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'stock_movement_fk_1',
+          columns: ['productId'],
+          referenceTable: 'product',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'stock_movement_fk_2',
+          columns: ['actorMembershipId'],
+          referenceTable: 'membership',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'stock_movement_fk_3',
+          columns: ['saleId'],
+          referenceTable: 'sale',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'movement_manual_request',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'manualRequestId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'movement_sale_product',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'saleId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'productId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'movement_product_history',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'productId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'createdAt',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'movement_workspace_history',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'createdAt',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
       ],
       managed: true,
     ),
@@ -464,6 +810,33 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ilkhvn4y.SessionContext) {
       return _ilkhvn4y.SessionContext.fromJson(data) as T;
     }
+    if (t == _iwfw834j.AdjustmentCommand) {
+      return _iwfw834j.AdjustmentCommand.fromJson(data) as T;
+    }
+    if (t == _ibmqpqf8.MovementPage) {
+      return _ibmqpqf8.MovementPage.fromJson(data) as T;
+    }
+    if (t == _i8gobowz.MovementQuery) {
+      return _i8gobowz.MovementQuery.fromJson(data) as T;
+    }
+    if (t == _i27mxcok.MovementResult) {
+      return _i27mxcok.MovementResult.fromJson(data) as T;
+    }
+    if (t == _iu46gsdm.MovementType) {
+      return _iu46gsdm.MovementType.fromJson(data) as T;
+    }
+    if (t == _iu65y5ng.ReceiptCommand) {
+      return _iu65y5ng.ReceiptCommand.fromJson(data) as T;
+    }
+    if (t == _icgzzu3v.Sale) {
+      return _icgzzu3v.Sale.fromJson(data) as T;
+    }
+    if (t == _i46ztnyk.StockError) {
+      return _i46ztnyk.StockError.fromJson(data) as T;
+    }
+    if (t == _iq6rmlux.StockMovement) {
+      return _iq6rmlux.StockMovement.fromJson(data) as T;
+    }
     if (t == _io6eoug6.Workspace) {
       return _io6eoug6.Workspace.fromJson(data) as T;
     }
@@ -504,12 +877,50 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _ilkhvn4y.SessionContext.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_iwfw834j.AdjustmentCommand?>()) {
+      return (data != null ? _iwfw834j.AdjustmentCommand.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ibmqpqf8.MovementPage?>()) {
+      return (data != null ? _ibmqpqf8.MovementPage.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i8gobowz.MovementQuery?>()) {
+      return (data != null ? _i8gobowz.MovementQuery.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_i27mxcok.MovementResult?>()) {
+      return (data != null ? _i27mxcok.MovementResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iu46gsdm.MovementType?>()) {
+      return (data != null ? _iu46gsdm.MovementType.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iu65y5ng.ReceiptCommand?>()) {
+      return (data != null ? _iu65y5ng.ReceiptCommand.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_icgzzu3v.Sale?>()) {
+      return (data != null ? _icgzzu3v.Sale.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i46ztnyk.StockError?>()) {
+      return (data != null ? _i46ztnyk.StockError.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iq6rmlux.StockMovement?>()) {
+      return (data != null ? _iq6rmlux.StockMovement.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_io6eoug6.Workspace?>()) {
       return (data != null ? _io6eoug6.Workspace.fromJson(data) : null) as T;
     }
     if (t == List<_iyzr4vr9.ProductDetails>) {
       return (data as List)
               .map((e) => deserialize<_iyzr4vr9.ProductDetails>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i27mxcok.MovementResult>) {
+      return (data as List)
+              .map((e) => deserialize<_i27mxcok.MovementResult>(e))
               .toList()
           as T;
     }
@@ -539,6 +950,15 @@ class Protocol extends _is.DatabaseSerializationManager
       _i8ctgxfn.Product => 'Product',
       _im82x1wp.AccessDenied => 'AccessDenied',
       _ilkhvn4y.SessionContext => 'SessionContext',
+      _iwfw834j.AdjustmentCommand => 'AdjustmentCommand',
+      _ibmqpqf8.MovementPage => 'MovementPage',
+      _i8gobowz.MovementQuery => 'MovementQuery',
+      _i27mxcok.MovementResult => 'MovementResult',
+      _iu46gsdm.MovementType => 'MovementType',
+      _iu65y5ng.ReceiptCommand => 'ReceiptCommand',
+      _icgzzu3v.Sale => 'Sale',
+      _i46ztnyk.StockError => 'StockError',
+      _iq6rmlux.StockMovement => 'StockMovement',
       _io6eoug6.Workspace => 'Workspace',
       _ => null,
     };
@@ -576,6 +996,24 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'AccessDenied';
       case _ilkhvn4y.SessionContext():
         return 'SessionContext';
+      case _iwfw834j.AdjustmentCommand():
+        return 'AdjustmentCommand';
+      case _ibmqpqf8.MovementPage():
+        return 'MovementPage';
+      case _i8gobowz.MovementQuery():
+        return 'MovementQuery';
+      case _i27mxcok.MovementResult():
+        return 'MovementResult';
+      case _iu46gsdm.MovementType():
+        return 'MovementType';
+      case _iu65y5ng.ReceiptCommand():
+        return 'ReceiptCommand';
+      case _icgzzu3v.Sale():
+        return 'Sale';
+      case _i46ztnyk.StockError():
+        return 'StockError';
+      case _iq6rmlux.StockMovement():
+        return 'StockMovement';
       case _io6eoug6.Workspace():
         return 'Workspace';
     }
@@ -637,6 +1075,33 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'SessionContext') {
       return deserialize<_ilkhvn4y.SessionContext>(data['data']);
     }
+    if (dataClassName == 'AdjustmentCommand') {
+      return deserialize<_iwfw834j.AdjustmentCommand>(data['data']);
+    }
+    if (dataClassName == 'MovementPage') {
+      return deserialize<_ibmqpqf8.MovementPage>(data['data']);
+    }
+    if (dataClassName == 'MovementQuery') {
+      return deserialize<_i8gobowz.MovementQuery>(data['data']);
+    }
+    if (dataClassName == 'MovementResult') {
+      return deserialize<_i27mxcok.MovementResult>(data['data']);
+    }
+    if (dataClassName == 'MovementType') {
+      return deserialize<_iu46gsdm.MovementType>(data['data']);
+    }
+    if (dataClassName == 'ReceiptCommand') {
+      return deserialize<_iu65y5ng.ReceiptCommand>(data['data']);
+    }
+    if (dataClassName == 'Sale') {
+      return deserialize<_icgzzu3v.Sale>(data['data']);
+    }
+    if (dataClassName == 'StockError') {
+      return deserialize<_i46ztnyk.StockError>(data['data']);
+    }
+    if (dataClassName == 'StockMovement') {
+      return deserialize<_iq6rmlux.StockMovement>(data['data']);
+    }
     if (dataClassName == 'Workspace') {
       return deserialize<_io6eoug6.Workspace>(data['data']);
     }
@@ -691,6 +1156,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return _iu35fd1a.Membership.t;
       case _i8ctgxfn.Product:
         return _i8ctgxfn.Product.t;
+      case _icgzzu3v.Sale:
+        return _icgzzu3v.Sale.t;
+      case _iq6rmlux.StockMovement:
+        return _iq6rmlux.StockMovement.t;
       case _io6eoug6.Workspace:
         return _io6eoug6.Workspace.t;
     }

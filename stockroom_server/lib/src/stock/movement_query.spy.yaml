@@ -1,0 +1,7 @@
+class: MovementQuery
+fields:
+  productId: int?
+  from: DateTime?
+  until: DateTime?
+  offset: int, default=0
+  limit: int, default=25

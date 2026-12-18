@@ -1,0 +1,6 @@
+class: ReceiptCommand
+fields:
+  productId: int
+  requestId: String
+  quantity: int
+  reason: String?

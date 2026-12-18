@@ -1,0 +1,27 @@
+class: StockMovement
+serverOnly: true
+table: stock_movement
+fields:
+  workspaceId: int, relation(parent=workspace, onDelete=Restrict)
+  productId: int, relation(parent=product, onDelete=Restrict)
+  actorMembershipId: int, relation(parent=membership, onDelete=Restrict)
+  type: MovementType
+  quantityDelta: int
+  quantityBefore: int
+  quantityAfter: int
+  reason: String?
+  saleId: int?, relation(parent=sale, onDelete=Restrict)
+  manualRequestId: UuidValue?
+  requestFingerprint: String?
+  createdAt: DateTime, default=now
+indexes:
+  movement_manual_request:
+    fields: workspaceId, manualRequestId
+    unique: true
+  movement_sale_product:
+    fields: saleId, productId
+    unique: true
+  movement_product_history:
+    fields: workspaceId, productId, createdAt, id
+  movement_workspace_history:
+    fields: workspaceId, createdAt, id

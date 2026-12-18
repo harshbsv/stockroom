@@ -1,0 +1,4 @@
+class: MovementPage
+fields:
+  items: List<MovementResult>
+  hasMore: bool

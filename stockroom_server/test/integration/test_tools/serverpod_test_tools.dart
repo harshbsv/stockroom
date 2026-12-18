@@ -31,6 +31,16 @@ import 'package:stockroom_server/src/generated/greetings/greeting.dart'
     as _ijcqfjq8;
 import 'package:stockroom_server/src/generated/session/session_context.dart'
     as _i7pb9tdd;
+import 'package:stockroom_server/src/generated/stock/adjustment_command.dart'
+    as _i4p0u6wc;
+import 'package:stockroom_server/src/generated/stock/movement_page.dart'
+    as _ic6hab5s;
+import 'package:stockroom_server/src/generated/stock/movement_query.dart'
+    as _ikvfchur;
+import 'package:stockroom_server/src/generated/stock/movement_result.dart'
+    as _i96u19h1;
+import 'package:stockroom_server/src/generated/stock/receipt_command.dart'
+    as _iq7v5omx;
 import 'package:stockroom_server/src/generated/protocol.dart';
 import 'package:stockroom_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -173,6 +183,8 @@ class TestEndpoints {
   late final _GreetingEndpoint greeting;
 
   late final _SessionEndpoint session;
+
+  late final _StockEndpoint stock;
 }
 
 class _InternalTestEndpoints extends TestEndpoints
@@ -199,6 +211,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     session = _SessionEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    stock = _StockEndpoint(
       endpoints,
       serializationManager,
     );
@@ -912,6 +928,110 @@ class _SessionEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_i7pb9tdd.SessionContext>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _StockEndpoint {
+  _StockEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_i96u19h1.MovementResult> receive(
+    _ist.TestSessionBuilder sessionBuilder,
+    _iq7v5omx.ReceiptCommand command,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'stock',
+            method: 'receive',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'stock',
+          methodName: 'receive',
+          parameters: _ist.testObjectToJson({'command': command}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i96u19h1.MovementResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_i96u19h1.MovementResult> adjust(
+    _ist.TestSessionBuilder sessionBuilder,
+    _i4p0u6wc.AdjustmentCommand command,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'stock',
+            method: 'adjust',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'stock',
+          methodName: 'adjust',
+          parameters: _ist.testObjectToJson({'command': command}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_i96u19h1.MovementResult>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_ic6hab5s.MovementPage> history(
+    _ist.TestSessionBuilder sessionBuilder,
+    _ikvfchur.MovementQuery query,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'stock',
+            method: 'history',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'stock',
+          methodName: 'history',
+          parameters: _ist.testObjectToJson({'query': query}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ic6hab5s.MovementPage>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

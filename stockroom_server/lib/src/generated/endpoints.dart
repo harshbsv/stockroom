@@ -19,11 +19,18 @@ import 'package:stockroom_server/src/generated/catalog/product_category.dart'
     as _iwsp9yij;
 import 'package:stockroom_server/src/generated/catalog/product_input.dart'
     as _ikjqe8kv;
+import 'package:stockroom_server/src/generated/stock/adjustment_command.dart'
+    as _i4p0u6wc;
+import 'package:stockroom_server/src/generated/stock/movement_query.dart'
+    as _ikvfchur;
+import 'package:stockroom_server/src/generated/stock/receipt_command.dart'
+    as _iq7v5omx;
 import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../catalog/product_endpoint.dart' as _i1mmzh3f;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../session/session_endpoint.dart' as _i1tblwjg;
+import '../stock/stock_endpoint.dart' as _ioi2vf5d;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -66,6 +73,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'session',
+          null,
+        ),
+      'stock': _ioi2vf5d.StockEndpoint()
+        ..initialize(
+          server,
+          'stock',
           null,
         ),
     };
@@ -539,6 +552,68 @@ class Endpoints extends _is.EndpointDispatch {
               ) async => (endpoints['session'] as _i1tblwjg.SessionEndpoint).me(
                 session,
               ),
+        ),
+      },
+    );
+    connectors['stock'] = _is.EndpointConnector(
+      name: 'stock',
+      endpoint: endpoints['stock']!,
+      methodConnectors: {
+        'receive': _is.MethodConnector(
+          name: 'receive',
+          params: {
+            'command': _is.ParameterDescription(
+              name: 'command',
+              type: _is.getType<_iq7v5omx.ReceiptCommand>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['stock'] as _ioi2vf5d.StockEndpoint).receive(
+                    session,
+                    params['command'],
+                  ),
+        ),
+        'adjust': _is.MethodConnector(
+          name: 'adjust',
+          params: {
+            'command': _is.ParameterDescription(
+              name: 'command',
+              type: _is.getType<_i4p0u6wc.AdjustmentCommand>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['stock'] as _ioi2vf5d.StockEndpoint).adjust(
+                session,
+                params['command'],
+              ),
+        ),
+        'history': _is.MethodConnector(
+          name: 'history',
+          params: {
+            'query': _is.ParameterDescription(
+              name: 'query',
+              type: _is.getType<_ikvfchur.MovementQuery>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['stock'] as _ioi2vf5d.StockEndpoint).history(
+                    session,
+                    params['query'],
+                  ),
         ),
       },
     );

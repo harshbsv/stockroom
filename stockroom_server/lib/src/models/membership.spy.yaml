@@ -13,3 +13,6 @@ indexes:
     unique: true
   membership_user:
     fields: authUserId
+  membership_workspace_id:
+    fields: workspaceId, id
+    unique: true

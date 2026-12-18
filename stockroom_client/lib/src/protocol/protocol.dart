@@ -25,6 +25,13 @@ import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership_role.dart' as _iur1rrwm;
 import 'session/access_denied.dart' as _im82x1wp;
 import 'session/session_context.dart' as _ilkhvn4y;
+import 'stock/adjustment_command.dart' as _iwfw834j;
+import 'stock/movement_page.dart' as _ibmqpqf8;
+import 'stock/movement_query.dart' as _i8gobowz;
+import 'stock/movement_result.dart' as _i27mxcok;
+import 'stock/movement_type.dart' as _iu46gsdm;
+import 'stock/receipt_command.dart' as _iu65y5ng;
+import 'stock/stock_error.dart' as _i46ztnyk;
 export 'catalog/product_category.dart';
 export 'catalog/product_details.dart';
 export 'catalog/product_error.dart';
@@ -34,6 +41,13 @@ export 'greetings/greeting.dart';
 export 'membership_role.dart';
 export 'session/access_denied.dart';
 export 'session/session_context.dart';
+export 'stock/adjustment_command.dart';
+export 'stock/movement_page.dart';
+export 'stock/movement_query.dart';
+export 'stock/movement_result.dart';
+export 'stock/movement_type.dart';
+export 'stock/receipt_command.dart';
+export 'stock/stock_error.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -58,6 +72,13 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iur1rrwm.MembershipRole>,
           _isc.getType<_im82x1wp.AccessDenied>,
           _isc.getType<_ilkhvn4y.SessionContext>,
+          _isc.getType<_iwfw834j.AdjustmentCommand>,
+          _isc.getType<_ibmqpqf8.MovementPage>,
+          _isc.getType<_i8gobowz.MovementQuery>,
+          _isc.getType<_i27mxcok.MovementResult>,
+          _isc.getType<_iu46gsdm.MovementType>,
+          _isc.getType<_iu65y5ng.ReceiptCommand>,
+          _isc.getType<_i46ztnyk.StockError>,
           _isc.getType<_imfzopnj.ProductCategory?>,
           _isc.getType<_iyzr4vr9.ProductDetails?>,
           _isc.getType<_i5dqoqhc.ProductError?>,
@@ -67,7 +88,15 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iur1rrwm.MembershipRole?>,
           _isc.getType<_im82x1wp.AccessDenied?>,
           _isc.getType<_ilkhvn4y.SessionContext?>,
+          _isc.getType<_iwfw834j.AdjustmentCommand?>,
+          _isc.getType<_ibmqpqf8.MovementPage?>,
+          _isc.getType<_i8gobowz.MovementQuery?>,
+          _isc.getType<_i27mxcok.MovementResult?>,
+          _isc.getType<_iu46gsdm.MovementType?>,
+          _isc.getType<_iu65y5ng.ReceiptCommand?>,
+          _isc.getType<_i46ztnyk.StockError?>,
           _isc.getType<List<_iyzr4vr9.ProductDetails>>,
+          _isc.getType<List<_i27mxcok.MovementResult>>,
         ],
         modules: const [
           _iaic.Protocol.new,
@@ -83,6 +112,13 @@ class Protocol extends _isc.SerializationManager
           'MembershipRole',
           'AccessDenied',
           'SessionContext',
+          'AdjustmentCommand',
+          'MovementPage',
+          'MovementQuery',
+          'MovementResult',
+          'MovementType',
+          'ReceiptCommand',
+          'StockError',
         ],
       );
 
@@ -137,6 +173,27 @@ class Protocol extends _isc.SerializationManager
     if (t == _ilkhvn4y.SessionContext) {
       return _ilkhvn4y.SessionContext.fromJson(data) as T;
     }
+    if (t == _iwfw834j.AdjustmentCommand) {
+      return _iwfw834j.AdjustmentCommand.fromJson(data) as T;
+    }
+    if (t == _ibmqpqf8.MovementPage) {
+      return _ibmqpqf8.MovementPage.fromJson(data) as T;
+    }
+    if (t == _i8gobowz.MovementQuery) {
+      return _i8gobowz.MovementQuery.fromJson(data) as T;
+    }
+    if (t == _i27mxcok.MovementResult) {
+      return _i27mxcok.MovementResult.fromJson(data) as T;
+    }
+    if (t == _iu46gsdm.MovementType) {
+      return _iu46gsdm.MovementType.fromJson(data) as T;
+    }
+    if (t == _iu65y5ng.ReceiptCommand) {
+      return _iu65y5ng.ReceiptCommand.fromJson(data) as T;
+    }
+    if (t == _i46ztnyk.StockError) {
+      return _i46ztnyk.StockError.fromJson(data) as T;
+    }
     if (t == _isc.getType<_imfzopnj.ProductCategory?>()) {
       return (data != null ? _imfzopnj.ProductCategory.fromJson(data) : null)
           as T;
@@ -168,9 +225,40 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _ilkhvn4y.SessionContext.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_iwfw834j.AdjustmentCommand?>()) {
+      return (data != null ? _iwfw834j.AdjustmentCommand.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ibmqpqf8.MovementPage?>()) {
+      return (data != null ? _ibmqpqf8.MovementPage.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_i8gobowz.MovementQuery?>()) {
+      return (data != null ? _i8gobowz.MovementQuery.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i27mxcok.MovementResult?>()) {
+      return (data != null ? _i27mxcok.MovementResult.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_iu46gsdm.MovementType?>()) {
+      return (data != null ? _iu46gsdm.MovementType.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iu65y5ng.ReceiptCommand?>()) {
+      return (data != null ? _iu65y5ng.ReceiptCommand.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_i46ztnyk.StockError?>()) {
+      return (data != null ? _i46ztnyk.StockError.fromJson(data) : null) as T;
+    }
     if (t == List<_iyzr4vr9.ProductDetails>) {
       return (data as List)
               .map((e) => deserialize<_iyzr4vr9.ProductDetails>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i27mxcok.MovementResult>) {
+      return (data as List)
+              .map((e) => deserialize<_i27mxcok.MovementResult>(e))
               .toList()
           as T;
     }
@@ -198,6 +286,13 @@ class Protocol extends _isc.SerializationManager
       _iur1rrwm.MembershipRole => 'MembershipRole',
       _im82x1wp.AccessDenied => 'AccessDenied',
       _ilkhvn4y.SessionContext => 'SessionContext',
+      _iwfw834j.AdjustmentCommand => 'AdjustmentCommand',
+      _ibmqpqf8.MovementPage => 'MovementPage',
+      _i8gobowz.MovementQuery => 'MovementQuery',
+      _i27mxcok.MovementResult => 'MovementResult',
+      _iu46gsdm.MovementType => 'MovementType',
+      _iu65y5ng.ReceiptCommand => 'ReceiptCommand',
+      _i46ztnyk.StockError => 'StockError',
       _ => null,
     };
   }
@@ -230,6 +325,20 @@ class Protocol extends _isc.SerializationManager
         return 'AccessDenied';
       case _ilkhvn4y.SessionContext():
         return 'SessionContext';
+      case _iwfw834j.AdjustmentCommand():
+        return 'AdjustmentCommand';
+      case _ibmqpqf8.MovementPage():
+        return 'MovementPage';
+      case _i8gobowz.MovementQuery():
+        return 'MovementQuery';
+      case _i27mxcok.MovementResult():
+        return 'MovementResult';
+      case _iu46gsdm.MovementType():
+        return 'MovementType';
+      case _iu65y5ng.ReceiptCommand():
+        return 'ReceiptCommand';
+      case _i46ztnyk.StockError():
+        return 'StockError';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -278,6 +387,27 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'SessionContext') {
       return deserialize<_ilkhvn4y.SessionContext>(data['data']);
+    }
+    if (dataClassName == 'AdjustmentCommand') {
+      return deserialize<_iwfw834j.AdjustmentCommand>(data['data']);
+    }
+    if (dataClassName == 'MovementPage') {
+      return deserialize<_ibmqpqf8.MovementPage>(data['data']);
+    }
+    if (dataClassName == 'MovementQuery') {
+      return deserialize<_i8gobowz.MovementQuery>(data['data']);
+    }
+    if (dataClassName == 'MovementResult') {
+      return deserialize<_i27mxcok.MovementResult>(data['data']);
+    }
+    if (dataClassName == 'MovementType') {
+      return deserialize<_iu46gsdm.MovementType>(data['data']);
+    }
+    if (dataClassName == 'ReceiptCommand') {
+      return deserialize<_iu65y5ng.ReceiptCommand>(data['data']);
+    }
+    if (dataClassName == 'StockError') {
+      return deserialize<_i46ztnyk.StockError>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

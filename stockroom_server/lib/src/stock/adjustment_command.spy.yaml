@@ -1,0 +1,6 @@
+class: AdjustmentCommand
+fields:
+  productId: int
+  requestId: String
+  delta: int
+  reason: String
