@@ -96,3 +96,30 @@ Initial demo: private LAN or VPN, authenticated, TLS when appropriate. Public-fa
 - Integration testing: https://docs.serverpod.dev/concepts/testing/get-started
 - Flutter architecture: https://docs.flutter.dev/app-architecture/recommendations
 - Flutter UI layer case study: https://docs.flutter.dev/app-architecture/case-study/ui-layer
+
+## M1.1 catalog schema
+
+The server-only models in `stockroom_server/lib/src/models` generate migration
+`20261218065148061-catalog_foundation`. Membership references the existing
+Serverpod AuthUser UUID. Keep the catalog tables internal and introduce
+role-specific DTOs when endpoints are added.
+
+**Fresh databases and upgrades both require one additional step.** After
+the runner applies the generated migrations, apply the checks and partial
+unique index in `sql/001_catalog_constraints.sql`. Serverpod 4.2 does not
+generate these from the model definitions. The extension is atomic and
+repeatable. A normal runner start alone does not install it on a new database.
+
+For this checkout's embedded development configuration, with the runner
+active, run from the project root using psql. The socket is local to the
+development cluster. Do not substitute an external database URL.
+
+    cd stockroom_server
+    psql -X -w -h "$PWD/.serverpod/development/run" -p 5432 -U postgres -d stockroom -v ON_ERROR_STOP=1 -f sql/001_catalog_constraints.sql
+    dart test -r expanded
+
+The catalog integration tests install the same extension in an ephemeral
+test database and commit synthetic fixtures there. Review any future repair
+migration for removal of the custom index or checks. Future product writes
+must uppercase SKUs before saving, set updatedAt on changes and keep stock
+changes within the audited service. The database rejects noncanonical SKUs.

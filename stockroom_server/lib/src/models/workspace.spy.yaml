@@ -1,0 +1,8 @@
+class: Workspace
+serverOnly: true
+table: workspace
+fields:
+  name: String
+  currencyCode: String, default='INR'
+  timeZone: String, default='Asia/Kolkata'
+  createdAt: DateTime, default=now

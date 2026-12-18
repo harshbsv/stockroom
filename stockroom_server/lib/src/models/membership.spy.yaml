@@ -1,0 +1,15 @@
+class: Membership
+serverOnly: true
+table: membership
+fields:
+  workspaceId: int, relation(parent=workspace, onDelete=Restrict)
+  authUserId: UuidValue, relation(parent=serverpod_auth_core_user, onDelete=Restrict)
+  role: MembershipRole
+  active: bool, default=true
+  createdAt: DateTime, default=now
+indexes:
+  membership_workspace_user:
+    fields: workspaceId, authUserId
+    unique: true
+  membership_user:
+    fields: authUserId

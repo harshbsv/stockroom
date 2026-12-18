@@ -1,0 +1,21 @@
+class: Product
+serverOnly: true
+table: product
+fields:
+  workspaceId: int, relation(parent=workspace, onDelete=Restrict)
+  sku: String
+  name: String
+  description: String?
+  unitCostMinor: int
+  sellingPriceMinor: int
+  onHand: int, default=0
+  reorderThreshold: int
+  isActive: bool, default=true
+  createdAt: DateTime, default=now
+  updatedAt: DateTime, default=now
+indexes:
+  product_workspace_sku:
+    fields: workspaceId, sku
+    unique: true
+  product_workspace_catalog:
+    fields: workspaceId, isActive, name, id
