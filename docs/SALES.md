@@ -1,0 +1,91 @@
+# M2.3 sales engine study guide
+
+## Five files to read in order
+
+1. [sale_endpoint.dart](../stockroom_server/lib/src/sales/sale_endpoint.dart) gives the entire login-protected public surface.
+2. [cart.dart](../stockroom_server/lib/src/sales/cart.dart) turns client input into a validated command with a stable identity.
+3. [sale_service.dart](../stockroom_server/lib/src/sales/sale_service.dart) connects authorization, ordered row locking, replay, pricing and persistence. Follow create through _record and _details.
+4. [003_sale_constraints.sql](../stockroom_server/sql/003_sale_constraints.sql) shows what PostgreSQL enforces independently at write time and commit.
+5. [sale_endpoint_test.dart](../stockroom_server/test/integration/sale_endpoint_test.dart) demonstrates failures and races using real sessions, then verifies the ledger against stored balances.
+
+## Relationships and historical truth
+
+A [Sale](../stockroom_server/lib/src/stock/sale.spy.yaml) belongs to a workspace
+and records the membership that created it. A [SaleLine](../stockroom_server/lib/src/sales/sale_line.spy.yaml)
+belongs to that workspace, sale and product. One row represents each distinct
+product. One negative StockMovement points to that sale and product pair.
+Composite foreign keys prevent mixing workspaces. Manual movements retain a
+null sale ID and follow the existing stock rules.
+
+The product ID provides a link to the catalog. A receipt must still say what
+was sold if a manager later changes the name, SKU or selling price, or archives
+the product. Each line therefore captures those three values under lock.
+Detail reads and retries use only the saved header and lines. Neither staff
+nor managers receive confidential costs through the sales DTOs.
+
+## One transaction from cart to ledger
+
+1. Resolve membership from the authenticated session with a shared lock.
+   This keeps the verified workspace and role stable during the write.
+2. Validate the UUID and merge duplicate products with equal quotes. Reject
+   contradictory prices, empty carts, more than 50 distinct products or more
+   than 100,000 combined units of a product.
+3. Check the workspace request key before consulting the catalog. Lock all
+   matching workspace products using ORDER BY id FOR UPDATE. Check the key
+   again after any lock wait, before rejecting an exhausted or archived item.
+4. Check every requested ID, active status, current price and available stock.
+   Calculate each subtotal from the locked selling price. Capture one UTC
+   timestamp for the receipt and movements.
+5. Insert the header and snapshots, update only product onHand and updatedAt,
+   then append the movements. All calls share the same transaction object.
+   PostgreSQL checks the final line count, sum, actor and matching deductions
+   at commit. A later line insert also triggers verification, preventing a
+   committed receipt from being extended.
+
+If the final movement insert fails, PostgreSQL discards the earlier inserts
+and balance updates as well. The rollback test forces precisely that failure
+on the second product and queries all four tables afterwards. Sequence IDs
+can have gaps after rollback. They are identifiers, not a count of receipts.
+
+## Lock order and retry identity
+
+For carts [8, 3] and [3, 8], both transactions ask for product 3 first.
+The waiter cannot hold 8 while waiting for 3, which removes this circular
+wait. Existing receipts, adjustments, edits and archive actions lock the
+same product rows. Other database resources can still cause contention.
+
+A versioned JSON fingerprint contains the verified actor and sorted triples
+of product ID, merged quantity and quoted paise. It is a canonical comparison
+record, not a secret. Equivalent reordered carts match. A changed actor,
+price or quantity conflicts. The unique workspace/request index arbitrates
+even disjoint carts racing on one key. On its specific SQLSTATE 23505 error,
+the service waits for rollback, opens a fresh transaction, reauthorizes and
+compares the winner. Other database failures propagate. A caller uncertain
+about a response must preserve the same UUID and cart for reconciliation.
+
+The [race helper](../stockroom_server/test/integration/transaction_race.dart)
+holds a product or advisory lock until PostgreSQL reports both contenders
+blocked. Per-test rollback is disabled so the independent sessions can see
+committed fixtures and one another's writes.
+
+## Exact money
+
+Three units at 199 paise cost exactly 597 paise. PostgreSQL bigint and Dart
+integers avoid binary fractional rounding. Unit prices are bounded at
+100,000,000 paise. Before multiplying, the service checks that the unit
+price fits within the remaining sale budget divided by quantity using
+integer division. This bounds the product and the subsequent sum at
+1,000,000,000,000 paise, below the exact integer limit on Flutter Web.
+
+## Transfer to Rust
+
+Represent validated quantities and paise as newtypes over i64. Use a
+BTreeMap keyed by product ID to normalize the cart. Keep an explicit SQL
+ORDER BY for lock acquisition even when the in-memory map is ordered.
+With SQLx, start one PostgreSQL transaction and pass its mutable connection
+through every query. Use checked_mul and checked_add alongside business
+limits. Return typed domain errors for stale prices and insufficient stock.
+Inspect the SQLSTATE and constraint name on a duplicate, roll back before
+re-reading on a fresh transaction, and preserve the fingerprint format if
+both implementations share a database. Exercise contention using independent
+pool connections and a database lock barrier.

@@ -1,0 +1,8 @@
+class: SaleDetails
+fields:
+  id: int
+  soldAt: DateTime
+  currencyCode: String
+  totalMinor: int
+  lineCount: int
+  lines: List<SaleLineDetails>

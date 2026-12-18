@@ -1,0 +1,4 @@
+exception: SaleError
+fields:
+  code: String
+  message: String

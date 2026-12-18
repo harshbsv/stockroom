@@ -23,6 +23,14 @@ import 'catalog/product_input.dart' as _i5nkar4i;
 import 'catalog/product_page.dart' as _ifn227yg;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership_role.dart' as _iur1rrwm;
+import 'sales/cart_line_input.dart' as _iz4ubkvd;
+import 'sales/sale_command.dart' as _ijl1sx2l;
+import 'sales/sale_details.dart' as _ifnqvt8d;
+import 'sales/sale_error.dart' as _ic40wqmn;
+import 'sales/sale_line_details.dart' as _ikzxpo5y;
+import 'sales/sale_page.dart' as _ih7tmk96;
+import 'sales/sale_query.dart' as _iqxvwq0q;
+import 'sales/sale_summary.dart' as _ijc92h1g;
 import 'session/access_denied.dart' as _im82x1wp;
 import 'session/session_context.dart' as _ilkhvn4y;
 import 'stock/adjustment_command.dart' as _iwfw834j;
@@ -39,6 +47,14 @@ export 'catalog/product_input.dart';
 export 'catalog/product_page.dart';
 export 'greetings/greeting.dart';
 export 'membership_role.dart';
+export 'sales/cart_line_input.dart';
+export 'sales/sale_command.dart';
+export 'sales/sale_details.dart';
+export 'sales/sale_error.dart';
+export 'sales/sale_line_details.dart';
+export 'sales/sale_page.dart';
+export 'sales/sale_query.dart';
+export 'sales/sale_summary.dart';
 export 'session/access_denied.dart';
 export 'session/session_context.dart';
 export 'stock/adjustment_command.dart';
@@ -70,6 +86,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ifn227yg.ProductPage>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_iur1rrwm.MembershipRole>,
+          _isc.getType<_iz4ubkvd.CartLineInput>,
+          _isc.getType<_ijl1sx2l.SaleCommand>,
+          _isc.getType<_ifnqvt8d.SaleDetails>,
+          _isc.getType<_ic40wqmn.SaleError>,
+          _isc.getType<_ikzxpo5y.SaleLineDetails>,
+          _isc.getType<_ih7tmk96.SalePage>,
+          _isc.getType<_iqxvwq0q.SaleQuery>,
+          _isc.getType<_ijc92h1g.SaleSummary>,
           _isc.getType<_im82x1wp.AccessDenied>,
           _isc.getType<_ilkhvn4y.SessionContext>,
           _isc.getType<_iwfw834j.AdjustmentCommand>,
@@ -86,6 +110,14 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ifn227yg.ProductPage?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_iur1rrwm.MembershipRole?>,
+          _isc.getType<_iz4ubkvd.CartLineInput?>,
+          _isc.getType<_ijl1sx2l.SaleCommand?>,
+          _isc.getType<_ifnqvt8d.SaleDetails?>,
+          _isc.getType<_ic40wqmn.SaleError?>,
+          _isc.getType<_ikzxpo5y.SaleLineDetails?>,
+          _isc.getType<_ih7tmk96.SalePage?>,
+          _isc.getType<_iqxvwq0q.SaleQuery?>,
+          _isc.getType<_ijc92h1g.SaleSummary?>,
           _isc.getType<_im82x1wp.AccessDenied?>,
           _isc.getType<_ilkhvn4y.SessionContext?>,
           _isc.getType<_iwfw834j.AdjustmentCommand?>,
@@ -96,6 +128,9 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_iu65y5ng.ReceiptCommand?>,
           _isc.getType<_i46ztnyk.StockError?>,
           _isc.getType<List<_iyzr4vr9.ProductDetails>>,
+          _isc.getType<List<_iz4ubkvd.CartLineInput>>,
+          _isc.getType<List<_ikzxpo5y.SaleLineDetails>>,
+          _isc.getType<List<_ijc92h1g.SaleSummary>>,
           _isc.getType<List<_i27mxcok.MovementResult>>,
         ],
         modules: const [
@@ -110,6 +145,14 @@ class Protocol extends _isc.SerializationManager
           'ProductPage',
           'Greeting',
           'MembershipRole',
+          'CartLineInput',
+          'SaleCommand',
+          'SaleDetails',
+          'SaleError',
+          'SaleLineDetails',
+          'SalePage',
+          'SaleQuery',
+          'SaleSummary',
           'AccessDenied',
           'SessionContext',
           'AdjustmentCommand',
@@ -167,6 +210,30 @@ class Protocol extends _isc.SerializationManager
     if (t == _iur1rrwm.MembershipRole) {
       return _iur1rrwm.MembershipRole.fromJson(data) as T;
     }
+    if (t == _iz4ubkvd.CartLineInput) {
+      return _iz4ubkvd.CartLineInput.fromJson(data) as T;
+    }
+    if (t == _ijl1sx2l.SaleCommand) {
+      return _ijl1sx2l.SaleCommand.fromJson(data) as T;
+    }
+    if (t == _ifnqvt8d.SaleDetails) {
+      return _ifnqvt8d.SaleDetails.fromJson(data) as T;
+    }
+    if (t == _ic40wqmn.SaleError) {
+      return _ic40wqmn.SaleError.fromJson(data) as T;
+    }
+    if (t == _ikzxpo5y.SaleLineDetails) {
+      return _ikzxpo5y.SaleLineDetails.fromJson(data) as T;
+    }
+    if (t == _ih7tmk96.SalePage) {
+      return _ih7tmk96.SalePage.fromJson(data) as T;
+    }
+    if (t == _iqxvwq0q.SaleQuery) {
+      return _iqxvwq0q.SaleQuery.fromJson(data) as T;
+    }
+    if (t == _ijc92h1g.SaleSummary) {
+      return _ijc92h1g.SaleSummary.fromJson(data) as T;
+    }
     if (t == _im82x1wp.AccessDenied) {
       return _im82x1wp.AccessDenied.fromJson(data) as T;
     }
@@ -218,6 +285,32 @@ class Protocol extends _isc.SerializationManager
       return (data != null ? _iur1rrwm.MembershipRole.fromJson(data) : null)
           as T;
     }
+    if (t == _isc.getType<_iz4ubkvd.CartLineInput?>()) {
+      return (data != null ? _iz4ubkvd.CartLineInput.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ijl1sx2l.SaleCommand?>()) {
+      return (data != null ? _ijl1sx2l.SaleCommand.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ifnqvt8d.SaleDetails?>()) {
+      return (data != null ? _ifnqvt8d.SaleDetails.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ic40wqmn.SaleError?>()) {
+      return (data != null ? _ic40wqmn.SaleError.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ikzxpo5y.SaleLineDetails?>()) {
+      return (data != null ? _ikzxpo5y.SaleLineDetails.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ih7tmk96.SalePage?>()) {
+      return (data != null ? _ih7tmk96.SalePage.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iqxvwq0q.SaleQuery?>()) {
+      return (data != null ? _iqxvwq0q.SaleQuery.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ijc92h1g.SaleSummary?>()) {
+      return (data != null ? _ijc92h1g.SaleSummary.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_im82x1wp.AccessDenied?>()) {
       return (data != null ? _im82x1wp.AccessDenied.fromJson(data) : null) as T;
     }
@@ -256,6 +349,24 @@ class Protocol extends _isc.SerializationManager
               .toList()
           as T;
     }
+    if (t == List<_iz4ubkvd.CartLineInput>) {
+      return (data as List)
+              .map((e) => deserialize<_iz4ubkvd.CartLineInput>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ikzxpo5y.SaleLineDetails>) {
+      return (data as List)
+              .map((e) => deserialize<_ikzxpo5y.SaleLineDetails>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ijc92h1g.SaleSummary>) {
+      return (data as List)
+              .map((e) => deserialize<_ijc92h1g.SaleSummary>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i27mxcok.MovementResult>) {
       return (data as List)
               .map((e) => deserialize<_i27mxcok.MovementResult>(e))
@@ -284,6 +395,14 @@ class Protocol extends _isc.SerializationManager
       _ifn227yg.ProductPage => 'ProductPage',
       _izw8z7ou.Greeting => 'Greeting',
       _iur1rrwm.MembershipRole => 'MembershipRole',
+      _iz4ubkvd.CartLineInput => 'CartLineInput',
+      _ijl1sx2l.SaleCommand => 'SaleCommand',
+      _ifnqvt8d.SaleDetails => 'SaleDetails',
+      _ic40wqmn.SaleError => 'SaleError',
+      _ikzxpo5y.SaleLineDetails => 'SaleLineDetails',
+      _ih7tmk96.SalePage => 'SalePage',
+      _iqxvwq0q.SaleQuery => 'SaleQuery',
+      _ijc92h1g.SaleSummary => 'SaleSummary',
       _im82x1wp.AccessDenied => 'AccessDenied',
       _ilkhvn4y.SessionContext => 'SessionContext',
       _iwfw834j.AdjustmentCommand => 'AdjustmentCommand',
@@ -321,6 +440,22 @@ class Protocol extends _isc.SerializationManager
         return 'Greeting';
       case _iur1rrwm.MembershipRole():
         return 'MembershipRole';
+      case _iz4ubkvd.CartLineInput():
+        return 'CartLineInput';
+      case _ijl1sx2l.SaleCommand():
+        return 'SaleCommand';
+      case _ifnqvt8d.SaleDetails():
+        return 'SaleDetails';
+      case _ic40wqmn.SaleError():
+        return 'SaleError';
+      case _ikzxpo5y.SaleLineDetails():
+        return 'SaleLineDetails';
+      case _ih7tmk96.SalePage():
+        return 'SalePage';
+      case _iqxvwq0q.SaleQuery():
+        return 'SaleQuery';
+      case _ijc92h1g.SaleSummary():
+        return 'SaleSummary';
       case _im82x1wp.AccessDenied():
         return 'AccessDenied';
       case _ilkhvn4y.SessionContext():
@@ -381,6 +516,30 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'MembershipRole') {
       return deserialize<_iur1rrwm.MembershipRole>(data['data']);
+    }
+    if (dataClassName == 'CartLineInput') {
+      return deserialize<_iz4ubkvd.CartLineInput>(data['data']);
+    }
+    if (dataClassName == 'SaleCommand') {
+      return deserialize<_ijl1sx2l.SaleCommand>(data['data']);
+    }
+    if (dataClassName == 'SaleDetails') {
+      return deserialize<_ifnqvt8d.SaleDetails>(data['data']);
+    }
+    if (dataClassName == 'SaleError') {
+      return deserialize<_ic40wqmn.SaleError>(data['data']);
+    }
+    if (dataClassName == 'SaleLineDetails') {
+      return deserialize<_ikzxpo5y.SaleLineDetails>(data['data']);
+    }
+    if (dataClassName == 'SalePage') {
+      return deserialize<_ih7tmk96.SalePage>(data['data']);
+    }
+    if (dataClassName == 'SaleQuery') {
+      return deserialize<_iqxvwq0q.SaleQuery>(data['data']);
+    }
+    if (dataClassName == 'SaleSummary') {
+      return deserialize<_ijc92h1g.SaleSummary>(data['data']);
     }
     if (dataClassName == 'AccessDenied') {
       return deserialize<_im82x1wp.AccessDenied>(data['data']);

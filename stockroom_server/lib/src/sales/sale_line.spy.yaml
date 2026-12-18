@@ -1,0 +1,18 @@
+class: SaleLine
+serverOnly: true
+table: sale_line
+fields:
+  workspaceId: int, relation(parent=workspace, onDelete=Restrict)
+  saleId: int, relation(parent=sale, onDelete=Restrict)
+  productId: int, relation(parent=product, onDelete=Restrict)
+  skuSnapshot: String
+  productNameSnapshot: String
+  quantity: int
+  unitPriceMinor: int
+  lineTotalMinor: int
+indexes:
+  sale_line_product:
+    fields: saleId, productId
+    unique: true
+  sale_line_workspace_product:
+    fields: workspaceId, productId

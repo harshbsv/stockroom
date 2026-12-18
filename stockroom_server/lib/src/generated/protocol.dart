@@ -26,6 +26,15 @@ import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership.dart' as _iu35fd1a;
 import 'membership_role.dart' as _iur1rrwm;
 import 'product.dart' as _i8ctgxfn;
+import 'sales/cart_line_input.dart' as _iz4ubkvd;
+import 'sales/sale_command.dart' as _ijl1sx2l;
+import 'sales/sale_details.dart' as _ifnqvt8d;
+import 'sales/sale_error.dart' as _ic40wqmn;
+import 'sales/sale_line.dart' as _i9s78gud;
+import 'sales/sale_line_details.dart' as _ikzxpo5y;
+import 'sales/sale_page.dart' as _ih7tmk96;
+import 'sales/sale_query.dart' as _iqxvwq0q;
+import 'sales/sale_summary.dart' as _ijc92h1g;
 import 'session/access_denied.dart' as _im82x1wp;
 import 'session/session_context.dart' as _ilkhvn4y;
 import 'stock/adjustment_command.dart' as _iwfw834j;
@@ -47,6 +56,15 @@ export 'greetings/greeting.dart';
 export 'membership.dart';
 export 'membership_role.dart';
 export 'product.dart';
+export 'sales/cart_line_input.dart';
+export 'sales/sale_command.dart';
+export 'sales/sale_details.dart';
+export 'sales/sale_error.dart';
+export 'sales/sale_line.dart';
+export 'sales/sale_line_details.dart';
+export 'sales/sale_page.dart';
+export 'sales/sale_query.dart';
+export 'sales/sale_summary.dart';
 export 'session/access_denied.dart';
 export 'session/session_context.dart';
 export 'stock/adjustment_command.dart';
@@ -82,6 +100,15 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iu35fd1a.Membership>,
           _is.getType<_iur1rrwm.MembershipRole>,
           _is.getType<_i8ctgxfn.Product>,
+          _is.getType<_iz4ubkvd.CartLineInput>,
+          _is.getType<_ijl1sx2l.SaleCommand>,
+          _is.getType<_ifnqvt8d.SaleDetails>,
+          _is.getType<_ic40wqmn.SaleError>,
+          _is.getType<_i9s78gud.SaleLine>,
+          _is.getType<_ikzxpo5y.SaleLineDetails>,
+          _is.getType<_ih7tmk96.SalePage>,
+          _is.getType<_iqxvwq0q.SaleQuery>,
+          _is.getType<_ijc92h1g.SaleSummary>,
           _is.getType<_im82x1wp.AccessDenied>,
           _is.getType<_ilkhvn4y.SessionContext>,
           _is.getType<_iwfw834j.AdjustmentCommand>,
@@ -103,6 +130,15 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iu35fd1a.Membership?>,
           _is.getType<_iur1rrwm.MembershipRole?>,
           _is.getType<_i8ctgxfn.Product?>,
+          _is.getType<_iz4ubkvd.CartLineInput?>,
+          _is.getType<_ijl1sx2l.SaleCommand?>,
+          _is.getType<_ifnqvt8d.SaleDetails?>,
+          _is.getType<_ic40wqmn.SaleError?>,
+          _is.getType<_i9s78gud.SaleLine?>,
+          _is.getType<_ikzxpo5y.SaleLineDetails?>,
+          _is.getType<_ih7tmk96.SalePage?>,
+          _is.getType<_iqxvwq0q.SaleQuery?>,
+          _is.getType<_ijc92h1g.SaleSummary?>,
           _is.getType<_im82x1wp.AccessDenied?>,
           _is.getType<_ilkhvn4y.SessionContext?>,
           _is.getType<_iwfw834j.AdjustmentCommand?>,
@@ -116,6 +152,9 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iq6rmlux.StockMovement?>,
           _is.getType<_io6eoug6.Workspace?>,
           _is.getType<List<_iyzr4vr9.ProductDetails>>,
+          _is.getType<List<_iz4ubkvd.CartLineInput>>,
+          _is.getType<List<_ikzxpo5y.SaleLineDetails>>,
+          _is.getType<List<_ijc92h1g.SaleSummary>>,
           _is.getType<List<_i27mxcok.MovementResult>>,
         ],
         modules: const [
@@ -133,6 +172,15 @@ class Protocol extends _is.DatabaseSerializationManager
           'Membership',
           'MembershipRole',
           'Product',
+          'CartLineInput',
+          'SaleCommand',
+          'SaleDetails',
+          'SaleError',
+          'SaleLine',
+          'SaleLineDetails',
+          'SalePage',
+          'SaleQuery',
+          'SaleSummary',
           'AccessDenied',
           'SessionContext',
           'AdjustmentCommand',
@@ -459,6 +507,48 @@ class Protocol extends _is.DatabaseSerializationManager
           isNullable: false,
           dartType: 'int',
         ),
+        _isp.ColumnDefinition(
+          name: 'requestId',
+          columnType: _isp.ColumnType.uuid,
+          isNullable: false,
+          dartType: 'UuidValue',
+        ),
+        _isp.ColumnDefinition(
+          name: 'requestFingerprint',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'createdByMembershipId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'soldAt',
+          columnType: _isp.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _isp.ColumnDefinition(
+          name: 'currencyCode',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'totalMinor',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lineCount',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
       ],
       foreignKeys: [
         _isp.ForeignKeyDefinition(
@@ -471,8 +561,56 @@ class Protocol extends _is.DatabaseSerializationManager
           onDelete: _isp.ForeignKeyAction.restrict,
           matchType: null,
         ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sale_fk_1',
+          columns: ['createdByMembershipId'],
+          referenceTable: 'membership',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
       ],
       indexes: [
+        _isp.IndexDefinition(
+          indexName: 'sale_workspace_request',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'requestId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'sale_history',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'soldAt',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
         _isp.IndexDefinition(
           indexName: 'sale_workspace_id',
           tableSpace: null,
@@ -488,6 +626,138 @@ class Protocol extends _is.DatabaseSerializationManager
           ],
           type: 'btree',
           isUnique: true,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _isp.TableDefinition(
+      name: 'sale_line',
+      dartName: 'SaleLine',
+      schema: 'public',
+      module: 'stockroom',
+      columns: [
+        _isp.ColumnDefinition(
+          name: 'id',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'serial',
+        ),
+        _isp.ColumnDefinition(
+          name: 'workspaceId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'saleId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'productId',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'skuSnapshot',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'productNameSnapshot',
+          columnType: _isp.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _isp.ColumnDefinition(
+          name: 'quantity',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'unitPriceMinor',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _isp.ColumnDefinition(
+          name: 'lineTotalMinor',
+          columnType: _isp.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+      ],
+      foreignKeys: [
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sale_line_fk_0',
+          columns: ['workspaceId'],
+          referenceTable: 'workspace',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sale_line_fk_1',
+          columns: ['saleId'],
+          referenceTable: 'sale',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+        _isp.ForeignKeyDefinition(
+          constraintName: 'sale_line_fk_2',
+          columns: ['productId'],
+          referenceTable: 'product',
+          referenceTableSchema: 'public',
+          referenceColumns: ['id'],
+          onUpdate: _isp.ForeignKeyAction.noAction,
+          onDelete: _isp.ForeignKeyAction.restrict,
+          matchType: null,
+        ),
+      ],
+      indexes: [
+        _isp.IndexDefinition(
+          indexName: 'sale_line_product',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'saleId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'productId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: false,
+        ),
+        _isp.IndexDefinition(
+          indexName: 'sale_line_workspace_product',
+          tableSpace: null,
+          elements: [
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'workspaceId',
+            ),
+            _isp.IndexElementDefinition(
+              type: _isp.IndexElementDefinitionType.column,
+              definition: 'productId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
           isPrimary: false,
         ),
       ],
@@ -804,6 +1074,33 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _i8ctgxfn.Product) {
       return _i8ctgxfn.Product.fromJson(data) as T;
     }
+    if (t == _iz4ubkvd.CartLineInput) {
+      return _iz4ubkvd.CartLineInput.fromJson(data) as T;
+    }
+    if (t == _ijl1sx2l.SaleCommand) {
+      return _ijl1sx2l.SaleCommand.fromJson(data) as T;
+    }
+    if (t == _ifnqvt8d.SaleDetails) {
+      return _ifnqvt8d.SaleDetails.fromJson(data) as T;
+    }
+    if (t == _ic40wqmn.SaleError) {
+      return _ic40wqmn.SaleError.fromJson(data) as T;
+    }
+    if (t == _i9s78gud.SaleLine) {
+      return _i9s78gud.SaleLine.fromJson(data) as T;
+    }
+    if (t == _ikzxpo5y.SaleLineDetails) {
+      return _ikzxpo5y.SaleLineDetails.fromJson(data) as T;
+    }
+    if (t == _ih7tmk96.SalePage) {
+      return _ih7tmk96.SalePage.fromJson(data) as T;
+    }
+    if (t == _iqxvwq0q.SaleQuery) {
+      return _iqxvwq0q.SaleQuery.fromJson(data) as T;
+    }
+    if (t == _ijc92h1g.SaleSummary) {
+      return _ijc92h1g.SaleSummary.fromJson(data) as T;
+    }
     if (t == _im82x1wp.AccessDenied) {
       return _im82x1wp.AccessDenied.fromJson(data) as T;
     }
@@ -870,6 +1167,35 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_i8ctgxfn.Product?>()) {
       return (data != null ? _i8ctgxfn.Product.fromJson(data) : null) as T;
     }
+    if (t == _is.getType<_iz4ubkvd.CartLineInput?>()) {
+      return (data != null ? _iz4ubkvd.CartLineInput.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ijl1sx2l.SaleCommand?>()) {
+      return (data != null ? _ijl1sx2l.SaleCommand.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ifnqvt8d.SaleDetails?>()) {
+      return (data != null ? _ifnqvt8d.SaleDetails.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ic40wqmn.SaleError?>()) {
+      return (data != null ? _ic40wqmn.SaleError.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_i9s78gud.SaleLine?>()) {
+      return (data != null ? _i9s78gud.SaleLine.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ikzxpo5y.SaleLineDetails?>()) {
+      return (data != null ? _ikzxpo5y.SaleLineDetails.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ih7tmk96.SalePage?>()) {
+      return (data != null ? _ih7tmk96.SalePage.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_iqxvwq0q.SaleQuery?>()) {
+      return (data != null ? _iqxvwq0q.SaleQuery.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ijc92h1g.SaleSummary?>()) {
+      return (data != null ? _ijc92h1g.SaleSummary.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_im82x1wp.AccessDenied?>()) {
       return (data != null ? _im82x1wp.AccessDenied.fromJson(data) : null) as T;
     }
@@ -918,6 +1244,24 @@ class Protocol extends _is.DatabaseSerializationManager
               .toList()
           as T;
     }
+    if (t == List<_iz4ubkvd.CartLineInput>) {
+      return (data as List)
+              .map((e) => deserialize<_iz4ubkvd.CartLineInput>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ikzxpo5y.SaleLineDetails>) {
+      return (data as List)
+              .map((e) => deserialize<_ikzxpo5y.SaleLineDetails>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_ijc92h1g.SaleSummary>) {
+      return (data as List)
+              .map((e) => deserialize<_ijc92h1g.SaleSummary>(e))
+              .toList()
+          as T;
+    }
     if (t == List<_i27mxcok.MovementResult>) {
       return (data as List)
               .map((e) => deserialize<_i27mxcok.MovementResult>(e))
@@ -948,6 +1292,15 @@ class Protocol extends _is.DatabaseSerializationManager
       _iu35fd1a.Membership => 'Membership',
       _iur1rrwm.MembershipRole => 'MembershipRole',
       _i8ctgxfn.Product => 'Product',
+      _iz4ubkvd.CartLineInput => 'CartLineInput',
+      _ijl1sx2l.SaleCommand => 'SaleCommand',
+      _ifnqvt8d.SaleDetails => 'SaleDetails',
+      _ic40wqmn.SaleError => 'SaleError',
+      _i9s78gud.SaleLine => 'SaleLine',
+      _ikzxpo5y.SaleLineDetails => 'SaleLineDetails',
+      _ih7tmk96.SalePage => 'SalePage',
+      _iqxvwq0q.SaleQuery => 'SaleQuery',
+      _ijc92h1g.SaleSummary => 'SaleSummary',
       _im82x1wp.AccessDenied => 'AccessDenied',
       _ilkhvn4y.SessionContext => 'SessionContext',
       _iwfw834j.AdjustmentCommand => 'AdjustmentCommand',
@@ -992,6 +1345,24 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'MembershipRole';
       case _i8ctgxfn.Product():
         return 'Product';
+      case _iz4ubkvd.CartLineInput():
+        return 'CartLineInput';
+      case _ijl1sx2l.SaleCommand():
+        return 'SaleCommand';
+      case _ifnqvt8d.SaleDetails():
+        return 'SaleDetails';
+      case _ic40wqmn.SaleError():
+        return 'SaleError';
+      case _i9s78gud.SaleLine():
+        return 'SaleLine';
+      case _ikzxpo5y.SaleLineDetails():
+        return 'SaleLineDetails';
+      case _ih7tmk96.SalePage():
+        return 'SalePage';
+      case _iqxvwq0q.SaleQuery():
+        return 'SaleQuery';
+      case _ijc92h1g.SaleSummary():
+        return 'SaleSummary';
       case _im82x1wp.AccessDenied():
         return 'AccessDenied';
       case _ilkhvn4y.SessionContext():
@@ -1068,6 +1439,33 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Product') {
       return deserialize<_i8ctgxfn.Product>(data['data']);
+    }
+    if (dataClassName == 'CartLineInput') {
+      return deserialize<_iz4ubkvd.CartLineInput>(data['data']);
+    }
+    if (dataClassName == 'SaleCommand') {
+      return deserialize<_ijl1sx2l.SaleCommand>(data['data']);
+    }
+    if (dataClassName == 'SaleDetails') {
+      return deserialize<_ifnqvt8d.SaleDetails>(data['data']);
+    }
+    if (dataClassName == 'SaleError') {
+      return deserialize<_ic40wqmn.SaleError>(data['data']);
+    }
+    if (dataClassName == 'SaleLine') {
+      return deserialize<_i9s78gud.SaleLine>(data['data']);
+    }
+    if (dataClassName == 'SaleLineDetails') {
+      return deserialize<_ikzxpo5y.SaleLineDetails>(data['data']);
+    }
+    if (dataClassName == 'SalePage') {
+      return deserialize<_ih7tmk96.SalePage>(data['data']);
+    }
+    if (dataClassName == 'SaleQuery') {
+      return deserialize<_iqxvwq0q.SaleQuery>(data['data']);
+    }
+    if (dataClassName == 'SaleSummary') {
+      return deserialize<_ijc92h1g.SaleSummary>(data['data']);
     }
     if (dataClassName == 'AccessDenied') {
       return deserialize<_im82x1wp.AccessDenied>(data['data']);
@@ -1156,6 +1554,8 @@ class Protocol extends _is.DatabaseSerializationManager
         return _iu35fd1a.Membership.t;
       case _i8ctgxfn.Product:
         return _i8ctgxfn.Product.t;
+      case _i9s78gud.SaleLine:
+        return _i9s78gud.SaleLine.t;
       case _icgzzu3v.Sale:
         return _icgzzu3v.Sale.t;
       case _iq6rmlux.StockMovement:

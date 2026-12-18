@@ -227,7 +227,7 @@ Do not apply a repair that removes the supplemental protections.
     dart test test/integration/stock_endpoint_test.dart test/integration/stock_restart_test.dart -r expanded
 
 The endpoint tests force independent sessions to overlap using PostgreSQL
-locks and check committed rows. The restart test starts and shuts down two
+locks and check committed rows. The restart test starts and shuts down three
 test-mode servers against a dedicated embedded cluster under
 .serverpod/restart/pgdata. It retains synthetic fixtures between runs, each
 in its own workspace. Neither test writes to the development catalog.
@@ -238,11 +238,42 @@ Keep both supplemental SQL scripts in the setup sequence, including after a
 fresh migration. The generated schema alone cannot recreate all protections.
 Do not auto-repair the intentional differences listed above. In local restart
 tests an invalid test serviceSecret disables Insights. These tests exercise
-transactions and persistence without Insights. The minimal Sale table is a
-foreign key target only. Expansion and checkout belong to M2.3.
+transactions and persistence without Insights. M2.1 introduced Sale as a
+foreign key target. M2.3 expands it in place.
 
 History supports product and date filters, with a maximum paired date range
 of 90 days. There is no movement-type parameter, historical product label
 snapshot or separate request-status lookup. Use an identical replay to
 reconcile an uncertain result. See the [inventory study guide](INVENTORY.md)
 for recovery limits and local verification.
+
+## M2.3 transactional sales
+
+From stockroom_server, use the normal migration process above. Migration
+`20261218144556982-sales` expands the empty M2.1 sale table with required
+columns. An unexpected placeholder row will stop the upgrade. Investigate
+its origin before proceeding. Never invent historical values or drop the
+table to work around this guard.
+
+Before serving writes, install all three supplemental scripts in order on
+both fresh and upgraded installations. The following command targets only
+the isolated development socket while the runner is active.
+
+    psql -X -w -h "$PWD/.serverpod/development/run" -p 5432 -U postgres -d stockroom -v ON_ERROR_STOP=1 -f sql/001_catalog_constraints.sql -f sql/002_stock_constraints.sql -f sql/003_sale_constraints.sql
+
+These scripts are repeatable. A fresh Serverpod database loads definition.sql
+directly. The upgrade uses migration.sql, whose in-place ALTER preserves
+movement_sale_scope. Both paths require the supplemental scripts. Serverpod
+can additionally flag sale_actor_scope, line_product_scope, line_sale_scope
+and movement_sale_line as schema differences. Inspect pg_constraint, pg_indexes
+and pg_trigger before considering any repair. Keep the supplemental objects.
+
+    dart test test/integration/sale_endpoint_test.dart -r expanded
+    dart test test/integration/stock_restart_test.dart -r expanded
+    STOCKROOM_FRESH_TEST=1 dart test test/integration/stock_restart_test.dart -r expanded
+
+The optional last command creates a separate timestamped embedded cluster
+under .serverpod/fresh-*/pgdata and retains it. The normal restart test
+reuses .serverpod/restart/pgdata. Both exercise three server lifetimes,
+check SQL protections and replay a sale without a second deduction.
+See the [sales study guide](SALES.md).

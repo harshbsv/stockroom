@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:serverpod/serverpod.dart';
@@ -7,6 +6,7 @@ import 'package:stockroom_server/src/generated/protocol.dart';
 import 'package:test/test.dart';
 
 import 'test_tools/serverpod_test_tools.dart';
+import 'transaction_race.dart';
 
 void main() {
   withServerpod('Stock ledger', (sessions, endpoints) {
@@ -104,55 +104,6 @@ void main() {
       }
       expect(running, balance);
       return movements;
-    }
-
-    // Hold the target row(s) until PostgreSQL reports both independent
-    // sessions waiting. This proves overlap even on a slow worker.
-    Future<List<Object>> race(
-      Future<Object> Function() a,
-      Future<Object> Function() b, {
-      bool gateInserts = false,
-    }) async {
-      final gate = sessions.build();
-      late Future<List<Object>> results;
-      await gate.db.transaction((tx) async {
-        if (gateInserts) {
-          await gate.db.unsafeSimpleQuery(
-            'SELECT pg_advisory_xact_lock(82461)',
-            transaction: tx,
-          );
-        } else {
-          await Product.db.findById(
-            gate,
-            product,
-            transaction: tx,
-            lockMode: LockMode.forUpdate,
-          );
-        }
-        final start = Completer<void>();
-        Future<Object> run(Future<Object> Function() operation) async {
-          await start.future;
-          try {
-            return await operation();
-          } on StockError catch (e) {
-            return e;
-          } on ProductError catch (e) {
-            return e;
-          }
-        }
-
-        results = Future.wait([run(a), run(b)]);
-        start.complete();
-        for (var i = 0; i < 300; i++) {
-          final waits = await sessions.build().db.unsafeSimpleQuery(
-            "SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() AND wait_event_type='Lock'",
-          );
-          if (int.parse(waits.single.first.toString()) >= 2) return;
-          await Future<void>.delayed(const Duration(milliseconds: 10));
-        }
-        fail('Expected two independent blocked database sessions.');
-      });
-      return results;
     }
 
     test(
@@ -387,7 +338,9 @@ void main() {
       () async {
         await api.receive(manager, receipt(1));
         final command = adjustment(-1);
-        final results = await race(
+        final results = await raceOnProduct(
+          sessions,
+          product,
           () => api.adjust(manager, command),
           () => api.adjust(manager, command),
         );
@@ -401,7 +354,9 @@ void main() {
 
     test('two decrements competing for last unit cannot overspend', () async {
       await api.receive(manager, receipt(1));
-      final results = await race(
+      final results = await raceOnProduct(
+        sessions,
+        product,
         () => api.adjust(manager, adjustment(-1)),
         () => api.adjust(manager, adjustment(-1)),
       );
@@ -411,7 +366,9 @@ void main() {
     });
 
     test('catalog edit and receipt preserve both changes', () async {
-      final results = await race(
+      final results = await raceOnProduct(
+        sessions,
+        product,
         () => endpoints.product.update(
           manager,
           product,
@@ -431,7 +388,9 @@ void main() {
     });
 
     test('archive and receipt serialize on the same row', () async {
-      final results = await race(
+      final results = await raceOnProduct(
+        sessions,
+        product,
         () => endpoints.product.archive(manager, product),
         () => api.receive(manager, receipt(2)),
       );
@@ -530,7 +489,9 @@ void main() {
           FOR EACH ROW EXECUTE FUNCTION gate_manual_insert();
       ''');
         final id = key();
-        final results = await race(
+        final results = await raceOnProduct(
+          sessions,
+          product,
           () => api.receive(manager, receipt(5, request: id)),
           () => api.receive(manager, receipt(5, id: second, request: id)),
           gateInserts: true,

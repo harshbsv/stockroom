@@ -13,22 +13,44 @@
 import 'dart:async' as _ida;
 import 'package:serverpod/serverpod.dart' as _is;
 
-/// FK target only. Sale fields and checkout are deferred to the sales milestone.
 abstract class Sale implements _is.TableRow<int?>, _is.ProtocolSerialization {
   Sale._({
     this.id,
     required this.workspaceId,
+    required this.requestId,
+    required this.requestFingerprint,
+    required this.createdByMembershipId,
+    required this.soldAt,
+    required this.currencyCode,
+    required this.totalMinor,
+    required this.lineCount,
   });
 
   factory Sale({
     int? id,
     required int workspaceId,
+    required _is.UuidValue requestId,
+    required String requestFingerprint,
+    required int createdByMembershipId,
+    required DateTime soldAt,
+    required String currencyCode,
+    required int totalMinor,
+    required int lineCount,
   }) = _SaleImpl;
 
   factory Sale.fromJson(Map<String, dynamic> jsonSerialization) {
     return Sale(
       id: jsonSerialization['id'] as int?,
       workspaceId: jsonSerialization['workspaceId'] as int,
+      requestId: _is.UuidValueJsonExtension.fromJson(
+        jsonSerialization['requestId'],
+      ),
+      requestFingerprint: jsonSerialization['requestFingerprint'] as String,
+      createdByMembershipId: jsonSerialization['createdByMembershipId'] as int,
+      soldAt: _is.DateTimeJsonExtension.fromJson(jsonSerialization['soldAt']),
+      currencyCode: jsonSerialization['currencyCode'] as String,
+      totalMinor: jsonSerialization['totalMinor'] as int,
+      lineCount: jsonSerialization['lineCount'] as int,
     );
   }
 
@@ -41,6 +63,20 @@ abstract class Sale implements _is.TableRow<int?>, _is.ProtocolSerialization {
 
   int workspaceId;
 
+  _is.UuidValue requestId;
+
+  String requestFingerprint;
+
+  int createdByMembershipId;
+
+  DateTime soldAt;
+
+  String currencyCode;
+
+  int totalMinor;
+
+  int lineCount;
+
   @override
   _is.Table<int?> get table => t;
 
@@ -50,6 +86,13 @@ abstract class Sale implements _is.TableRow<int?>, _is.ProtocolSerialization {
   Sale copyWith({
     int? id,
     int? workspaceId,
+    _is.UuidValue? requestId,
+    String? requestFingerprint,
+    int? createdByMembershipId,
+    DateTime? soldAt,
+    String? currencyCode,
+    int? totalMinor,
+    int? lineCount,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -57,6 +100,13 @@ abstract class Sale implements _is.TableRow<int?>, _is.ProtocolSerialization {
       '__className__': 'Sale',
       if (id != null) 'id': id,
       'workspaceId': workspaceId,
+      'requestId': requestId.toJson(),
+      'requestFingerprint': requestFingerprint,
+      'createdByMembershipId': createdByMembershipId,
+      'soldAt': soldAt.toJson(),
+      'currencyCode': currencyCode,
+      'totalMinor': totalMinor,
+      'lineCount': lineCount,
     };
   }
 
@@ -99,9 +149,23 @@ class _SaleImpl extends Sale {
   _SaleImpl({
     int? id,
     required int workspaceId,
+    required _is.UuidValue requestId,
+    required String requestFingerprint,
+    required int createdByMembershipId,
+    required DateTime soldAt,
+    required String currencyCode,
+    required int totalMinor,
+    required int lineCount,
   }) : super._(
          id: id,
          workspaceId: workspaceId,
+         requestId: requestId,
+         requestFingerprint: requestFingerprint,
+         createdByMembershipId: createdByMembershipId,
+         soldAt: soldAt,
+         currencyCode: currencyCode,
+         totalMinor: totalMinor,
+         lineCount: lineCount,
        );
 
   /// Returns a shallow copy of this [Sale]
@@ -111,10 +175,25 @@ class _SaleImpl extends Sale {
   Sale copyWith({
     Object? id = _Undefined,
     int? workspaceId,
+    _is.UuidValue? requestId,
+    String? requestFingerprint,
+    int? createdByMembershipId,
+    DateTime? soldAt,
+    String? currencyCode,
+    int? totalMinor,
+    int? lineCount,
   }) {
     return Sale(
       id: id is int? ? id : this.id,
       workspaceId: workspaceId ?? this.workspaceId,
+      requestId: requestId ?? this.requestId,
+      requestFingerprint: requestFingerprint ?? this.requestFingerprint,
+      createdByMembershipId:
+          createdByMembershipId ?? this.createdByMembershipId,
+      soldAt: soldAt ?? this.soldAt,
+      currencyCode: currencyCode ?? this.currencyCode,
+      totalMinor: totalMinor ?? this.totalMinor,
+      lineCount: lineCount ?? this.lineCount,
     );
   }
 }
@@ -126,6 +205,44 @@ class SaleUpdateTable extends _is.UpdateTable<SaleTable> {
     table.workspaceId,
     value,
   );
+
+  _is.ColumnValue<_is.UuidValue, _is.UuidValue> requestId(
+    _is.UuidValue value,
+  ) => _is.ColumnValue(
+    table.requestId,
+    value,
+  );
+
+  _is.ColumnValue<String, String> requestFingerprint(String value) =>
+      _is.ColumnValue(
+        table.requestFingerprint,
+        value,
+      );
+
+  _is.ColumnValue<int, int> createdByMembershipId(int value) => _is.ColumnValue(
+    table.createdByMembershipId,
+    value,
+  );
+
+  _is.ColumnValue<DateTime, DateTime> soldAt(DateTime value) => _is.ColumnValue(
+    table.soldAt,
+    value,
+  );
+
+  _is.ColumnValue<String, String> currencyCode(String value) => _is.ColumnValue(
+    table.currencyCode,
+    value,
+  );
+
+  _is.ColumnValue<int, int> totalMinor(int value) => _is.ColumnValue(
+    table.totalMinor,
+    value,
+  );
+
+  _is.ColumnValue<int, int> lineCount(int value) => _is.ColumnValue(
+    table.lineCount,
+    value,
+  );
 }
 
 class SaleTable extends _is.Table<int?> {
@@ -135,16 +252,65 @@ class SaleTable extends _is.Table<int?> {
       'workspaceId',
       this,
     );
+    requestId = _is.ColumnUuid(
+      'requestId',
+      this,
+    );
+    requestFingerprint = _is.ColumnString(
+      'requestFingerprint',
+      this,
+    );
+    createdByMembershipId = _is.ColumnInt(
+      'createdByMembershipId',
+      this,
+    );
+    soldAt = _is.ColumnDateTime(
+      'soldAt',
+      this,
+    );
+    currencyCode = _is.ColumnString(
+      'currencyCode',
+      this,
+    );
+    totalMinor = _is.ColumnInt(
+      'totalMinor',
+      this,
+    );
+    lineCount = _is.ColumnInt(
+      'lineCount',
+      this,
+    );
   }
 
   late final SaleUpdateTable updateTable;
 
   late final _is.ColumnInt workspaceId;
 
+  late final _is.ColumnUuid requestId;
+
+  late final _is.ColumnString requestFingerprint;
+
+  late final _is.ColumnInt createdByMembershipId;
+
+  late final _is.ColumnDateTime soldAt;
+
+  late final _is.ColumnString currencyCode;
+
+  late final _is.ColumnInt totalMinor;
+
+  late final _is.ColumnInt lineCount;
+
   @override
   List<_is.Column> get columns => [
     id,
     workspaceId,
+    requestId,
+    requestFingerprint,
+    createdByMembershipId,
+    soldAt,
+    currencyCode,
+    totalMinor,
+    lineCount,
   ];
 }
 

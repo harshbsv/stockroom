@@ -27,6 +27,14 @@ import 'package:stockroom_client/src/protocol/catalog/product_page.dart'
     as _i2w09823;
 import 'package:stockroom_client/src/protocol/greetings/greeting.dart'
     as _iedjosuv;
+import 'package:stockroom_client/src/protocol/sales/sale_command.dart'
+    as _ihc8ia0p;
+import 'package:stockroom_client/src/protocol/sales/sale_details.dart'
+    as _i4u4fnmn;
+import 'package:stockroom_client/src/protocol/sales/sale_page.dart'
+    as _izevtzxw;
+import 'package:stockroom_client/src/protocol/sales/sale_query.dart'
+    as _i4dsnwjv;
 import 'package:stockroom_client/src/protocol/session/session_context.dart'
     as _i18b37z8;
 import 'package:stockroom_client/src/protocol/stock/adjustment_command.dart'
@@ -452,6 +460,35 @@ class EndpointGreeting extends _isc.EndpointRef {
 }
 
 /// {@category Endpoint}
+class EndpointSale extends _isc.EndpointRef {
+  EndpointSale(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'sale';
+
+  _ida.Future<_i4u4fnmn.SaleDetails> create(_ihc8ia0p.SaleCommand command) =>
+      caller.callServerEndpoint<_i4u4fnmn.SaleDetails>(
+        'sale',
+        'create',
+        {'command': command},
+      );
+
+  _ida.Future<_i4u4fnmn.SaleDetails> get(int saleId) =>
+      caller.callServerEndpoint<_i4u4fnmn.SaleDetails>(
+        'sale',
+        'get',
+        {'saleId': saleId},
+      );
+
+  _ida.Future<_izevtzxw.SalePage> list(_i4dsnwjv.SaleQuery query) =>
+      caller.callServerEndpoint<_izevtzxw.SalePage>(
+        'sale',
+        'list',
+        {'query': query},
+      );
+}
+
+/// {@category Endpoint}
 class EndpointSession extends _isc.EndpointRef {
   EndpointSession(_isc.EndpointCaller caller) : super(caller);
 
@@ -543,6 +580,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
+  late final EndpointSale sale = EndpointSale(this);
+
   late final EndpointSession session = EndpointSession(this);
 
   late final EndpointStock stock = EndpointStock(this);
@@ -555,6 +594,7 @@ class Client extends _isc.ServerpodClientShared {
     'jwtRefresh': jwtRefresh,
     'product': product,
     'greeting': greeting,
+    'sale': sale,
     'session': session,
     'stock': stock,
   };

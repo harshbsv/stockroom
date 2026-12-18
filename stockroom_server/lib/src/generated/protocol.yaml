@@ -21,6 +21,10 @@ product:
   - archive:
 greeting:
   - hello:
+sale:
+  - create:
+  - get:
+  - list:
 session:
   - me:
 stock:

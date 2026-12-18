@@ -1,0 +1,4 @@
+class: SaleCommand
+fields:
+  requestId: String
+  lines: List<CartLineInput>

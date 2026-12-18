@@ -1,0 +1,8 @@
+class: SaleLineDetails
+fields:
+  productId: int
+  skuSnapshot: String
+  productNameSnapshot: String
+  quantity: int
+  unitPriceMinor: int
+  lineTotalMinor: int

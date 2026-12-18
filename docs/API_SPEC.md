@@ -68,3 +68,25 @@ Do not leak raw SQL, internal stack traces, secrets or existence of inaccessible
 - Two concurrent requests against the last item cannot both commit; matching retries create one sale.
 - Invalid prices, oversized cart/page and archive of nonzero stock rejected.
 - Generated client compiles and exposes every implemented method; no handwritten generated code.
+
+## M2.3 generated sales contract
+
+All three methods require an authenticated active manager or staff member.
+
+- `sale.create(SaleCommand)` returns SaleDetails. The request fingerprint
+  includes the verified membership and the sorted, merged product IDs,
+  quantities and expected prices. A different actor reusing the same
+  workspace UUID receives idempotencyConflict.
+- `sale.get(int saleId)` returns SaleDetails or notFound for an unavailable
+  sale, including other workspaces.
+- `sale.list(SaleQuery)` returns SalePage with items and hasMore. Optional
+  UTC from is inclusive and until is exclusive. A paired interval must be
+  positive and at most 90 days. Offset starts at zero. Limit defaults to 25
+  and accepts 1–100. Sort is soldAt descending, then id descending.
+
+SaleSummary exposes id, soldAt, currencyCode, totalMinor and distinct lineCount.
+SaleDetails also includes lines in ascending product ID order. Each line
+contains productId, skuSnapshot, productNameSnapshot, quantity, unitPriceMinor
+and lineTotalMinor. The server keeps request keys, fingerprints, actor IDs
+and costs private. SaleError identifies business errors. Session and
+membership failures use the existing authentication and AccessDenied paths.

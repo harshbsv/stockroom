@@ -29,6 +29,14 @@ import 'package:stockroom_server/src/generated/catalog/product_page.dart'
     as _iln716a5;
 import 'package:stockroom_server/src/generated/greetings/greeting.dart'
     as _ijcqfjq8;
+import 'package:stockroom_server/src/generated/sales/sale_command.dart'
+    as _ichtlpzc;
+import 'package:stockroom_server/src/generated/sales/sale_details.dart'
+    as _icjer8hb;
+import 'package:stockroom_server/src/generated/sales/sale_page.dart'
+    as _itdowc0h;
+import 'package:stockroom_server/src/generated/sales/sale_query.dart'
+    as _izve07sd;
 import 'package:stockroom_server/src/generated/session/session_context.dart'
     as _i7pb9tdd;
 import 'package:stockroom_server/src/generated/stock/adjustment_command.dart'
@@ -182,6 +190,8 @@ class TestEndpoints {
 
   late final _GreetingEndpoint greeting;
 
+  late final _SaleEndpoint sale;
+
   late final _SessionEndpoint session;
 
   late final _StockEndpoint stock;
@@ -207,6 +217,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     greeting = _GreetingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    sale = _SaleEndpoint(
       endpoints,
       serializationManager,
     );
@@ -887,6 +901,110 @@ class _GreetingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ijcqfjq8.Greeting>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _SaleEndpoint {
+  _SaleEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_icjer8hb.SaleDetails> create(
+    _ist.TestSessionBuilder sessionBuilder,
+    _ichtlpzc.SaleCommand command,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'sale',
+            method: 'create',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'sale',
+          methodName: 'create',
+          parameters: _ist.testObjectToJson({'command': command}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_icjer8hb.SaleDetails>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_icjer8hb.SaleDetails> get(
+    _ist.TestSessionBuilder sessionBuilder,
+    int saleId,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'sale',
+            method: 'get',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'sale',
+          methodName: 'get',
+          parameters: _ist.testObjectToJson({'saleId': saleId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_icjer8hb.SaleDetails>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<_itdowc0h.SalePage> list(
+    _ist.TestSessionBuilder sessionBuilder,
+    _izve07sd.SaleQuery query,
+  ) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'sale',
+            method: 'list',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'sale',
+          methodName: 'list',
+          parameters: _ist.testObjectToJson({'query': query}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_itdowc0h.SalePage>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

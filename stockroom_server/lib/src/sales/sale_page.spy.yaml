@@ -1,0 +1,4 @@
+class: SalePage
+fields:
+  items: List<SaleSummary>
+  hasMore: bool

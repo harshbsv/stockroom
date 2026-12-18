@@ -1,0 +1,6 @@
+class: SaleQuery
+fields:
+  from: DateTime?
+  until: DateTime?
+  offset: int, default=0
+  limit: int, default=25

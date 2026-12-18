@@ -19,6 +19,10 @@ import 'package:stockroom_server/src/generated/catalog/product_category.dart'
     as _iwsp9yij;
 import 'package:stockroom_server/src/generated/catalog/product_input.dart'
     as _ikjqe8kv;
+import 'package:stockroom_server/src/generated/sales/sale_command.dart'
+    as _ichtlpzc;
+import 'package:stockroom_server/src/generated/sales/sale_query.dart'
+    as _izve07sd;
 import 'package:stockroom_server/src/generated/stock/adjustment_command.dart'
     as _i4p0u6wc;
 import 'package:stockroom_server/src/generated/stock/movement_query.dart'
@@ -29,6 +33,7 @@ import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../catalog/product_endpoint.dart' as _i1mmzh3f;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../sales/sale_endpoint.dart' as _ix66b8hl;
 import '../session/session_endpoint.dart' as _i1tblwjg;
 import '../stock/stock_endpoint.dart' as _ioi2vf5d;
 
@@ -67,6 +72,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'sale': _ix66b8hl.SaleEndpoint()
+        ..initialize(
+          server,
+          'sale',
           null,
         ),
       'session': _i1tblwjg.SessionEndpoint()
@@ -535,6 +546,66 @@ class Endpoints extends _is.EndpointDispatch {
                     session,
                     params['name'],
                   ),
+        ),
+      },
+    );
+    connectors['sale'] = _is.EndpointConnector(
+      name: 'sale',
+      endpoint: endpoints['sale']!,
+      methodConnectors: {
+        'create': _is.MethodConnector(
+          name: 'create',
+          params: {
+            'command': _is.ParameterDescription(
+              name: 'command',
+              type: _is.getType<_ichtlpzc.SaleCommand>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['sale'] as _ix66b8hl.SaleEndpoint).create(
+                session,
+                params['command'],
+              ),
+        ),
+        'get': _is.MethodConnector(
+          name: 'get',
+          params: {
+            'saleId': _is.ParameterDescription(
+              name: 'saleId',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['sale'] as _ix66b8hl.SaleEndpoint).get(
+                session,
+                params['saleId'],
+              ),
+        ),
+        'list': _is.MethodConnector(
+          name: 'list',
+          params: {
+            'query': _is.ParameterDescription(
+              name: 'query',
+              type: _is.getType<_izve07sd.SaleQuery>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['sale'] as _ix66b8hl.SaleEndpoint).list(
+                session,
+                params['query'],
+              ),
         ),
       },
     );
