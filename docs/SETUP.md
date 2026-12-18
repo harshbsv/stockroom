@@ -231,3 +231,18 @@ locks and check committed rows. The restart test starts and shuts down two
 test-mode servers against a dedicated embedded cluster under
 .serverpod/restart/pgdata. It retains synthetic fixtures between runs, each
 in its own workspace. Neither test writes to the development catalog.
+
+### M2.1 limitations carried into M2.2
+
+Keep both supplemental SQL scripts in the setup sequence, including after a
+fresh migration. The generated schema alone cannot recreate all protections.
+Do not auto-repair the intentional differences listed above. In local restart
+tests an invalid test serviceSecret disables Insights. These tests exercise
+transactions and persistence without Insights. The minimal Sale table is a
+foreign key target only. Expansion and checkout belong to M2.3.
+
+History supports product and date filters, with a maximum paired date range
+of 90 days. There is no movement-type parameter, historical product label
+snapshot or separate request-status lookup. Use an identical replay to
+reconcile an uncertain result. See the [inventory study guide](INVENTORY.md)
+for recovery limits and local verification.

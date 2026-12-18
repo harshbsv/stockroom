@@ -14,6 +14,7 @@ class CatalogFailure implements Exception {
 }
 
 abstract interface class ProductRepository {
+  Future<ProductDetails> get(int id);
   Future<ProductPage> list(
     String query,
     ProductCategory? category,
@@ -28,6 +29,8 @@ abstract interface class ProductRepository {
 class ServerpodProductRepository implements ProductRepository {
   final Client _client;
   ServerpodProductRepository(this._client);
+  @override
+  Future<ProductDetails> get(int id) => _call(() => _client.product.get(id));
 
   Future<T> _call<T>(Future<T> Function() request) async {
     try {

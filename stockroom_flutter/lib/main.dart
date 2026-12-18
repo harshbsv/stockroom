@@ -1,6 +1,10 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'client.dart';
+import 'features/inventory/inventory_repository.dart';
+import 'features/inventory/pending_store.dart'
+    if (dart.library.js_interop) 'features/inventory/browser_store.dart'
+    show createPendingStore;
 import 'features/products/product_repository.dart';
 import 'core/design.dart';
 import 'core/states.dart';
@@ -16,6 +20,10 @@ Future<void> main() async {
   runApp(
     StockroomApp(
       repository: ServerpodAuthRepository(client),
+      inventory: InventoryRepository(
+        client.stock,
+        createPendingStore(client.host),
+      ),
       products: ServerpodProductRepository(client),
     ),
   );
@@ -24,9 +32,11 @@ Future<void> main() async {
 class StockroomApp extends StatefulWidget {
   final AuthRepository repository;
   final ProductRepository products;
+  final InventoryRepository inventory;
   const StockroomApp({
     super.key,
     required this.products,
+    required this.inventory,
     required this.repository,
   });
   @override
@@ -42,7 +52,7 @@ class _StockroomAppState extends State<StockroomApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     auth = AuthViewModel(widget.repository);
-    router = _Router(auth, widget.products);
+    router = _Router(auth, widget.products, widget.inventory);
     auth.initialize();
   }
 
@@ -85,7 +95,8 @@ class _Router extends RouterDelegate<String>
     with ChangeNotifier, PopNavigatorRouterDelegateMixin<String> {
   final AuthViewModel auth;
   final ProductRepository products;
-  _Router(this.auth, this.products) {
+  final InventoryRepository inventory;
+  _Router(this.auth, this.products, this.inventory) {
     auth.addListener(_sync);
   }
   @override
@@ -144,6 +155,7 @@ class _Router extends RouterDelegate<String>
           AuthState.authenticated => WorkspaceShell(
             model: shell!,
             products: products,
+            inventory: inventory,
             signOut: auth.signOut,
           ),
           AuthState.initializing ||

@@ -1,3 +1,4 @@
+import 'fake_inventory.dart';
 import 'fake_products.dart';
 import 'package:stockroom/features/shell/shell_view_model.dart';
 // ignore: deprecated_member_use
@@ -70,7 +71,11 @@ void main() {
   ) async {
     final repo = FakeAuth()..failure = AuthFailure.credentials;
     await tester.pumpWidget(
-      StockroomApp(products: FakeProducts(), repository: repo),
+      StockroomApp(
+        inventory: fakeInventory(),
+        products: FakeProducts(),
+        repository: repo,
+      ),
     );
     await tester.pumpAndSettle();
     Future<void> tap(String text) async {
@@ -129,7 +134,11 @@ void main() {
         final repo = FakeAuth()..role = role;
         repo.changes.value = 'restored';
         await tester.pumpWidget(
-          StockroomApp(products: FakeProducts(), repository: repo),
+          StockroomApp(
+            inventory: fakeInventory(),
+            products: FakeProducts(),
+            repository: repo,
+          ),
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
@@ -171,7 +180,11 @@ void main() {
 
   testWidgets('empty form stays on sign in', (tester) async {
     await tester.pumpWidget(
-      StockroomApp(products: FakeProducts(), repository: FakeAuth()),
+      StockroomApp(
+        inventory: fakeInventory(),
+        products: FakeProducts(),
+        repository: FakeAuth(),
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sign in'));
@@ -196,7 +209,11 @@ void main() {
     final repo = FakeAuth();
     repo.changes.value = 'restored';
     await tester.pumpWidget(
-      StockroomApp(products: FakeProducts(), repository: repo),
+      StockroomApp(
+        inventory: fakeInventory(),
+        products: FakeProducts(),
+        repository: repo,
+      ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Account menu'));

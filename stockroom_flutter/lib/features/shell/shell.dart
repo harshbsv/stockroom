@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/design.dart';
 import '../../core/states.dart';
 import 'shell_view_model.dart';
+import '../inventory/inventory_repository.dart';
+import '../inventory/inventory_view.dart';
 import '../products/product_repository.dart';
 import '../products/product_list.dart';
 
@@ -29,10 +31,12 @@ class WorkspaceShell extends StatelessWidget {
   final ShellViewModel model;
   final VoidCallback signOut;
   final ProductRepository products;
+  final InventoryRepository inventory;
   const WorkspaceShell({
     super.key,
     required this.model,
     required this.products,
+    required this.inventory,
     required this.signOut,
   });
 
@@ -225,6 +229,14 @@ class WorkspaceShell extends StatelessWidget {
                         const SizedBox(height: Design.xl),
                         if (active == Destination.overview)
                           _Overview(model)
+                        else if (active == Destination.inventory &&
+                            member.role == 'manager')
+                          InventoryView(
+                            key: ValueKey(member.id),
+                            inventory: inventory,
+                            products: products,
+                            member: member.id,
+                          )
                         else if (active == Destination.products)
                           ProductList(
                             repository: products,

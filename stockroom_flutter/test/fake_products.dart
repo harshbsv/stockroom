@@ -17,6 +17,9 @@ ProductDetails sample({
 );
 
 class FakeProducts implements ProductRepository {
+  int stock = 0;
+  @override
+  Future<ProductDetails> get(int id) async => sample(id: id, stock: stock);
   ProductInput? saved;
   int? archived;
   bool fail = false;
@@ -29,7 +32,7 @@ class FakeProducts implements ProductRepository {
     int limit,
   ) async {
     if (fail) throw const CatalogFailure('Offline');
-    return ProductPage(items: [sample()], total: 1);
+    return ProductPage(items: [sample(stock: stock)], total: 1);
   }
 
   @override
