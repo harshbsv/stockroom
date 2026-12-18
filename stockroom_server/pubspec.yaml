@@ -65,3 +65,4 @@ serverpod:
       displayName: "Stockroom app"
       auto_launch: true
       target: lib/driver.dart
+      web-port: 8181

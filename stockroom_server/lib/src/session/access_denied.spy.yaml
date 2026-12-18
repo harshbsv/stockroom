@@ -1,0 +1,3 @@
+exception: AccessDenied
+fields:
+  message: String

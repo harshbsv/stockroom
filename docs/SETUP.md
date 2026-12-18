@@ -123,3 +123,68 @@ test database and commit synthetic fixtures there. Review any future repair
 migration for removal of the custom index or checks. Future product writes
 must uppercase SKUs before saving, set updatedAt on changes and keep stock
 changes within the audited service. The database rejects noncanonical SKUs.
+
+## M1.2 local sign-in
+
+Run from the server package after the M1.1 database steps. Use the existing
+runner with `serverpod start`. The Flutter web companion uses
+http://localhost:8181 and the API uses http://localhost:8080. If running
+Flutter separately, use `flutter run -d chrome --web-port=8181` from
+stockroom_flutter with the companion closed. Use localhost consistently.
+The second allowed origin is the Serverpod web server on port 8082.
+
+### Private demo accounts
+
+The current checkout was provisioned with random credentials in
+`stockroom_server/.dart_tool/demo.json` (owner read/write only). Open it
+privately and keep a copy in a password manager before cleaning build caches.
+The manager and staff keys correspond to manager@stockroom.example and
+staff@stockroom.example in Cedar & Finch Supply. Never commit or share this
+file. The server reads only the explicit one-shot request described below.
+
+For a fresh local database, run this once from stockroom_server. The example
+generates distinct random passwords locally. To use your own, prepare the
+same private JSON with manager and staff keys and distinct passwords of
+at least 16 characters, then copy it as shown below.
+
+    mkdir -p .dart_tool
+    python3 - <<'PY'
+    import json, os, secrets
+    os.umask(0o077)
+    with open('.dart_tool/demo.json', 'x') as f:
+        json.dump({role: secrets.token_urlsafe(24) for role in ('manager', 'staff')}, f)
+    PY
+    cp -n .dart_tool/demo.json .dart_tool/provision.json
+
+Start the server or perform a server hot restart. The server consumes
+provision.json after a successful transaction. It checks development mode,
+the database name and the embedded cluster's data directory. Repeating the
+copy and restart preserves matching accounts and passwords. An existing
+registration without the expected active membership, a role mismatch or
+ambiguous workspace fails provisioning. Resolve conflicts privately.
+A failed request remains on disk for correction. Do not leave a pending
+request in place. No registration flow assigns membership.
+
+### Session and authorization checks
+
+Run `dart test` in stockroom_server and `flutter test` in stockroom_flutter.
+In a clean browser profile, try an incorrect password, then sign in with
+each account. Check the workspace and role, reload the tab, restart the
+server and reload again. Sign out and reload to verify sign-in is required.
+Do not copy cookies, login responses or verification codes into logs.
+
+The Flutter app enables Serverpod cookie auth on web. Only localhost
+development uses insecure HTTP. Staging and production are unconfigured
+templates. Before any hosted use configure authCookie with secure true,
+exact owned HTTPS allowedOrigins, and a compatible same-site API, preferably
+same-origin. See https://docs.serverpod.dev/concepts/authentication/web-authentication.
+The direct serverpod_auth_idp_client dependency uses the existing 4.2.0
+package to distinguish credential and throttling exceptions by type.
+
+The role enum is shared with the generated client. Membership and workspace
+rows remain server-only. session.me returns the membership ID as the caller's
+workspace identity, workspace name, currency, time zone and verified role.
+For each future protected operation require login, resolve Authorization
+again, require managerOnly where appropriate and include the resolved
+workspaceId in database predicates. Use the operation's transaction for
+authorization when performing transactional writes.

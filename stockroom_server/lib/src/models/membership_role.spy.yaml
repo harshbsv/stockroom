@@ -1,5 +1,4 @@
 enum: MembershipRole
-serverOnly: true
 serialized: byName
 values:
   - manager

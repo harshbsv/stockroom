@@ -1,0 +1,7 @@
+class: SessionContext
+fields:
+  membershipId: int
+  workspaceName: String
+  currencyCode: String
+  timeZone: String
+  role: MembershipRole

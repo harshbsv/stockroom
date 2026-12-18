@@ -17,7 +17,13 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _iaic;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'greetings/greeting.dart' as _izw8z7ou;
+import 'membership_role.dart' as _iur1rrwm;
+import 'session/access_denied.dart' as _im82x1wp;
+import 'session/session_context.dart' as _ilkhvn4y;
 export 'greetings/greeting.dart';
+export 'membership_role.dart';
+export 'session/access_denied.dart';
+export 'session/session_context.dart';
 export 'client.dart';
 
 class Protocol extends _isc.SerializationManager
@@ -34,13 +40,24 @@ class Protocol extends _isc.SerializationManager
         this,
         types: const [
           _isc.getType<_izw8z7ou.Greeting>,
+          _isc.getType<_iur1rrwm.MembershipRole>,
+          _isc.getType<_im82x1wp.AccessDenied>,
+          _isc.getType<_ilkhvn4y.SessionContext>,
           _isc.getType<_izw8z7ou.Greeting?>,
+          _isc.getType<_iur1rrwm.MembershipRole?>,
+          _isc.getType<_im82x1wp.AccessDenied?>,
+          _isc.getType<_ilkhvn4y.SessionContext?>,
         ],
         modules: const [
           _iaic.Protocol.new,
           _iacc.Protocol.new,
         ],
-        classNames: const ['Greeting'],
+        classNames: const [
+          'Greeting',
+          'MembershipRole',
+          'AccessDenied',
+          'SessionContext',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -70,8 +87,28 @@ class Protocol extends _isc.SerializationManager
     if (t == _izw8z7ou.Greeting) {
       return _izw8z7ou.Greeting.fromJson(data) as T;
     }
+    if (t == _iur1rrwm.MembershipRole) {
+      return _iur1rrwm.MembershipRole.fromJson(data) as T;
+    }
+    if (t == _im82x1wp.AccessDenied) {
+      return _im82x1wp.AccessDenied.fromJson(data) as T;
+    }
+    if (t == _ilkhvn4y.SessionContext) {
+      return _ilkhvn4y.SessionContext.fromJson(data) as T;
+    }
     if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
       return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iur1rrwm.MembershipRole?>()) {
+      return (data != null ? _iur1rrwm.MembershipRole.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_im82x1wp.AccessDenied?>()) {
+      return (data != null ? _im82x1wp.AccessDenied.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_ilkhvn4y.SessionContext?>()) {
+      return (data != null ? _ilkhvn4y.SessionContext.fromJson(data) : null)
+          as T;
     }
     final modules = deserializationMetadata.modulesForDeserialization(
       t,
@@ -89,6 +126,9 @@ class Protocol extends _isc.SerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _izw8z7ou.Greeting => 'Greeting',
+      _iur1rrwm.MembershipRole => 'MembershipRole',
+      _im82x1wp.AccessDenied => 'AccessDenied',
+      _ilkhvn4y.SessionContext => 'SessionContext',
       _ => null,
     };
   }
@@ -105,6 +145,12 @@ class Protocol extends _isc.SerializationManager
     switch (data) {
       case _izw8z7ou.Greeting():
         return 'Greeting';
+      case _iur1rrwm.MembershipRole():
+        return 'MembershipRole';
+      case _im82x1wp.AccessDenied():
+        return 'AccessDenied';
+      case _ilkhvn4y.SessionContext():
+        return 'SessionContext';
     }
     className = _iaic.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -129,6 +175,15 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Greeting') {
       return deserialize<_izw8z7ou.Greeting>(data['data']);
+    }
+    if (dataClassName == 'MembershipRole') {
+      return deserialize<_iur1rrwm.MembershipRole>(data['data']);
+    }
+    if (dataClassName == 'AccessDenied') {
+      return deserialize<_im82x1wp.AccessDenied>(data['data']);
+    }
+    if (dataClassName == 'SessionContext') {
+      return deserialize<_ilkhvn4y.SessionContext>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       return _iaic.Protocol().deserializeByClassName({

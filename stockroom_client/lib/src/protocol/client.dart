@@ -19,6 +19,8 @@ import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 import 'package:stockroom_client/src/protocol/greetings/greeting.dart'
     as _iedjosuv;
+import 'package:stockroom_client/src/protocol/session/session_context.dart'
+    as _i18b37z8;
 import 'protocol.dart' as _il2as5qe;
 
 /// By extending [EmailOtpIdpBaseEndpoint], the email identity provider
@@ -370,6 +372,21 @@ class EndpointGreeting extends _isc.EndpointRef {
       );
 }
 
+/// {@category Endpoint}
+class EndpointSession extends _isc.EndpointRef {
+  EndpointSession(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'session';
+
+  _ida.Future<_i18b37z8.SessionContext> me() =>
+      caller.callServerEndpoint<_i18b37z8.SessionContext>(
+        'session',
+        'me',
+        {},
+      );
+}
+
 class Modules {
   Modules(Client client) : _client = client;
 
@@ -414,6 +431,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
+  late final EndpointSession session = EndpointSession(this);
+
   late final Modules modules = Modules(this);
 
   @override
@@ -421,6 +440,7 @@ class Client extends _isc.ServerpodClientShared {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
     'greeting': greeting,
+    'session': session,
   };
 
   @override

@@ -5,6 +5,7 @@ import 'package:serverpod_auth_idp_server/providers/email.dart';
 import 'package:serverpod_cloud_storage/serverpod_cloud_storage.dart';
 
 import 'src/cache_busting.dart';
+import 'src/dev/provision.dart';
 import 'src/generated/serverpod.dart';
 import 'src/web/routes/app_config_route.dart';
 
@@ -102,4 +103,5 @@ void run(List<String> args) async {
 
   // Start the server.
   await pod.start();
+  await provisionDevelopmentAccounts(pod);
 }

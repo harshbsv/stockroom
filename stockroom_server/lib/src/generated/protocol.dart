@@ -21,11 +21,15 @@ import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership.dart' as _iu35fd1a;
 import 'membership_role.dart' as _iur1rrwm;
 import 'product.dart' as _i8ctgxfn;
+import 'session/access_denied.dart' as _im82x1wp;
+import 'session/session_context.dart' as _ilkhvn4y;
 import 'workspace.dart' as _io6eoug6;
 export 'greetings/greeting.dart';
 export 'membership.dart';
 export 'membership_role.dart';
 export 'product.dart';
+export 'session/access_denied.dart';
+export 'session/session_context.dart';
 export 'workspace.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
@@ -45,11 +49,15 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iu35fd1a.Membership>,
           _is.getType<_iur1rrwm.MembershipRole>,
           _is.getType<_i8ctgxfn.Product>,
+          _is.getType<_im82x1wp.AccessDenied>,
+          _is.getType<_ilkhvn4y.SessionContext>,
           _is.getType<_io6eoug6.Workspace>,
           _is.getType<_izw8z7ou.Greeting?>,
           _is.getType<_iu35fd1a.Membership?>,
           _is.getType<_iur1rrwm.MembershipRole?>,
           _is.getType<_i8ctgxfn.Product?>,
+          _is.getType<_im82x1wp.AccessDenied?>,
+          _is.getType<_ilkhvn4y.SessionContext?>,
           _is.getType<_io6eoug6.Workspace?>,
         ],
         modules: const [
@@ -62,6 +70,8 @@ class Protocol extends _is.DatabaseSerializationManager
           'Membership',
           'MembershipRole',
           'Product',
+          'AccessDenied',
+          'SessionContext',
           'Workspace',
         ],
       );
@@ -401,6 +411,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _i8ctgxfn.Product) {
       return _i8ctgxfn.Product.fromJson(data) as T;
     }
+    if (t == _im82x1wp.AccessDenied) {
+      return _im82x1wp.AccessDenied.fromJson(data) as T;
+    }
+    if (t == _ilkhvn4y.SessionContext) {
+      return _ilkhvn4y.SessionContext.fromJson(data) as T;
+    }
     if (t == _io6eoug6.Workspace) {
       return _io6eoug6.Workspace.fromJson(data) as T;
     }
@@ -416,6 +432,13 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_i8ctgxfn.Product?>()) {
       return (data != null ? _i8ctgxfn.Product.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_im82x1wp.AccessDenied?>()) {
+      return (data != null ? _im82x1wp.AccessDenied.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ilkhvn4y.SessionContext?>()) {
+      return (data != null ? _ilkhvn4y.SessionContext.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_io6eoug6.Workspace?>()) {
       return (data != null ? _io6eoug6.Workspace.fromJson(data) : null) as T;
@@ -439,6 +462,8 @@ class Protocol extends _is.DatabaseSerializationManager
       _iu35fd1a.Membership => 'Membership',
       _iur1rrwm.MembershipRole => 'MembershipRole',
       _i8ctgxfn.Product => 'Product',
+      _im82x1wp.AccessDenied => 'AccessDenied',
+      _ilkhvn4y.SessionContext => 'SessionContext',
       _io6eoug6.Workspace => 'Workspace',
       _ => null,
     };
@@ -462,6 +487,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'MembershipRole';
       case _i8ctgxfn.Product():
         return 'Product';
+      case _im82x1wp.AccessDenied():
+        return 'AccessDenied';
+      case _ilkhvn4y.SessionContext():
+        return 'SessionContext';
       case _io6eoug6.Workspace():
         return 'Workspace';
     }
@@ -501,6 +530,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Product') {
       return deserialize<_i8ctgxfn.Product>(data['data']);
+    }
+    if (dataClassName == 'AccessDenied') {
+      return deserialize<_im82x1wp.AccessDenied>(data['data']);
+    }
+    if (dataClassName == 'SessionContext') {
+      return deserialize<_ilkhvn4y.SessionContext>(data['data']);
     }
     if (dataClassName == 'Workspace') {
       return deserialize<_io6eoug6.Workspace>(data['data']);

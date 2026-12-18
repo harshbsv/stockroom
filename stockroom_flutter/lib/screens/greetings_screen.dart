@@ -2,11 +2,12 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-import '../client.dart';
+import 'package:stockroom_client/stockroom_client.dart';
 
 class GreetingsScreen extends StatefulWidget {
   final Future<void> Function()? onSignOut;
-  const GreetingsScreen({super.key, this.onSignOut});
+  final Client client;
+  const GreetingsScreen({required this.client, super.key, this.onSignOut});
 
   @override
   State<GreetingsScreen> createState() => _GreetingsScreenState();
@@ -27,7 +28,9 @@ class _GreetingsScreenState extends State<GreetingsScreen> {
   /// is successful.
   void _callHello() async {
     try {
-      final result = await client.greeting.hello(_textEditingController.text);
+      final result = await widget.client.greeting.hello(
+        _textEditingController.text,
+      );
       setState(() {
         _errorMessage = null;
         _resultMessage = result.message;
