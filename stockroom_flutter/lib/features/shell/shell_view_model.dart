@@ -22,11 +22,19 @@ class ShellViewModel extends ChangeNotifier {
   );
   Destination _current = Destination.overview;
   Destination get current => _current;
+  String _productQuery = '';
+  String get productQuery => _productQuery;
+  void openProduct(String sku) {
+    _productQuery = sku;
+    open(Destination.products.path);
+  }
+
   void open(String path) {
     final next =
         destinations.where((d) => d.path == path).firstOrNull ??
         Destination.overview;
     if (next == _current) return;
+    if (next != Destination.products) _productQuery = '';
     _current = next;
     notifyListeners();
   }

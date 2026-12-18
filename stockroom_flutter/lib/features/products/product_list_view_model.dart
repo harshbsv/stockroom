@@ -4,12 +4,13 @@ import 'product_repository.dart';
 
 class ProductListViewModel extends ChangeNotifier {
   final ProductRepository _repo;
-  ProductListViewModel(this._repo);
+  ProductListViewModel(this._repo, {String initialQuery = ''})
+    : _query = initialQuery;
   static const pageSize = 10;
   Timer? _timer;
   int _revision = 0;
   bool _disposed = false;
-  String _query = '';
+  String _query;
   ProductStatus _status = ProductStatus.active;
   ProductStatus get status => _status;
   ProductCategory? _category;

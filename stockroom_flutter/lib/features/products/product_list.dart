@@ -10,7 +10,9 @@ import 'product_repository.dart';
 class ProductList extends StatefulWidget {
   final ProductRepository repository;
   final bool manager;
+  final String initialQuery;
   const ProductList({
+    this.initialQuery = "",
     super.key,
     required this.repository,
     required this.manager,
@@ -25,7 +27,11 @@ class _ProductListState extends State<ProductList> {
   @override
   void initState() {
     super.initState();
-    model = ProductListViewModel(widget.repository)..load();
+    searchText.text = widget.initialQuery;
+    model = ProductListViewModel(
+      widget.repository,
+      initialQuery: widget.initialQuery,
+    )..load();
   }
 
   @override

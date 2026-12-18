@@ -80,3 +80,78 @@ A Serde response can hold Option<DashboardFinances> with
 `#[serde(skip_serializing_if = "Option::is_none")]`. Build it only for a
 verified manager. Test the serialized staff JSON and the exact midnight
 edges against a real PostgreSQL test database.
+
+## M3.2 Flutter dashboard study guide
+
+### Five files to read first
+
+1. [dashboard_repository.dart](../stockroom_flutter/lib/features/dashboard/dashboard_repository.dart) wraps the generated EndpointDashboard, preserving server errors and translating connection and authorization failures.
+2. [dashboard_view_model.dart](../stockroom_flutter/lib/features/dashboard/dashboard_view_model.dart) owns the current request revision, presentation snapshot, loading and error state. Follow refresh and formatPaise.
+3. [dashboard_view.dart](../stockroom_flutter/lib/features/dashboard/dashboard_view.dart) shows route ownership, ListenableBuilder, refresh, receipt navigation and responsive panel placement.
+4. [dashboard_widgets.dart](../stockroom_flutter/lib/features/dashboard/dashboard_widgets.dart) contains the adaptive metric grid and actionable preview rows.
+5. [revenue_chart.dart](../stockroom_flutter/lib/features/dashboard/revenue_chart.dart) converts exact daily amounts into native Flutter bars and accessible labels.
+
+### Data and authorization
+
+The application constructs DashboardRepository from client.dashboard and
+injects it through the router and WorkspaceShell. Overview owns and disposes
+a DashboardViewModel. It loads the summary when mounted. Nothing in build
+queries the backend.
+
+PostgreSQL already sees the complete workspace, the active membership and
+the committed sales and inventory in one consistent snapshot. Flutter only
+has two short previews. Never sum those previews to infer counts, revenue
+or valuation. The manager receives current valuation plus today's revenue
+and the seven-day series. Staff retain individual authorized receipt totals.
+The ViewModel requires both the verified manager role and a supplied
+finances object to build the financial presentation state. The backend
+remains the security boundary.
+
+### Refresh and navigation
+
+Loading and successful or failed completion notify the listening widgets.
+A refresh keeps the prior snapshot visible while in progress and shows a
+progress bar. Each request gets a revision. Only the newest response may
+replace data or show an error. Failure clears the old values and offers
+Retry. The updated time is the client-observed success time in IST. The
+business date comes separately from the server.
+
+Returning from Products, Sales or Inventory mounts a new Overview and
+fetches current data. A receipt ID change also replaces an already visible
+dashboard if an outstanding checkout finishes after navigation. Session
+changes discard the protected navigator and its ViewModel. Disposal clears
+the snapshot and invalidates outstanding work. Changes from other tabs
+require manual refresh. There are no subscriptions or polling.
+
+A receipt row opens the existing sale.get dialog. An alert opens the shared
+Products view with the SKU as its initial search. This uses the catalog's
+existing name or SKU substring search, so more than one match is possible.
+
+### Chart and layout
+
+Parse each integer paise string with BigInt. Indian grouping and the last
+two digits produce exact rupee labels. Each bar is proportional to the
+largest supplied day. Integer division scales the ratio to millionths,
+and only that dimensionless ratio becomes a Flutter width fraction. Very
+small nonzero bars can fall below a pixel. Every value still has an exact
+visible currency label and a semantic description including the full date.
+Zero days have no fill. All-zero and empty series have separate messages.
+Date labels use the supplied calendar dates without device timezone conversion.
+
+The shell provides the available width after navigation and padding.
+LayoutBuilder uses four, two or one metric columns according to width,
+text scale and number length. At 790 logical pixels of content width the
+activity panels can sit side by side. Narrow charts place tracks below
+the labels. Icons supplement text and stock statuses use words as well
+as color. The refresh control and interactive rows use Material focus
+and keyboard behavior.
+
+### Verification and limits
+
+[Chrome captures](screenshots/m3.2/) use the existing fictional M2 inventory
+and staff sale. No catalog or ledger writes are needed to view them.
+The current server supports modern Asia/Kolkata only. It computes active
+stock valuation on each request, and query plans were reviewed on a small
+development dataset. No production-scale benchmark or live refresh is
+implied. The M3.1 SQL extensions and expected verifier differences remain
+as documented in [setup](SETUP.md).

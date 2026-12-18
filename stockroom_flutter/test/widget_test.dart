@@ -1,3 +1,4 @@
+import 'fake_dashboard.dart';
 import 'fake_sales.dart';
 import 'fake_inventory.dart';
 import 'fake_products.dart';
@@ -73,6 +74,7 @@ void main() {
     final repo = FakeAuth()..failure = AuthFailure.credentials;
     await tester.pumpWidget(
       StockroomApp(
+        dashboard: fakeDashboard(),
         sales: fakeSales(),
         inventory: fakeInventory(),
         products: FakeProducts(),
@@ -137,6 +139,7 @@ void main() {
         repo.changes.value = 'restored';
         await tester.pumpWidget(
           StockroomApp(
+            dashboard: fakeDashboard(),
             sales: fakeSales(),
             inventory: fakeInventory(),
             products: FakeProducts(),
@@ -145,6 +148,11 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        if (width == 360) {
+          await tester.tap(find.byType(DrawerButton));
+          await tester.pumpAndSettle();
+          expect(find.byType(Drawer), findsOneWidget);
+        }
         expect(
           find.text('Reports'),
           role == 'staff' ? findsNothing : findsWidgets,
@@ -154,9 +162,6 @@ void main() {
           role == 'staff' ? findsNothing : findsWidgets,
         );
         if (width == 360) {
-          await tester.tap(find.byType(DrawerButton));
-          await tester.pumpAndSettle();
-          expect(find.byType(Drawer), findsOneWidget);
           await tester.tap(
             find.descendant(
               of: find.byType(Drawer),
@@ -184,6 +189,7 @@ void main() {
   testWidgets('empty form stays on sign in', (tester) async {
     await tester.pumpWidget(
       StockroomApp(
+        dashboard: fakeDashboard(),
         sales: fakeSales(),
         inventory: fakeInventory(),
         products: FakeProducts(),
@@ -214,6 +220,7 @@ void main() {
     repo.changes.value = 'restored';
     await tester.pumpWidget(
       StockroomApp(
+        dashboard: fakeDashboard(),
         sales: fakeSales(),
         inventory: fakeInventory(),
         products: FakeProducts(),

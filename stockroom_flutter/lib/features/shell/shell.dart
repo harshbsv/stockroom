@@ -1,6 +1,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../../core/design.dart';
+import '../dashboard/dashboard_repository.dart';
+import '../dashboard/dashboard_view.dart';
 import '../sales/cart_view_model.dart';
 import '../sales/sales_view.dart';
 import '../../core/states.dart';
@@ -19,14 +21,6 @@ extension on Destination {
     Destination.reports => Icons.bar_chart_rounded,
     Destination.settings => Icons.settings_outlined,
   };
-  String get description => switch (this) {
-    Destination.products => 'Browse the catalog and stock levels',
-    Destination.inventory => 'Receive stock and review movements',
-    Destination.sales => 'Record sales and view past orders',
-    Destination.reports => 'Review and export sales reports',
-    Destination.settings => 'Manage account preferences',
-    Destination.overview => 'Explore your workspace',
-  };
 }
 
 class WorkspaceShell extends StatelessWidget {
@@ -34,12 +28,14 @@ class WorkspaceShell extends StatelessWidget {
   final VoidCallback signOut;
   final ProductRepository products;
   final InventoryRepository inventory;
+  final DashboardRepository dashboard;
   final CartViewModel cart;
   const WorkspaceShell({
     super.key,
     required this.model,
     required this.products,
     required this.inventory,
+    required this.dashboard,
     required this.cart,
     required this.signOut,
   });
@@ -221,18 +217,29 @@ class WorkspaceShell extends StatelessWidget {
                       key: ValueKey(active),
                       padding: EdgeInsets.all(mobile ? Design.lg : Design.xxl),
                       children: [
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            active.label,
-                            style: mobile
-                                ? type.headlineMedium
-                                : type.headlineLarge,
+                        if (active != Destination.overview) ...[
+                          Semantics(
+                            header: true,
+                            child: Text(
+                              active.label,
+                              style: mobile
+                                  ? type.headlineMedium
+                                  : type.headlineLarge,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: Design.xl),
+                          const SizedBox(height: Design.xl),
+                        ],
                         if (active == Destination.overview)
-                          _Overview(model)
+                          ListenableBuilder(
+                            listenable: cart,
+                            builder: (context, _) => DashboardView(
+                              key: ValueKey((member, cart.receipt?.id)),
+                              repository: dashboard,
+                              sales: cart.sales,
+                              manager: member.role == 'manager',
+                              openProduct: model.openProduct,
+                            ),
+                          )
                         else if (active == Destination.inventory &&
                             member.role == 'manager')
                           ListenableBuilder(
@@ -251,6 +258,7 @@ class WorkspaceShell extends StatelessWidget {
                             listenable: cart,
                             builder: (context, _) => ProductList(
                               key: ValueKey(cart.receipt?.id),
+                              initialQuery: model.productQuery,
                               repository: products,
                               manager: member.role == "manager",
                             ),
@@ -273,197 +281,4 @@ class WorkspaceShell extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Overview extends StatelessWidget {
-  final ShellViewModel model;
-  const _Overview(this.model);
-  @override
-  Widget build(BuildContext context) {
-    final type = Theme.of(context).textTheme;
-    return LayoutBuilder(
-      builder: (context, box) {
-        final wide = box.maxWidth >= 640;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: double.infinity,
-              padding: EdgeInsets.all(wide ? Design.xxl : Design.xl),
-              decoration: BoxDecoration(
-                color: const Color(0xffdef5ef),
-                borderRadius: Design.radius,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'WELCOME TO',
-                          style: Design.label.copyWith(color: Design.teal),
-                        ),
-                        const SizedBox(height: Design.sm),
-                        Text(
-                          model.member.workspace,
-                          style: wide ? type.headlineMedium : type.titleLarge,
-                        ),
-                        const SizedBox(height: Design.sm),
-                        const Text(
-                          'Browse your product catalog and check current stock levels.',
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (wide)
-                    const SizedBox(
-                      width: 220,
-                      height: 120,
-                      child: CustomPaint(painter: _Parcels()),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: Design.xxl),
-            Text('Workspace sections', style: type.titleLarge),
-            const SizedBox(height: Design.lg),
-            Wrap(
-              spacing: Design.lg,
-              runSpacing: Design.lg,
-              children: [
-                for (final d in model.destinations.where(
-                  (d) => d != Destination.overview && d != Destination.settings,
-                ))
-                  SizedBox(
-                    width: wide ? (box.maxWidth - Design.lg) / 2 : box.maxWidth,
-                    child: Material(
-                      color: Colors.white,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: Design.radius,
-                        side: const BorderSide(color: Design.border),
-                      ),
-                      child: InkWell(
-                        onTap: () => model.open(d.path),
-                        borderRadius: Design.radius,
-                        child: Padding(
-                          padding: EdgeInsets.all(wide ? Design.xl : Design.lg),
-                          child: Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.all(Design.md),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xffe6f6f3),
-                                  borderRadius: Design.control,
-                                ),
-                                child: Icon(d.icon, color: Design.teal),
-                              ),
-                              const SizedBox(width: Design.lg),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(d.label, style: type.titleMedium),
-                                    const SizedBox(height: 4),
-                                    Text(d.description),
-                                  ],
-                                ),
-                              ),
-                              const Icon(
-                                Icons.chevron_right,
-                                color: Design.muted,
-                                size: 20,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-// Isometric cartons drawn from three faces and a strip of packing tape.
-class _Parcels extends CustomPainter {
-  const _Parcels();
-  @override
-  void paint(Canvas canvas, Size size) {
-    void box(
-      double x,
-      double y,
-      double scale,
-      Color top,
-      Color left,
-      Color right,
-    ) {
-      canvas.save();
-      canvas.translate(x, y);
-      canvas.scale(scale);
-      void face(Color color, List<Offset> points) => canvas.drawPath(
-        Path()..addPolygon(points, true),
-        Paint()..color = color,
-      );
-      face(top, const [
-        Offset(0, 0),
-        Offset(40, 18),
-        Offset(0, 36),
-        Offset(-40, 18),
-      ]);
-      face(left, const [
-        Offset(-40, 18),
-        Offset(0, 36),
-        Offset(0, 80),
-        Offset(-40, 62),
-      ]);
-      face(right, const [
-        Offset(40, 18),
-        Offset(0, 36),
-        Offset(0, 80),
-        Offset(40, 62),
-      ]);
-      face(Colors.white70, const [
-        Offset(15, 7),
-        Offset(25, 11),
-        Offset(-15, 29),
-        Offset(-15, 44),
-        Offset(-25, 40),
-        Offset(-25, 25),
-      ]);
-      canvas.restore();
-    }
-
-    box(
-      112,
-      0,
-      1.18,
-      const Color(0xff5ed4bc),
-      const Color(0xff168678),
-      const Color(0xff115e59),
-    );
-    box(
-      53,
-      48,
-      .88,
-      const Color(0xff9ae6d6),
-      const Color(0xff39b9a3),
-      Design.teal,
-    );
-    box(
-      165,
-      56,
-      .78,
-      const Color(0xffffd69a),
-      const Color(0xffeaa95f),
-      const Color(0xffb86832),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_Parcels old) => false;
 }

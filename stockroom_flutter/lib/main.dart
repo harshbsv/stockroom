@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'client.dart';
+import 'features/dashboard/dashboard_repository.dart';
 import 'features/sales/sales_repository.dart';
 import 'features/sales/cart_view_model.dart';
 import 'features/inventory/inventory_repository.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
   runApp(
     StockroomApp(
       repository: ServerpodAuthRepository(client),
+      dashboard: DashboardRepository(client.dashboard),
       sales: SalesRepository(client.sale, createPendingStore(client.host)),
       inventory: InventoryRepository(
         client.stock,
@@ -36,11 +38,13 @@ class StockroomApp extends StatefulWidget {
   final AuthRepository repository;
   final ProductRepository products;
   final InventoryRepository inventory;
+  final DashboardRepository dashboard;
   final SalesRepository sales;
   const StockroomApp({
     super.key,
     required this.products,
     required this.inventory,
+    required this.dashboard,
     required this.sales,
     required this.repository,
   });
@@ -57,7 +61,13 @@ class _StockroomAppState extends State<StockroomApp>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     auth = AuthViewModel(widget.repository);
-    router = _Router(auth, widget.products, widget.inventory, widget.sales);
+    router = _Router(
+      auth,
+      widget.products,
+      widget.inventory,
+      widget.sales,
+      widget.dashboard,
+    );
     auth.initialize();
   }
 
@@ -101,8 +111,15 @@ class _Router extends RouterDelegate<String>
   final AuthViewModel auth;
   final ProductRepository products;
   final InventoryRepository inventory;
+  final DashboardRepository dashboard;
   final SalesRepository sales;
-  _Router(this.auth, this.products, this.inventory, this.sales) {
+  _Router(
+    this.auth,
+    this.products,
+    this.inventory,
+    this.sales,
+    this.dashboard,
+  ) {
     auth.addListener(_sync);
   }
   @override
@@ -171,6 +188,7 @@ class _Router extends RouterDelegate<String>
             model: shell!,
             products: products,
             inventory: inventory,
+            dashboard: dashboard,
             cart: cart!,
             signOut: auth.signOut,
           ),
