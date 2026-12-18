@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: stockroom
+      POSTGRES_PASSWORD: "synthetic-demo-only-1"
+    volumes:
+      - stockroom_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: stockroom_test
+      POSTGRES_PASSWORD: "synthetic-demo-only-2"
+    volumes:
+      - stockroom_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  stockroom_data:
+  stockroom_test_data:
