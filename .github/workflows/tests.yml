@@ -1,50 +1,37 @@
-name: Tests
-
+name: Stockroom verification
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
+permissions:
+  contents: read
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
-    env:
-      VERSION: '4.2.0'
-      SERVERPOD_PASSWORD_database: 'synthetic-demo-only-2'
-      SERVERPOD_PASSWORD_redis: 'synthetic-demo-only-3'
-
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-
+        with:
+          persist-credentials: false
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.44.4'
-
-      # The test config sets `database.dataPath`, so the tests run against an
-      # embedded PostgreSQL that Serverpod starts itself. No Docker needed.
-      # The binaries are downloaded once and cached here between runs. The
-      # bundle changes with the Serverpod version, so the version is in the key.
-      - name: Cache embedded PostgreSQL binaries
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/serverpod/pg-binaries
-          key: serverpod-pg-binaries-${{runner.os}}-${{env.VERSION}}
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Install Serverpod CLI
-        run: |
-          dart install serverpod_cli@$VERSION
-          # `dart install` puts executables in the Dart data home, which is not
-          # on the PATH of a GitHub runner.
+          flutter-version: '3.50.3'
+      - run: flutter pub get --enforce-lockfile
+      - run: |
+          dart install serverpod_cli@4.2.0
           echo "${XDG_STATE_HOME:-$HOME/.local/state}/Dart/install/bin" >> "$GITHUB_PATH"
-
-      - name: Run Serverpod generator
-        working-directory: stockroom_server
+      - run: python3 scripts/local_setup.py --test-only
+      - working-directory: stockroom_server
         run: serverpod generate
-
-      - name: Run tests
-        working-directory: stockroom_server
-        run: dart test
+      - name: Check lockfile and generated files including new paths
+        run: test -z "$(git status --porcelain)"
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: dart analyze --fatal-infos
+      - working-directory: stockroom_server
+        run: STOCKROOM_FRESH_TEST=1 dart test -r expanded
+      - working-directory: stockroom_flutter
+        run: |
+          flutter analyze --no-pub
+          flutter test --no-pub -r expanded
+          flutter build web --release --no-pub --no-web-resources-cdn

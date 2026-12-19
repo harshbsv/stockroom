@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-No tests have been executed at the planning stage. Tests use isolated synthetic data only. Use generated Serverpod test tools for endpoint integration and Flutter's test framework for view models/widgets.
+See [M4.1 results](RELEASE_READINESS.md) for executed checks. Tests use isolated synthetic data only. Use generated Serverpod test tools for endpoint integration and Flutter's test framework for view models/widgets.
 
 ## Server tests
 

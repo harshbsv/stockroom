@@ -26,7 +26,6 @@ import 'dashboard/dashboard_error.dart' as _i0xl213i;
 import 'dashboard/dashboard_finances.dart' as _ixu1j9sg;
 import 'dashboard/dashboard_summary.dart' as _i3wz8gxu;
 import 'dashboard/low_stock_product.dart' as _ieenwgit;
-import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership_role.dart' as _iur1rrwm;
 import 'reports/report_error.dart' as _ih9kzjpt;
 import 'reports/sales_report_page.dart' as _isjy0y80;
@@ -57,7 +56,6 @@ export 'dashboard/dashboard_error.dart';
 export 'dashboard/dashboard_finances.dart';
 export 'dashboard/dashboard_summary.dart';
 export 'dashboard/low_stock_product.dart';
-export 'greetings/greeting.dart';
 export 'membership_role.dart';
 export 'reports/report_error.dart';
 export 'reports/sales_report_page.dart';
@@ -103,7 +101,6 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ixu1j9sg.DashboardFinances>,
           _isc.getType<_i3wz8gxu.DashboardSummary>,
           _isc.getType<_ieenwgit.LowStockProduct>,
-          _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_iur1rrwm.MembershipRole>,
           _isc.getType<_ih9kzjpt.ReportError>,
           _isc.getType<_isjy0y80.SalesReportPage>,
@@ -134,7 +131,6 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ixu1j9sg.DashboardFinances?>,
           _isc.getType<_i3wz8gxu.DashboardSummary?>,
           _isc.getType<_ieenwgit.LowStockProduct?>,
-          _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_iur1rrwm.MembershipRole?>,
           _isc.getType<_ih9kzjpt.ReportError?>,
           _isc.getType<_isjy0y80.SalesReportPage?>,
@@ -178,7 +174,6 @@ class Protocol extends _isc.SerializationManager
           'DashboardFinances',
           'DashboardSummary',
           'LowStockProduct',
-          'Greeting',
           'MembershipRole',
           'ReportError',
           'SalesReportPage',
@@ -255,9 +250,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _ieenwgit.LowStockProduct) {
       return _ieenwgit.LowStockProduct.fromJson(data) as T;
-    }
-    if (t == _izw8z7ou.Greeting) {
-      return _izw8z7ou.Greeting.fromJson(data) as T;
     }
     if (t == _iur1rrwm.MembershipRole) {
       return _iur1rrwm.MembershipRole.fromJson(data) as T;
@@ -354,9 +346,6 @@ class Protocol extends _isc.SerializationManager
     if (t == _isc.getType<_ieenwgit.LowStockProduct?>()) {
       return (data != null ? _ieenwgit.LowStockProduct.fromJson(data) : null)
           as T;
-    }
-    if (t == _isc.getType<_izw8z7ou.Greeting?>()) {
-      return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
     if (t == _isc.getType<_iur1rrwm.MembershipRole?>()) {
       return (data != null ? _iur1rrwm.MembershipRole.fromJson(data) : null)
@@ -494,7 +483,6 @@ class Protocol extends _isc.SerializationManager
       _ixu1j9sg.DashboardFinances => 'DashboardFinances',
       _i3wz8gxu.DashboardSummary => 'DashboardSummary',
       _ieenwgit.LowStockProduct => 'LowStockProduct',
-      _izw8z7ou.Greeting => 'Greeting',
       _iur1rrwm.MembershipRole => 'MembershipRole',
       _ih9kzjpt.ReportError => 'ReportError',
       _isjy0y80.SalesReportPage => 'SalesReportPage',
@@ -549,8 +537,6 @@ class Protocol extends _isc.SerializationManager
         return 'DashboardSummary';
       case _ieenwgit.LowStockProduct():
         return 'LowStockProduct';
-      case _izw8z7ou.Greeting():
-        return 'Greeting';
       case _iur1rrwm.MembershipRole():
         return 'MembershipRole';
       case _ih9kzjpt.ReportError():
@@ -642,9 +628,6 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'LowStockProduct') {
       return deserialize<_ieenwgit.LowStockProduct>(data['data']);
-    }
-    if (dataClassName == 'Greeting') {
-      return deserialize<_izw8z7ou.Greeting>(data['data']);
     }
     if (dataClassName == 'MembershipRole') {
       return deserialize<_iur1rrwm.MembershipRole>(data['data']);

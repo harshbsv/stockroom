@@ -1,0 +1,11 @@
+**
+!pubspec.lock
+!stockroom_server/
+!stockroom_server/pubspec.yaml
+!stockroom_server/bin/**
+!stockroom_server/config/*.yaml
+stockroom_server/config/passwords.yaml
+!stockroom_server/lib/**
+!stockroom_server/migrations/**
+!stockroom_server/web/**
+stockroom_server/web/app/

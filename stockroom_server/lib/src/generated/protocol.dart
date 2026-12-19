@@ -27,7 +27,6 @@ import 'dashboard/dashboard_error.dart' as _i0xl213i;
 import 'dashboard/dashboard_finances.dart' as _ixu1j9sg;
 import 'dashboard/dashboard_summary.dart' as _i3wz8gxu;
 import 'dashboard/low_stock_product.dart' as _ieenwgit;
-import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership.dart' as _iu35fd1a;
 import 'membership_role.dart' as _iur1rrwm;
 import 'product.dart' as _i8ctgxfn;
@@ -64,7 +63,6 @@ export 'dashboard/dashboard_error.dart';
 export 'dashboard/dashboard_finances.dart';
 export 'dashboard/dashboard_summary.dart';
 export 'dashboard/low_stock_product.dart';
-export 'greetings/greeting.dart';
 export 'membership.dart';
 export 'membership_role.dart';
 export 'product.dart';
@@ -115,7 +113,6 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ixu1j9sg.DashboardFinances>,
           _is.getType<_i3wz8gxu.DashboardSummary>,
           _is.getType<_ieenwgit.LowStockProduct>,
-          _is.getType<_izw8z7ou.Greeting>,
           _is.getType<_iu35fd1a.Membership>,
           _is.getType<_iur1rrwm.MembershipRole>,
           _is.getType<_i8ctgxfn.Product>,
@@ -152,7 +149,6 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ixu1j9sg.DashboardFinances?>,
           _is.getType<_i3wz8gxu.DashboardSummary?>,
           _is.getType<_ieenwgit.LowStockProduct?>,
-          _is.getType<_izw8z7ou.Greeting?>,
           _is.getType<_iu35fd1a.Membership?>,
           _is.getType<_iur1rrwm.MembershipRole?>,
           _is.getType<_i8ctgxfn.Product?>,
@@ -203,7 +199,6 @@ class Protocol extends _is.DatabaseSerializationManager
           'DashboardFinances',
           'DashboardSummary',
           'LowStockProduct',
-          'Greeting',
           'Membership',
           'MembershipRole',
           'Product',
@@ -1114,9 +1109,6 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ieenwgit.LowStockProduct) {
       return _ieenwgit.LowStockProduct.fromJson(data) as T;
     }
-    if (t == _izw8z7ou.Greeting) {
-      return _izw8z7ou.Greeting.fromJson(data) as T;
-    }
     if (t == _iu35fd1a.Membership) {
       return _iu35fd1a.Membership.fromJson(data) as T;
     }
@@ -1230,9 +1222,6 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _is.getType<_ieenwgit.LowStockProduct?>()) {
       return (data != null ? _ieenwgit.LowStockProduct.fromJson(data) : null)
           as T;
-    }
-    if (t == _is.getType<_izw8z7ou.Greeting?>()) {
-      return (data != null ? _izw8z7ou.Greeting.fromJson(data) : null) as T;
     }
     if (t == _is.getType<_iu35fd1a.Membership?>()) {
       return (data != null ? _iu35fd1a.Membership.fromJson(data) : null) as T;
@@ -1389,7 +1378,6 @@ class Protocol extends _is.DatabaseSerializationManager
       _ixu1j9sg.DashboardFinances => 'DashboardFinances',
       _i3wz8gxu.DashboardSummary => 'DashboardSummary',
       _ieenwgit.LowStockProduct => 'LowStockProduct',
-      _izw8z7ou.Greeting => 'Greeting',
       _iu35fd1a.Membership => 'Membership',
       _iur1rrwm.MembershipRole => 'MembershipRole',
       _i8ctgxfn.Product => 'Product',
@@ -1450,8 +1438,6 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'DashboardSummary';
       case _ieenwgit.LowStockProduct():
         return 'LowStockProduct';
-      case _izw8z7ou.Greeting():
-        return 'Greeting';
       case _iu35fd1a.Membership():
         return 'Membership';
       case _iur1rrwm.MembershipRole():
@@ -1559,9 +1545,6 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'LowStockProduct') {
       return deserialize<_ieenwgit.LowStockProduct>(data['data']);
-    }
-    if (dataClassName == 'Greeting') {
-      return deserialize<_izw8z7ou.Greeting>(data['data']);
     }
     if (dataClassName == 'Membership') {
       return deserialize<_iu35fd1a.Membership>(data['data']);

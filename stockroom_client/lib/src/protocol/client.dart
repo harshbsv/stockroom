@@ -27,8 +27,6 @@ import 'package:stockroom_client/src/protocol/catalog/product_page.dart'
     as _i2w09823;
 import 'package:stockroom_client/src/protocol/dashboard/dashboard_summary.dart'
     as _i468wute;
-import 'package:stockroom_client/src/protocol/greetings/greeting.dart'
-    as _iedjosuv;
 import 'package:stockroom_client/src/protocol/reports/sales_report_page.dart'
     as _iqdl7nnx;
 import 'package:stockroom_client/src/protocol/sales/sale_command.dart'
@@ -460,24 +458,6 @@ class EndpointDashboard extends _isc.EndpointRef {
       );
 }
 
-/// This is an example endpoint that returns a greeting message through
-/// its [hello] method.
-/// {@category Endpoint}
-class EndpointGreeting extends _isc.EndpointRef {
-  EndpointGreeting(_isc.EndpointCaller caller) : super(caller);
-
-  @override
-  String get name => 'greeting';
-
-  /// Returns a personalized greeting message: "Hello {name}".
-  _ida.Future<_iedjosuv.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_iedjosuv.Greeting>(
-        'greeting',
-        'hello',
-        {'name': name},
-      );
-}
-
 /// {@category Endpoint}
 class EndpointReport extends _isc.EndpointRef {
   EndpointReport(_isc.EndpointCaller caller) : super(caller);
@@ -637,8 +617,6 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointDashboard dashboard = EndpointDashboard(this);
 
-  late final EndpointGreeting greeting = EndpointGreeting(this);
-
   late final EndpointReport report = EndpointReport(this);
 
   late final EndpointSale sale = EndpointSale(this);
@@ -655,7 +633,6 @@ class Client extends _isc.ServerpodClientShared {
     'jwtRefresh': jwtRefresh,
     'product': product,
     'dashboard': dashboard,
-    'greeting': greeting,
     'report': report,
     'sale': sale,
     'session': session,

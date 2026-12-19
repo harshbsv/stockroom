@@ -6,13 +6,17 @@ Stockroom is an independent portfolio project under development. It is not clien
 
 ## Status
 
-M0 scaffold under review. The generated greeting RPC, server integration test and Flutter web build passed. Inventory features are still planned. Do not interpret planned features as implemented functionality. The target for v0.1.0 is January 7, 2027, subject to testing and actual availability.
+Feature-frozen v0.1.0 candidate. The app implements role-scoped sign-in,
+catalog management, inventory movements, atomic sales, receipts, dashboard
+metrics and manager CSV reports. See [release readiness](docs/RELEASE_READINESS.md)
+for local evidence, limitations and remaining private hosting gates.
+No public release or production deployment has been verified.
 
-## Planned stack
+## Stack
 
 - Flutter and Dart, Material 3, responsive web-first UI
 - Flutter-native MVVM with ChangeNotifier, ListenableBuilder and ValueNotifier
-- Serverpod (4.2.0 scaffold)
+- Serverpod (4.2.0)
 - PostgreSQL (embedded development database initially; private external PostgreSQL 16+ for deployment if needed)
 - Git, CI, Linux, Docker Compose when useful for deployment
 
@@ -29,7 +33,8 @@ No GetX, Riverpod, BLoC, or Provider unless a later explicit architecture decisi
 - [Verification plan](docs/TEST_PLAN.md)
 - [Setup and deployment](docs/SETUP.md)
 - [Agent instructions](AGENTS.md)
-- [First Codex task](prompts/01-bootstrap.md)
+- [self-hosting runbook](docs/SELF_HOSTING.md)
+- [Engineering study guide](docs/STUDY.md)
 
 ## Local setup
 
@@ -39,4 +44,4 @@ Use the existing workspace and follow [local setup](docs/SETUP.md).
 
 Use synthetic sample inventory and fictional businesses. Never commit real account credentials, personal data, production database dumps or confidential work. Review the license and all files before a public release.
 
-Screenshots and runnable examples will be added after verified implementation.
+[Local browser captures](docs/screenshots/) use synthetic fixtures.

@@ -21,8 +21,6 @@ product:
   - archive:
 dashboard:
   - summary:
-greeting:
-  - hello:
 report:
   - sales:
   - exportSales:

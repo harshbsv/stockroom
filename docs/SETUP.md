@@ -1,6 +1,160 @@
-# Setup and deployment
+# Stockroom · isolated installation and QA
 
-## M0 local baseline · 18 December 2026
+Use this section for M4.1. Older sections below record milestone history.
+For private hosting see [Self-hosting](SELF_HOSTING.md). Do not run these fixture steps
+on an existing database.
+
+## Clean checkout
+
+Tested on x86-64 Linux with Flutter 3.50.3 stable (493b58a7f9), Dart
+3.14.3, Serverpod CLI and packages 4.2.0, embedded PostgreSQL 16.13,
+psql 18.7, Node 26.15.0, Chrome stable 159, Python 3, Bash and util-linux.
+The manifests allow Dart ^3.12.2 and Flutter ^3.44.4. Older versions were
+not tested. Use the tested toolchain with Git, native build tools and the
+PostgreSQL client utilities. Run as an ordinary user. Use an executable
+local filesystem with a short path for PostgreSQL sockets.
+
+Start in the repository after M4.1 is committed. A clone includes committed
+files only. The pre-commit rehearsal used c105a57 plus the reviewed working
+diff and new scripts copied into a separate clone.
+
+```bash
+set -e
+scratch=$(mktemp -d /tmp/stockroom.XXXXXX)
+git clone --no-local . "$scratch/app"
+cd "$scratch/app"
+flutter --version
+dart --version
+# If missing, dart install serverpod_cli@4.2.0
+serverpod version
+flutter pub get --enforce-lockfile
+python3 scripts/local_setup.py
+(cd stockroom_server && serverpod generate)
+git status --short
+dart analyze --fatal-infos
+dart format --output=none --set-exit-if-changed .
+(cd stockroom_server && dart build cli --target bin/main.dart --output build/qa)
+(cd stockroom_flutter && flutter analyze --no-pub && flutter test --no-pub -r expanded)
+(cd stockroom_flutter && flutter build web --release --no-pub --no-web-resources-cdn --dart-define=SERVER_URL=http://localhost:8080/)
+```
+
+Expect no tracked or untracked changes after generation. The helper exclusively
+creates ignored config/passwords.yaml and .dart_tool/demo.json under the
+server package with private permissions. It deliberately fails on existing
+files. It creates development and test credentials only. Use --test-only
+instead for CI. Never copy these inputs into a release or share their contents.
+
+Network access is needed for cold SDK, pub, embedded PostgreSQL and native
+hook caches. The rehearsal used installed SDKs and cached PostgreSQL binaries.
+The SQLite native hook also required its pinned binary, whose SHA-256 was
+checked against sqlite3 3.9.3. Build while online before isolating. Do not run
+Dart tests or builds concurrently with a JIT server in the same checkout.
+A concurrent run lost the temporary native Argon2 library. Sequential startup
+and the complete AOT bundle both authenticated successfully.
+
+## Start privately and verify the schema
+
+Run inside a disposable VM with external networking disconnected or use the
+following Linux namespace. Serverpod can listen on wildcard interfaces even
+when publicHost is localhost. This shell has only loopback. No host firewall
+change is needed. Exit if namespace setup is unavailable. For cold test
+caches, prewarm in a private build environment with outbound access first.
+
+```bash
+unshare --user --map-current-user --net --keep-caps bash -c 'ip link set lo up && ip -br link && exec bash --norc'
+# Inside the namespace, still at the checkout root
+(cd stockroom_server && STOCKROOM_FRESH_TEST=1 dart test -r expanded)
+cd stockroom_server
+export PGHOST="$PWD/.serverpod/development/run" PGPORT=5432 PGUSER=postgres PGDATABASE=stockroom
+umask 077
+start_qa() {
+  build/qa/bundle/bin/main --mode=development --apply-migrations >.dart_tool/qa.log 2>&1 &
+  qa_pid=$!
+  for attempt in {1..60}; do
+    kill -0 "$qa_pid" || return 1
+    if curl -fsS http://localhost:8080/readyz >/dev/null 2>&1; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+stop_qa() {
+  kill -INT "$qa_pid"
+  wait "$qa_pid" || test "$?" = 130
+}
+start_qa
+psql -Xw -v ON_ERROR_STOP=1 -c "select current_database(),current_setting('data_directory'),version from serverpod_migrations where module='stockroom'"
+```
+
+Confirm the isolated directory resolves to this checkout's
+.serverpod/development/pgdata and version 20261218144556982-sales before
+continuing. Stop on any command failure. In a new database Serverpod uses
+the latest definition.sql. An upgrade uses the intervening migration.sql
+files. The sales migration extends the original sale table in place.
+Do not create a new migration for this milestone.
+
+```bash
+psql -Xw -v ON_ERROR_STOP=1 -f sql/001_catalog_constraints.sql \
+  -f sql/002_stock_constraints.sql -f sql/003_sale_constraints.sql \
+  -f ../scripts/check_schema.sql
+stop_qa
+seed_qa() {
+  cp -n .dart_tool/demo.json .dart_tool/provision.json &&
+    touch .dart_tool/seed-products
+}
+seed_qa && start_qa
+# Wait for both one-shot files to disappear before counting or stopping.
+check_seed() {
+  for attempt in {1..60}; do
+    if test ! -e .dart_tool/provision.json && test ! -e .dart_tool/seed-products; then
+      psql -XAtw -c 'select (select count(*) from workspace),(select count(*) from membership),(select count(*) from product),(select count(*) from sale),(select count(*) from stock_movement)'
+      return
+    fi
+    sleep 1
+  done
+  return 1
+}
+check_seed
+stop_qa
+seed_qa && start_qa && check_seed
+```
+
+Both counts should be 1|2|20|0|0. Expect the partial membership index and
+seven composite FK verifier differences described below. The read-only
+schema script checks the supplemental names and prints the business FKs
+and indexes for review. Never repair these objects away. See
+[readiness](RELEASE_READINESS.md) for the exact expected differences.
+
+## Release browser verification
+
+Use only the fresh checkout above. Chrome and the Node server must run in
+the same namespace. Close other test clients. Start and finish on the same
+Kolkata date. Use CHROME_EXECUTABLE if Chrome has a different binary name.
+The harness refuses a cluster outside /tmp and checks the socket, data
+directory and fixture counts. It writes real synthetic transactions.
+
+```bash
+(cd .. && node scripts/release_smoke.mjs --isolated)
+stop_qa
+start_qa
+(cd .. && node scripts/release_smoke.mjs --isolated --check-restart)
+stop_qa
+exit
+```
+
+Expect PASS on both runs. Chrome uses the local build on localhost:8181
+and the API on localhost:8080. It signs in through Flutter, suppresses the
+first successful stock and sale responses, retries through the UI, checks
+role-specific projections, reconciles the CSV against SQL and checks logout.
+Product writes, adjustment, oversell and selected read assertions use browser
+RPC probes with the signed-in test session. The temporary profile and
+captures are private. Never upload profiles, dumps, logs or account files.
+An interrupted write run needs a new isolated checkout. No automatic
+database cleanup occurs. For an interactive development run on an isolated
+host use dart run bin/main.dart from stockroom_server and flutter run
+-d chrome --web-port=8181 from stockroom_flutter after completing setup.
+Do not run the companion and harness on the same port.
+
+## Historical notes · M0 local baseline · 18 December 2026
 
 The root pub workspace and pubspec.lock cover stockroom_server (API, config,
 migrations and integration tests), stockroom_client (generated RPC bindings)
@@ -9,7 +163,7 @@ and stockroom_flutter (demo). Keep this scaffold. Do not run create over it.
 Verified on Linux with Flutter 3.50.3 stable, Dart 3.14.3, Git 2.56.1,
 Serverpod CLI 4.2.0 (dart install), Serverpod and direct Serverpod auth,
 client, Flutter, storage and test packages 4.2.0. Both doctors passed.
-The existing workflow tests.yml pins CLI 4.2.0 and Flutter 3.44.4.
+The original workflow pinned CLI 4.2.0 and Flutter 3.44.4.
 That older Flutter combination and remote CI remain unverified.
 
 ### Run locally
@@ -18,7 +172,7 @@ From the root, restore dependencies on a fresh checkout with
 `flutter pub get --enforce-lockfile`. The verified workspace already had
 dependencies and a local stockroom_server/config/passwords.yaml. Keep that
 file private. A fresh checkout needs separately provisioned local secrets.
-No fresh clone or credential generation was tested.
+M4.1 supersedes this historical procedure.
 
     cd stockroom_server
     serverpod runner start
@@ -30,8 +184,7 @@ the interactive UI. pubspec.yaml declares an auto-launch Flutter companion.
 Use the addresses printed by status. Observed API http://localhost:8080/,
 Insights http://localhost:8081/ and server web http://localhost:8082/.
 The companion can have its own URL. Flutter lib/client.dart uses getServerUrl()
-and supports SERVER_URL. Enter StockroomM0 and press Send in the demo.
-Expect Hello StockroomM0.
+and supports SERVER_URL. The greeting demo was removed in M4.1.
 
 Server paths below are relative to stockroom_server. config/development.yaml
 and config/test.yaml use separate embedded PostgreSQL directories under
@@ -174,7 +327,7 @@ server and reload again. Sign out and reload to verify sign-in is required.
 Do not copy cookies, login responses or verification codes into logs.
 
 The Flutter app enables Serverpod cookie auth on web. Only localhost
-development uses insecure HTTP. Staging and production are unconfigured
+development uses insecure HTTP. At M1.2 staging and production were unconfigured
 templates. Before any hosted use configure authCookie with secure true,
 exact owned HTTPS allowedOrigins, and a compatible same-site API, preferably
 same-origin. See https://docs.serverpod.dev/concepts/authentication/web-authentication.

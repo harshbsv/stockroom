@@ -33,7 +33,6 @@ import '../auth/email_idp_endpoint.dart' as _iuc1hd5t;
 import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../catalog/product_endpoint.dart' as _i1mmzh3f;
 import '../dashboard/dashboard_endpoint.dart' as _izwoh05q;
-import '../greetings/greeting_endpoint.dart' as _il624ik7;
 import '../reports/report_endpoint.dart' as _iqte9uvc;
 import '../sales/sale_endpoint.dart' as _ix66b8hl;
 import '../session/session_endpoint.dart' as _i1tblwjg;
@@ -74,12 +73,6 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'dashboard',
-          null,
-        ),
-      'greeting': _il624ik7.GreetingEndpoint()
-        ..initialize(
-          server,
-          'greeting',
           null,
         ),
       'report': _iqte9uvc.ReportEndpoint()
@@ -551,31 +544,6 @@ class Endpoints extends _is.EndpointDispatch {
                 Map<String, dynamic> params,
               ) async => (endpoints['dashboard'] as _izwoh05q.DashboardEndpoint)
                   .summary(session),
-        ),
-      },
-    );
-    connectors['greeting'] = _is.EndpointConnector(
-      name: 'greeting',
-      endpoint: endpoints['greeting']!,
-      methodConnectors: {
-        'hello': _is.MethodConnector(
-          name: 'hello',
-          params: {
-            'name': _is.ParameterDescription(
-              name: 'name',
-              type: _is.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _is.Session session,
-                Map<String, dynamic> params,
-              ) async =>
-                  (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
-                    session,
-                    params['name'],
-                  ),
         ),
       },
     );

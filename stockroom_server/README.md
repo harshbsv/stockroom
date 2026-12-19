@@ -1,10 +1,6 @@
-# stockroom_server
+# Stockroom server
 
-This is the starting point for your Serverpod server.
-
-Start your server by running:
-
-    cd stockroom
-    serverpod start
-
-Press `Q` to stop the server and quit.
+Serverpod 4.2.0 owns the RPC contracts, authenticated services and migrations.
+Follow [isolated setup](../docs/SETUP.md) before starting the app. The
+generated schema needs all three supplemental scripts in sql/. See the
+[private hosting runbook](../docs/SELF_HOSTING.md) for deployment prerequisites.
