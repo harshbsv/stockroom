@@ -118,3 +118,27 @@ Business days use inclusive local midnight and exclusive next midnight.
 Inventory metrics describe current active products. Authentication and
 AccessDenied errors follow the existing session contracts. DashboardError
 with code overflow prevents returning unsafe numeric identifiers or counts.
+
+## M3.3 sales reporting
+
+Both RPCs require login and exactly one active manager membership. The server
+resolves the workspace. Both take required positional localStartDate and
+localEndDate strings in YYYY-MM-DD form, inclusive, from 1970 onwards in
+Asia/Kolkata. The interval must contain 1–90 calendar days. Named arguments
+below are explicit in the generated 4.2 client.
+
+- `report.sales(start, end, offset: 0, limit: 25)` returns SalesReportPage.
+  Offset is a nonnegative web-safe integer and limit is 1–100. Items are
+  SaleSummary records ordered by soldAt then id descending. saleCount is
+  the exact whole-period count. revenueMinor and averageMinor are decimal
+  strings of integer INR paise for that period. Round average to nearest
+  paise, ties up. Empty reports have zero for all three metrics.
+- `report.exportSales(start, end, maxRows: 5000)` returns CSV text, newest
+  first. maxRows may lower the ceiling to 1–5000. One row per sale, with
+  receipt_id, sold_at_utc, sold_at_ist, line_count, total and currency.
+  Total is decimal rupees with two digits after the point. Empty exports
+  contain only the header. Flutter Web saves the string as UTF-8.
+
+Authentication and AccessDenied follow session conventions. ReportError codes
+are validationFailed, overflow and exportTooLarge. No partial CSV is returned.
+Each call gets a fresh database snapshot. See [Reports](REPORTS.md).

@@ -1,6 +1,8 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../../core/design.dart';
+import '../reports/reports_repository.dart';
+import '../reports/sales_report_view.dart';
 import '../dashboard/dashboard_repository.dart';
 import '../dashboard/dashboard_view.dart';
 import '../sales/cart_view_model.dart';
@@ -28,6 +30,7 @@ class WorkspaceShell extends StatelessWidget {
   final VoidCallback signOut;
   final ProductRepository products;
   final InventoryRepository inventory;
+  final ReportsRepository reports;
   final DashboardRepository dashboard;
   final CartViewModel cart;
   const WorkspaceShell({
@@ -35,6 +38,7 @@ class WorkspaceShell extends StatelessWidget {
     required this.model,
     required this.products,
     required this.inventory,
+    required this.reports,
     required this.dashboard,
     required this.cart,
     required this.signOut,
@@ -250,6 +254,13 @@ class WorkspaceShell extends StatelessWidget {
                               products: products,
                               member: member.id,
                             ),
+                          )
+                        else if (active == Destination.reports &&
+                            member.role == 'manager')
+                          SalesReportView(
+                            key: ValueKey(member),
+                            repository: reports,
+                            sales: cart.sales,
                           )
                         else if (active == Destination.sales)
                           SalesView(cart: cart)

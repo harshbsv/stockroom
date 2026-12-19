@@ -29,6 +29,8 @@ import 'package:stockroom_client/src/protocol/dashboard/dashboard_summary.dart'
     as _i468wute;
 import 'package:stockroom_client/src/protocol/greetings/greeting.dart'
     as _iedjosuv;
+import 'package:stockroom_client/src/protocol/reports/sales_report_page.dart'
+    as _iqdl7nnx;
 import 'package:stockroom_client/src/protocol/sales/sale_command.dart'
     as _ihc8ia0p;
 import 'package:stockroom_client/src/protocol/sales/sale_details.dart'
@@ -477,6 +479,44 @@ class EndpointGreeting extends _isc.EndpointRef {
 }
 
 /// {@category Endpoint}
+class EndpointReport extends _isc.EndpointRef {
+  EndpointReport(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'report';
+
+  _ida.Future<_iqdl7nnx.SalesReportPage> sales(
+    String localStartDate,
+    String localEndDate, {
+    required int offset,
+    required int limit,
+  }) => caller.callServerEndpoint<_iqdl7nnx.SalesReportPage>(
+    'report',
+    'sales',
+    {
+      'localStartDate': localStartDate,
+      'localEndDate': localEndDate,
+      'offset': offset,
+      'limit': limit,
+    },
+  );
+
+  _ida.Future<String> exportSales(
+    String localStartDate,
+    String localEndDate, {
+    required int maxRows,
+  }) => caller.callServerEndpoint<String>(
+    'report',
+    'exportSales',
+    {
+      'localStartDate': localStartDate,
+      'localEndDate': localEndDate,
+      'maxRows': maxRows,
+    },
+  );
+}
+
+/// {@category Endpoint}
 class EndpointSale extends _isc.EndpointRef {
   EndpointSale(_isc.EndpointCaller caller) : super(caller);
 
@@ -599,6 +639,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointGreeting greeting = EndpointGreeting(this);
 
+  late final EndpointReport report = EndpointReport(this);
+
   late final EndpointSale sale = EndpointSale(this);
 
   late final EndpointSession session = EndpointSession(this);
@@ -614,6 +656,7 @@ class Client extends _isc.ServerpodClientShared {
     'product': product,
     'dashboard': dashboard,
     'greeting': greeting,
+    'report': report,
     'sale': sale,
     'session': session,
     'stock': stock,

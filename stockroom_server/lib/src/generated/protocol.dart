@@ -31,6 +31,8 @@ import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership.dart' as _iu35fd1a;
 import 'membership_role.dart' as _iur1rrwm;
 import 'product.dart' as _i8ctgxfn;
+import 'reports/report_error.dart' as _ih9kzjpt;
+import 'reports/sales_report_page.dart' as _isjy0y80;
 import 'sales/cart_line_input.dart' as _iz4ubkvd;
 import 'sales/sale_command.dart' as _ijl1sx2l;
 import 'sales/sale_details.dart' as _ifnqvt8d;
@@ -66,6 +68,8 @@ export 'greetings/greeting.dart';
 export 'membership.dart';
 export 'membership_role.dart';
 export 'product.dart';
+export 'reports/report_error.dart';
+export 'reports/sales_report_page.dart';
 export 'sales/cart_line_input.dart';
 export 'sales/sale_command.dart';
 export 'sales/sale_details.dart';
@@ -115,6 +119,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iu35fd1a.Membership>,
           _is.getType<_iur1rrwm.MembershipRole>,
           _is.getType<_i8ctgxfn.Product>,
+          _is.getType<_ih9kzjpt.ReportError>,
+          _is.getType<_isjy0y80.SalesReportPage>,
           _is.getType<_iz4ubkvd.CartLineInput>,
           _is.getType<_ijl1sx2l.SaleCommand>,
           _is.getType<_ifnqvt8d.SaleDetails>,
@@ -150,6 +156,8 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_iu35fd1a.Membership?>,
           _is.getType<_iur1rrwm.MembershipRole?>,
           _is.getType<_i8ctgxfn.Product?>,
+          _is.getType<_ih9kzjpt.ReportError?>,
+          _is.getType<_isjy0y80.SalesReportPage?>,
           _is.getType<_iz4ubkvd.CartLineInput?>,
           _is.getType<_ijl1sx2l.SaleCommand?>,
           _is.getType<_ifnqvt8d.SaleDetails?>,
@@ -199,6 +207,8 @@ class Protocol extends _is.DatabaseSerializationManager
           'Membership',
           'MembershipRole',
           'Product',
+          'ReportError',
+          'SalesReportPage',
           'CartLineInput',
           'SaleCommand',
           'SaleDetails',
@@ -1116,6 +1126,12 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _i8ctgxfn.Product) {
       return _i8ctgxfn.Product.fromJson(data) as T;
     }
+    if (t == _ih9kzjpt.ReportError) {
+      return _ih9kzjpt.ReportError.fromJson(data) as T;
+    }
+    if (t == _isjy0y80.SalesReportPage) {
+      return _isjy0y80.SalesReportPage.fromJson(data) as T;
+    }
     if (t == _iz4ubkvd.CartLineInput) {
       return _iz4ubkvd.CartLineInput.fromJson(data) as T;
     }
@@ -1227,6 +1243,13 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_i8ctgxfn.Product?>()) {
       return (data != null ? _i8ctgxfn.Product.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ih9kzjpt.ReportError?>()) {
+      return (data != null ? _ih9kzjpt.ReportError.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_isjy0y80.SalesReportPage?>()) {
+      return (data != null ? _isjy0y80.SalesReportPage.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_iz4ubkvd.CartLineInput?>()) {
       return (data != null ? _iz4ubkvd.CartLineInput.fromJson(data) : null)
@@ -1370,6 +1393,8 @@ class Protocol extends _is.DatabaseSerializationManager
       _iu35fd1a.Membership => 'Membership',
       _iur1rrwm.MembershipRole => 'MembershipRole',
       _i8ctgxfn.Product => 'Product',
+      _ih9kzjpt.ReportError => 'ReportError',
+      _isjy0y80.SalesReportPage => 'SalesReportPage',
       _iz4ubkvd.CartLineInput => 'CartLineInput',
       _ijl1sx2l.SaleCommand => 'SaleCommand',
       _ifnqvt8d.SaleDetails => 'SaleDetails',
@@ -1433,6 +1458,10 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'MembershipRole';
       case _i8ctgxfn.Product():
         return 'Product';
+      case _ih9kzjpt.ReportError():
+        return 'ReportError';
+      case _isjy0y80.SalesReportPage():
+        return 'SalesReportPage';
       case _iz4ubkvd.CartLineInput():
         return 'CartLineInput';
       case _ijl1sx2l.SaleCommand():
@@ -1542,6 +1571,12 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'Product') {
       return deserialize<_i8ctgxfn.Product>(data['data']);
+    }
+    if (dataClassName == 'ReportError') {
+      return deserialize<_ih9kzjpt.ReportError>(data['data']);
+    }
+    if (dataClassName == 'SalesReportPage') {
+      return deserialize<_isjy0y80.SalesReportPage>(data['data']);
     }
     if (dataClassName == 'CartLineInput') {
       return deserialize<_iz4ubkvd.CartLineInput>(data['data']);

@@ -28,6 +28,8 @@ import 'dashboard/dashboard_summary.dart' as _i3wz8gxu;
 import 'dashboard/low_stock_product.dart' as _ieenwgit;
 import 'greetings/greeting.dart' as _izw8z7ou;
 import 'membership_role.dart' as _iur1rrwm;
+import 'reports/report_error.dart' as _ih9kzjpt;
+import 'reports/sales_report_page.dart' as _isjy0y80;
 import 'sales/cart_line_input.dart' as _iz4ubkvd;
 import 'sales/sale_command.dart' as _ijl1sx2l;
 import 'sales/sale_details.dart' as _ifnqvt8d;
@@ -57,6 +59,8 @@ export 'dashboard/dashboard_summary.dart';
 export 'dashboard/low_stock_product.dart';
 export 'greetings/greeting.dart';
 export 'membership_role.dart';
+export 'reports/report_error.dart';
+export 'reports/sales_report_page.dart';
 export 'sales/cart_line_input.dart';
 export 'sales/sale_command.dart';
 export 'sales/sale_details.dart';
@@ -101,6 +105,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ieenwgit.LowStockProduct>,
           _isc.getType<_izw8z7ou.Greeting>,
           _isc.getType<_iur1rrwm.MembershipRole>,
+          _isc.getType<_ih9kzjpt.ReportError>,
+          _isc.getType<_isjy0y80.SalesReportPage>,
           _isc.getType<_iz4ubkvd.CartLineInput>,
           _isc.getType<_ijl1sx2l.SaleCommand>,
           _isc.getType<_ifnqvt8d.SaleDetails>,
@@ -130,6 +136,8 @@ class Protocol extends _isc.SerializationManager
           _isc.getType<_ieenwgit.LowStockProduct?>,
           _isc.getType<_izw8z7ou.Greeting?>,
           _isc.getType<_iur1rrwm.MembershipRole?>,
+          _isc.getType<_ih9kzjpt.ReportError?>,
+          _isc.getType<_isjy0y80.SalesReportPage?>,
           _isc.getType<_iz4ubkvd.CartLineInput?>,
           _isc.getType<_ijl1sx2l.SaleCommand?>,
           _isc.getType<_ifnqvt8d.SaleDetails?>,
@@ -172,6 +180,8 @@ class Protocol extends _isc.SerializationManager
           'LowStockProduct',
           'Greeting',
           'MembershipRole',
+          'ReportError',
+          'SalesReportPage',
           'CartLineInput',
           'SaleCommand',
           'SaleDetails',
@@ -251,6 +261,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _iur1rrwm.MembershipRole) {
       return _iur1rrwm.MembershipRole.fromJson(data) as T;
+    }
+    if (t == _ih9kzjpt.ReportError) {
+      return _ih9kzjpt.ReportError.fromJson(data) as T;
+    }
+    if (t == _isjy0y80.SalesReportPage) {
+      return _isjy0y80.SalesReportPage.fromJson(data) as T;
     }
     if (t == _iz4ubkvd.CartLineInput) {
       return _iz4ubkvd.CartLineInput.fromJson(data) as T;
@@ -344,6 +360,13 @@ class Protocol extends _isc.SerializationManager
     }
     if (t == _isc.getType<_iur1rrwm.MembershipRole?>()) {
       return (data != null ? _iur1rrwm.MembershipRole.fromJson(data) : null)
+          as T;
+    }
+    if (t == _isc.getType<_ih9kzjpt.ReportError?>()) {
+      return (data != null ? _ih9kzjpt.ReportError.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_isjy0y80.SalesReportPage?>()) {
+      return (data != null ? _isjy0y80.SalesReportPage.fromJson(data) : null)
           as T;
     }
     if (t == _isc.getType<_iz4ubkvd.CartLineInput?>()) {
@@ -473,6 +496,8 @@ class Protocol extends _isc.SerializationManager
       _ieenwgit.LowStockProduct => 'LowStockProduct',
       _izw8z7ou.Greeting => 'Greeting',
       _iur1rrwm.MembershipRole => 'MembershipRole',
+      _ih9kzjpt.ReportError => 'ReportError',
+      _isjy0y80.SalesReportPage => 'SalesReportPage',
       _iz4ubkvd.CartLineInput => 'CartLineInput',
       _ijl1sx2l.SaleCommand => 'SaleCommand',
       _ifnqvt8d.SaleDetails => 'SaleDetails',
@@ -528,6 +553,10 @@ class Protocol extends _isc.SerializationManager
         return 'Greeting';
       case _iur1rrwm.MembershipRole():
         return 'MembershipRole';
+      case _ih9kzjpt.ReportError():
+        return 'ReportError';
+      case _isjy0y80.SalesReportPage():
+        return 'SalesReportPage';
       case _iz4ubkvd.CartLineInput():
         return 'CartLineInput';
       case _ijl1sx2l.SaleCommand():
@@ -619,6 +648,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'MembershipRole') {
       return deserialize<_iur1rrwm.MembershipRole>(data['data']);
+    }
+    if (dataClassName == 'ReportError') {
+      return deserialize<_ih9kzjpt.ReportError>(data['data']);
+    }
+    if (dataClassName == 'SalesReportPage') {
+      return deserialize<_isjy0y80.SalesReportPage>(data['data']);
     }
     if (dataClassName == 'CartLineInput') {
       return deserialize<_iz4ubkvd.CartLineInput>(data['data']);

@@ -31,6 +31,8 @@ import 'package:stockroom_server/src/generated/dashboard/dashboard_summary.dart'
     as _iis06ukl;
 import 'package:stockroom_server/src/generated/greetings/greeting.dart'
     as _ijcqfjq8;
+import 'package:stockroom_server/src/generated/reports/sales_report_page.dart'
+    as _ijo8a34w;
 import 'package:stockroom_server/src/generated/sales/sale_command.dart'
     as _ichtlpzc;
 import 'package:stockroom_server/src/generated/sales/sale_details.dart'
@@ -194,6 +196,8 @@ class TestEndpoints {
 
   late final _GreetingEndpoint greeting;
 
+  late final _ReportEndpoint report;
+
   late final _SaleEndpoint sale;
 
   late final _SessionEndpoint session;
@@ -225,6 +229,10 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     greeting = _GreetingEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    report = _ReportEndpoint(
       endpoints,
       serializationManager,
     );
@@ -950,6 +958,93 @@ class _GreetingEndpoint {
                   _localCallContext.arguments,
                 )
                 as _ida.Future<_ijcqfjq8.Greeting>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _ReportEndpoint {
+  _ReportEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _is.EndpointDispatch _endpointDispatch;
+
+  final _is.SerializationManager _serializationManager;
+
+  _ida.Future<_ijo8a34w.SalesReportPage> sales(
+    _ist.TestSessionBuilder sessionBuilder,
+    String localStartDate,
+    String localEndDate, {
+    required int offset,
+    required int limit,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'report',
+            method: 'sales',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'report',
+          methodName: 'sales',
+          parameters: _ist.testObjectToJson({
+            'localStartDate': localStartDate,
+            'localEndDate': localEndDate,
+            'offset': offset,
+            'limit': limit,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<_ijo8a34w.SalesReportPage>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _ida.Future<String> exportSales(
+    _ist.TestSessionBuilder sessionBuilder,
+    String localStartDate,
+    String localEndDate, {
+    required int maxRows,
+  }) async {
+    return _ist.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _ist.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'report',
+            method: 'exportSales',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'report',
+          methodName: 'exportSales',
+          parameters: _ist.testObjectToJson({
+            'localStartDate': localStartDate,
+            'localEndDate': localEndDate,
+            'maxRows': maxRows,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _ida.Future<String>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

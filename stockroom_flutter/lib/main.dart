@@ -1,6 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'client.dart';
+import 'features/reports/reports_repository.dart';
 import 'features/dashboard/dashboard_repository.dart';
 import 'features/sales/sales_repository.dart';
 import 'features/sales/cart_view_model.dart';
@@ -23,6 +24,7 @@ Future<void> main() async {
   runApp(
     StockroomApp(
       repository: ServerpodAuthRepository(client),
+      reports: ReportsRepository(client.report),
       dashboard: DashboardRepository(client.dashboard),
       sales: SalesRepository(client.sale, createPendingStore(client.host)),
       inventory: InventoryRepository(
@@ -38,12 +40,14 @@ class StockroomApp extends StatefulWidget {
   final AuthRepository repository;
   final ProductRepository products;
   final InventoryRepository inventory;
+  final ReportsRepository reports;
   final DashboardRepository dashboard;
   final SalesRepository sales;
   const StockroomApp({
     super.key,
     required this.products,
     required this.inventory,
+    required this.reports,
     required this.dashboard,
     required this.sales,
     required this.repository,
@@ -67,6 +71,7 @@ class _StockroomAppState extends State<StockroomApp>
       widget.inventory,
       widget.sales,
       widget.dashboard,
+      widget.reports,
     );
     auth.initialize();
   }
@@ -111,6 +116,7 @@ class _Router extends RouterDelegate<String>
   final AuthViewModel auth;
   final ProductRepository products;
   final InventoryRepository inventory;
+  final ReportsRepository reports;
   final DashboardRepository dashboard;
   final SalesRepository sales;
   _Router(
@@ -119,6 +125,7 @@ class _Router extends RouterDelegate<String>
     this.inventory,
     this.sales,
     this.dashboard,
+    this.reports,
   ) {
     auth.addListener(_sync);
   }
@@ -189,6 +196,7 @@ class _Router extends RouterDelegate<String>
             products: products,
             inventory: inventory,
             dashboard: dashboard,
+            reports: reports,
             cart: cart!,
             signOut: auth.signOut,
           ),

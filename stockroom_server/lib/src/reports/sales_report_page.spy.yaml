@@ -1,0 +1,6 @@
+class: SalesReportPage
+fields:
+  items: List<SaleSummary>
+  saleCount: int
+  revenueMinor: String
+  averageMinor: String

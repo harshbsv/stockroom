@@ -1,0 +1,4 @@
+exception: ReportError
+fields:
+  code: String
+  message: String

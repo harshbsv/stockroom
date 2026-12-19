@@ -12,6 +12,7 @@ import 'package:stockroom/main.dart';
 import 'package:stockroom_client/stockroom_client.dart'
     show DashboardError, AccessDenied;
 import 'fake_dashboard.dart';
+import 'fake_reports.dart';
 import 'fake_inventory.dart';
 import 'fake_products.dart';
 import 'fake_sales.dart';
@@ -112,6 +113,7 @@ void main() {
     await t.pumpWidget(
       StockroomApp(
         repository: auth,
+        reports: fakeReports(),
         dashboard: fakeDashboard(api),
         inventory: fakeInventory(),
         products: FakeProducts()..stock = 5,

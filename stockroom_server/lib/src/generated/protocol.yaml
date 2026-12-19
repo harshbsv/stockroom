@@ -23,6 +23,9 @@ dashboard:
   - summary:
 greeting:
   - hello:
+report:
+  - sales:
+  - exportSales:
 sale:
   - create:
   - get:

@@ -34,6 +34,7 @@ import '../auth/jwt_refresh_endpoint.dart' as _inwq3ztq;
 import '../catalog/product_endpoint.dart' as _i1mmzh3f;
 import '../dashboard/dashboard_endpoint.dart' as _izwoh05q;
 import '../greetings/greeting_endpoint.dart' as _il624ik7;
+import '../reports/report_endpoint.dart' as _iqte9uvc;
 import '../sales/sale_endpoint.dart' as _ix66b8hl;
 import '../session/session_endpoint.dart' as _i1tblwjg;
 import '../stock/stock_endpoint.dart' as _ioi2vf5d;
@@ -79,6 +80,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'report': _iqte9uvc.ReportEndpoint()
+        ..initialize(
+          server,
+          'report',
           null,
         ),
       'sale': _ix66b8hl.SaleEndpoint()
@@ -568,6 +575,80 @@ class Endpoints extends _is.EndpointDispatch {
                   (endpoints['greeting'] as _il624ik7.GreetingEndpoint).hello(
                     session,
                     params['name'],
+                  ),
+        ),
+      },
+    );
+    connectors['report'] = _is.EndpointConnector(
+      name: 'report',
+      endpoint: endpoints['report']!,
+      methodConnectors: {
+        'sales': _is.MethodConnector(
+          name: 'sales',
+          params: {
+            'localStartDate': _is.ParameterDescription(
+              name: 'localStartDate',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'localEndDate': _is.ParameterDescription(
+              name: 'localEndDate',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'offset': _is.ParameterDescription(
+              name: 'offset',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+            'limit': _is.ParameterDescription(
+              name: 'limit',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['report'] as _iqte9uvc.ReportEndpoint).sales(
+                    session,
+                    params['localStartDate'],
+                    params['localEndDate'],
+                    offset: params['offset'],
+                    limit: params['limit'],
+                  ),
+        ),
+        'exportSales': _is.MethodConnector(
+          name: 'exportSales',
+          params: {
+            'localStartDate': _is.ParameterDescription(
+              name: 'localStartDate',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'localEndDate': _is.ParameterDescription(
+              name: 'localEndDate',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'maxRows': _is.ParameterDescription(
+              name: 'maxRows',
+              type: _is.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _is.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['report'] as _iqte9uvc.ReportEndpoint).exportSales(
+                    session,
+                    params['localStartDate'],
+                    params['localEndDate'],
+                    maxRows: params['maxRows'],
                   ),
         ),
       },
