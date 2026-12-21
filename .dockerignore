@@ -9,3 +9,4 @@ stockroom_server/config/passwords.yaml
 !stockroom_server/migrations/**
 !stockroom_server/web/**
 stockroom_server/web/app/
+stockroom_server/config/*.local.yaml

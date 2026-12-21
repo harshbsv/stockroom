@@ -249,7 +249,7 @@ profiles, database directories and build outputs outside Git.
 
 Keep secret values outside Git. Document local setup and example environment/config without real values. Local auth must use the official module; review which provider provides a working development sign-in path. Use test/debug-only local verification/provisioning. Never expose a hard-coded sign-in bypass publicly. If SMTP is needed, use local development mail testing or a documented manually provisioned flow; do not purchase a service.
 
-## Deployment to a Linux host (later milestone)
+## Private deployment prerequisites
 
 Before deployment, confirm host networking, available RAM/disk, Docker/Compose availability, and whether PostgreSQL 16+ is already running. Use private network or SSH tunnel to access the dev service. Do not mix production/test and development databases. Use dedicated DB user, database and persistent volume. Match installed Serverpod configuration format for external PostgreSQL; disable embedded dataPath when connecting to a managed instance if the current configuration docs call for it. Bind database privately, no direct internet port exposure. Back up and test restore before relying on persistent storage.
 

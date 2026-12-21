@@ -28,3 +28,23 @@ logs/
 build/
 coverage/
 .serverpod/
+
+# Local service overrides, private keys and database artifacts
+*.local.yaml
+*.local.yml
+*.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.dump
+pgdata/
+.DS_Store
+Thumbs.db

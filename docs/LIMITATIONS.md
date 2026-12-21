@@ -14,7 +14,7 @@ Stockroom v0.1.0 is a feature-frozen independent portfolio project using fiction
 ## Hosting and operations limits
 
 - No public deployment or real TLS cookie delivery was performed.
-- [GitHub Actions run 4](https://github.com/harshbsv/stockroom/actions/runs/50842672805/job/156918673550) passed for public source commit `04681db`. It checked locked dependencies, generation and tree consistency, formatting, Dart analysis and fresh server tests. The successful Flutter shell step included analysis, tests and a release Web build. Test counts here are local only.
+- GitHub Actions run 4 (job `156918673550`) passed for public source commit `04681db`. It checked locked dependencies, generation and tree consistency, formatting, Dart analysis and fresh server tests. The successful Flutter shell step included analysis, tests and a release Web build. Test counts here are local only.
 - Docker image build and deployment are unverified.
 - Full-host recovery including secrets and authentication against a restored database remains a manual rehearsal.
 - Production auth route filtering/rate limits, proxy isolation, log redaction, secret management, and first-operator bootstrap remain hosting gates.

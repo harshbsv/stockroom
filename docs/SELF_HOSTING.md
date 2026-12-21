@@ -29,7 +29,7 @@ disk plus encrypted backup capacity. These are estimates. The local build
 used 19 MiB for the server bundle, 42 MiB for Web and 48 MiB for the tiny
 development cluster. Budget for WAL, logs, a second release, a restore copy
 and growth. Check df -h, free -h, uptime and thermal behavior under load.
-Confirm AC power, suspend settings, network recovery and remote console
+Confirm power availability, suspend settings, network recovery and remote console
 access. A reboot can require physical disk unlock before systemd starts.
 No unattended boot, availability or capacity guarantee has been tested.
 

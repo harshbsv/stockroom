@@ -122,7 +122,7 @@ dart format --output=none --set-exit-if-changed .
   --dart-define=SERVER_URL=http://localhost:8080/)
 ```
 
-The M4.1 recorded final combined run passed 59 server tests and 77 Flutter tests (136 total), along with analysis, formatting, release Web build, AOT server build, isolated browser checks, and a PostgreSQL backup/restore rehearsal. [GitHub Actions run 4](https://github.com/harshbsv/stockroom/actions/runs/50842672805/job/156918673550) passed for public source commit `04681db`. It checked locked dependencies, generation and tree consistency, formatting, Dart analysis and fresh server tests. The successful Flutter shell step included analysis, tests and a release Web build. Test counts here are local only. Consult [the full release-readiness report](docs/RELEASE_READINESS.md) before repeating integration checks; they use a disposable database and some runs write synthetic records.
+The M4.1 recorded final combined run passed 59 server tests and 77 Flutter tests (136 total), along with analysis, formatting, release Web build, AOT server build, isolated browser checks, and a PostgreSQL backup/restore rehearsal. GitHub Actions run 4 (job `156918673550`) passed for public source commit `04681db`. It checked locked dependencies, generation and tree consistency, formatting, Dart analysis and fresh server tests. The successful Flutter shell step included analysis, tests and a release Web build. Test counts here are local only. Consult [the full release-readiness report](docs/RELEASE_READINESS.md) before repeating integration checks; they use a disposable database and some runs write synthetic records.
 
 ## Self-hosting references
 

@@ -62,3 +62,15 @@ SDK Roboto Regular lacks U+2192. An older capture renders the arrow,
 consistent with environment-dependent fallback. The exact failed font
 request was not isolated. Plain “to” renders in both viewport sizes with
 external access disabled. No new fonts were needed.
+
+## Privacy checks before each release
+
+- Review the candidate file list, staged diff and commit identity. Check names,
+  paths, hostnames, network addresses and links in source and documentation.
+- Use reserved examples for deployment settings. Keep runtime overrides,
+  credentials, database files, backups and browser profiles outside Git.
+- Inspect screenshot pixels and metadata for account details, desktop UI and
+  private data. Use fictional records and preserve required license notices.
+- Check relative links, ignored files and build context exclusions. Review
+  public history separately because editing the current tree leaves old
+  revisions and commit metadata accessible.
