@@ -202,8 +202,8 @@ Reviewed the following boundaries against source and tests.
   is computed on demand. Tiny trend bars can be subpixel. No production load
   benchmark, device testing, independent penetration test or uptime guarantee.
 - No feature expansion. Payments, tax, refunds, profit and PDF remain out
-  of scope. The Settings placeholder and scaffold package version 1.0.0+1
-  are not release claims. Align version metadata before tagging v0.1.0.
+  of scope. The Settings placeholder is not a release claim. The M4.2
+  follow-up below records the package version alignment.
 - **Local QA** has no remaining confirmed business regression. Review and
   commit the diff. Remote CI, public history disposition, licensing, release
   version and publication approval remain outstanding.
@@ -214,3 +214,23 @@ Reviewed the following boundaries against source and tests.
   resolve the uninstalled PostgreSQL service and target path. Syntax passed
   with a temporary dependency stub and the compiled bundle. Caddy was not
   installed or validated. No system service, firewall or public port changed.
+
+## M4.2 follow-up · 21 December 2026
+
+The owner reports M4.1 is complete and committed. Its final local verification
+results above remain the evidence baseline; the M4.1 section's repository
+status line records the state at the time of that review.
+
+For v0.1.0 preparation, the Flutter package version was aligned to `0.1.0+1`.
+A release Web build was rerun after that metadata change with Flutter 3.50.3,
+Dart 3.14.3, `--no-pub`, and local Web resources; it completed successfully.
+The browser captures indexed in [SCREENSHOTS.md](SCREENSHOTS.md) include the
+M4.1 isolated release-mode run and earlier walkthrough captures explicitly
+marked in the index. No new database or application verification was claimed
+for M4.2.
+
+M4.2 added portfolio/release documentation and sanitized screenshot copies.
+No tag, push, deployment, or GitHub release publication occurred. License
+selection, public visibility, handling of credential-like values in earlier
+Git history, and publication approval remain owner decisions. Remote CI is
+still unrun.

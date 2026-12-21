@@ -96,3 +96,132 @@ Return safe typed domain errors from endpoints using the selected Serverpod seri
 ## Deployment topology
 
 Development: generated Serverpod 4.x local database and Flutter web app, no Docker required initially. Test on isolated disposable database. Self-hosted deployment: separate Postgres 16+ instance (container or host service), private interface, persistent volume, scoped credentials and backups. Serve built web app and API on a planned compatible origin through a reverse proxy; verify CORS, cookie/auth behavior and HTTPS before exposure. Use a private VPN or LAN for first demo. No port-forwarding of DB/Redis, no public demo credentials, no public management endpoints. No public deployment until user approves scope and verifies security.
+
+## Implemented architecture diagrams (v0.1)
+
+These diagrams reflect the current endpoint, service, and ViewModel structure. They describe the implemented Web application; native builds are optional and were not release-verified.
+
+### Full stack
+
+```mermaid
+flowchart LR
+  subgraph Flutter[Flutter Web]
+    View[Feature views]
+    VM[Feature ViewModels]
+    Repo[Repositories]
+    Gen[Generated Serverpod client]
+    View <--> VM
+    VM <--> Repo
+    Repo <--> Gen
+  end
+  subgraph Server[Serverpod server]
+    Endpoints[Authenticated endpoints]
+    Auth[Authorization resolver]
+    Services[Catalog · stock · sales · dashboard · reports]
+    Endpoints --> Auth
+    Auth --> Services
+  end
+  Gen <-->|typed RPC + cookie session| Endpoints
+  Services <--> DB[(PostgreSQL)]
+```
+
+### Flutter MVVM request and state flow
+
+```mermaid
+sequenceDiagram
+  actor User
+  participant View as Feature view
+  participant VM as ChangeNotifier ViewModel
+  participant Repo as Repository
+  participant Client as Generated client
+  participant Server as Endpoint + service
+  participant DB as PostgreSQL
+  User->>View: interaction
+  View->>VM: command / query
+  VM->>VM: set loading or pending state
+  VM-->>View: notifyListeners()
+  View->>View: ListenableBuilder renders state
+  VM->>Repo: typed operation
+  Repo->>Client: generated endpoint call
+  Client->>Server: authenticated RPC
+  Server->>DB: scoped query / transaction
+  DB-->>Server: result
+  Server-->>Client: typed result or domain error
+  Client-->>Repo: response
+  Repo-->>VM: app outcome
+  VM->>VM: replace state snapshot
+  VM-->>View: notifyListeners()
+```
+
+### PostgreSQL business entities
+
+```mermaid
+erDiagram
+  WORKSPACE ||--o{ MEMBERSHIP : has
+  WORKSPACE ||--o{ PRODUCT : owns
+  WORKSPACE ||--o{ SALE : records
+  WORKSPACE ||--o{ SALE_LINE : scopes
+  WORKSPACE ||--o{ STOCK_MOVEMENT : scopes
+  MEMBERSHIP ||--o{ SALE : creates
+  MEMBERSHIP ||--o{ STOCK_MOVEMENT : performs
+  SALE ||--|{ SALE_LINE : contains
+  SALE ||--o{ STOCK_MOVEMENT : causes
+  PRODUCT ||--o{ SALE_LINE : snapshots
+  PRODUCT ||--o{ STOCK_MOVEMENT : tracks
+  WORKSPACE { int id PK }
+  MEMBERSHIP { int id PK; int workspaceId FK; uuid authUserId; string role; boolean active }
+  PRODUCT { int id PK; int workspaceId FK; string sku; int sellingPriceMinor; int unitCostMinor; int onHand }
+  SALE { int id PK; int workspaceId FK; int createdByMembershipId FK; uuid requestId; string requestFingerprint; int totalMinor }
+  SALE_LINE { int id PK; int workspaceId FK; int saleId FK; int productId FK; int quantity; int unitPriceMinor; int lineTotalMinor }
+  STOCK_MOVEMENT { int id PK; int workspaceId FK; int productId FK; int actorMembershipId FK; int saleId FK; int quantityDelta; int quantityBefore; int quantityAfter }
+```
+
+Composite workspace foreign keys and supplemental checks further constrain cross-workspace relationships and ledger consistency. Serverpod's AuthUser is referenced by membership UUID; it is outside the business ER diagram.
+
+### Atomic sale transaction
+
+```mermaid
+flowchart TD
+  A[Receive authenticated SaleCommand] --> B[Resolve active membership and role]
+  B --> C[Validate request ID lines ranges and normalized intent]
+  C --> D[Begin PostgreSQL transaction]
+  D --> E[Find exact prior request under workspace key]
+  E -->|same fingerprint| R[Return original sale]
+  E -->|different fingerprint| X[Conflict]
+  E -->|new request| F[Lock products in stable ID order]
+  F --> G[Check workspace active state expected prices and stock]
+  G -->|any failure| X
+  G -->|all valid| H[Insert sale header and snapshot lines]
+  H --> I[Update each product balance]
+  I --> J[Insert matching sale movement per product]
+  J --> K[Deferred database completeness and scope checks]
+  K --> L[Commit all writes]
+  L --> M[Return receipt details]
+```
+
+Any validation or write failure aborts the transaction, so sale totals, lines, balances, and movements cannot be partially committed.
+
+### Idempotent request recovery
+
+```mermaid
+sequenceDiagram
+  actor Staff
+  participant UI as Cart ViewModel
+  participant API as Sale service
+  participant DB as PostgreSQL
+  Staff->>UI: Confirm reviewed cart
+  UI->>UI: Freeze intent + request UUID
+  UI->>API: Submit UUID and normalized lines
+  API->>DB: Transaction; unique workspace + UUID
+  DB-->>API: Commit sale, lines, balances, movements
+  API--xUI: Success response lost
+  UI->>UI: Keep original pending intent and UUID
+  Staff->>UI: Retry unchanged
+  UI->>API: Same UUID and intent
+  API->>DB: Compare fingerprint / load committed result
+  DB-->>API: Existing matching sale
+  API-->>UI: Original receipt result
+  UI->>Staff: Show one completed sale
+```
+
+For a duplicate-key race where transactions lock disjoint products, the losing transaction rolls back before a fresh transaction reads the winner. Reusing a request ID with changed intent returns a conflict. Web pending intent is same-tab `sessionStorage`; native pending intent exists only in process memory.
