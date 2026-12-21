@@ -14,7 +14,7 @@ Use the isolated local development setup from [SETUP.md](SETUP.md), a fresh brow
 
 ## Recording setup
 
-1. Start from a fresh disposable checkout following [SETUP.md](SETUP.md), complete migrations and all three supplemental SQL scripts, provision random manager/staff passwords, and seed the fictional products.
+1. Start from a fresh disposable checkout following [SETUP.md](SETUP.md), complete migrations and all three supplemental SQL scripts, provision random manager/staff passwords, and seed the fictional products and run the optional portfolio week. Use Bamboo spatula, receive 12 and sell one. Prepare separate manager and staff browser profiles off camera.
 2. Keep the browser and API local. Do not use a production database or a shared demo account. Create only a few synthetic movements/sales for the recording.
 3. Use OBS Studio or the desktop recorder available on the host. Record a 1440 × 900 browser window at 30 fps; use a 360 × 850 browser device viewport for the mobile scene. Capture system audio only if narration is intended.
 4. Hide desktop notifications and unrelated windows. Use captions above if narration is not desired. Do not display the credential setup JSON, cookies, network headers, server logs, or browser profile path.

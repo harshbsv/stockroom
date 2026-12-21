@@ -52,7 +52,7 @@ class _StockFormState extends State<StockForm> {
                   ),
                   if (confirmed) ...[
                     Text(
-                      'Movement #${model.result!.id}  ·  ${model.result!.quantityBefore} → ${model.result!.quantityAfter} units',
+                      'Movement #${model.result!.id}  ·  ${model.result!.quantityBefore} to ${model.result!.quantityAfter} units',
                     ),
                     if (p != null)
                       Text(
@@ -110,7 +110,7 @@ class _StockFormState extends State<StockForm> {
                           borderRadius: Design.control,
                         ),
                         child: Text(
-                          'Preview: ${p!.onHand} → $after units',
+                          'Preview: ${p!.onHand} to $after units',
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ),

@@ -118,8 +118,8 @@ flowchart LR
     Endpoints[Authenticated endpoints]
     Auth[Authorization resolver]
     Services[Catalog · stock · sales · dashboard · reports]
-    Endpoints --> Auth
-    Auth --> Services
+    Endpoints --> Services
+    Services --> Auth
   end
   Gen <-->|typed RPC + cookie session| Endpoints
   Services <--> DB[(PostgreSQL)]
@@ -165,15 +165,54 @@ erDiagram
   MEMBERSHIP ||--o{ SALE : creates
   MEMBERSHIP ||--o{ STOCK_MOVEMENT : performs
   SALE ||--|{ SALE_LINE : contains
-  SALE ||--o{ STOCK_MOVEMENT : causes
+  SALE o|--o{ STOCK_MOVEMENT : causes
   PRODUCT ||--o{ SALE_LINE : snapshots
   PRODUCT ||--o{ STOCK_MOVEMENT : tracks
-  WORKSPACE { int id PK }
-  MEMBERSHIP { int id PK; int workspaceId FK; uuid authUserId; string role; boolean active }
-  PRODUCT { int id PK; int workspaceId FK; string sku; int sellingPriceMinor; int unitCostMinor; int onHand }
-  SALE { int id PK; int workspaceId FK; int createdByMembershipId FK; uuid requestId; string requestFingerprint; int totalMinor }
-  SALE_LINE { int id PK; int workspaceId FK; int saleId FK; int productId FK; int quantity; int unitPriceMinor; int lineTotalMinor }
-  STOCK_MOVEMENT { int id PK; int workspaceId FK; int productId FK; int actorMembershipId FK; int saleId FK; int quantityDelta; int quantityBefore; int quantityAfter }
+  WORKSPACE {
+    int id PK
+  }
+  MEMBERSHIP {
+    int id PK
+    int workspaceId FK
+    uuid authUserId
+    string role
+    boolean active
+  }
+  PRODUCT {
+    int id PK
+    int workspaceId FK
+    string sku
+    int sellingPriceMinor
+    int unitCostMinor
+    int onHand
+  }
+  SALE {
+    int id PK
+    int workspaceId FK
+    int createdByMembershipId FK
+    uuid requestId
+    string requestFingerprint
+    int totalMinor
+  }
+  SALE_LINE {
+    int id PK
+    int workspaceId FK
+    int saleId FK
+    int productId FK
+    int quantity
+    int unitPriceMinor
+    int lineTotalMinor
+  }
+  STOCK_MOVEMENT {
+    int id PK
+    int workspaceId FK
+    int productId FK
+    int actorMembershipId FK
+    int saleId FK
+    int quantityDelta
+    int quantityBefore
+    int quantityAfter
+  }
 ```
 
 Composite workspace foreign keys and supplemental checks further constrain cross-workspace relationships and ledger consistency. Serverpod's AuthUser is referenced by membership UUID; it is outside the business ER diagram.
@@ -182,15 +221,17 @@ Composite workspace foreign keys and supplemental checks further constrain cross
 
 ```mermaid
 flowchart TD
-  A[Receive authenticated SaleCommand] --> B[Resolve active membership and role]
+  A[Authenticated command] --> D[Begin transaction] --> B[Resolve active membership and role]
   B --> C[Validate request ID lines ranges and normalized intent]
-  C --> D[Begin PostgreSQL transaction]
-  D --> E[Find exact prior request under workspace key]
+  C --> E[Find exact prior request under workspace key]
   E -->|same fingerprint| R[Return original sale]
   E -->|different fingerprint| X[Conflict]
   E -->|new request| F[Lock products in stable ID order]
-  F --> G[Check workspace active state expected prices and stock]
-  G -->|any failure| X
+  F --> T{Repeat replay check}
+  T -->|match| R
+  T -->|changed| X
+  T -->|new| G[Check workspace active state expected prices and stock]
+  G -->|any failure| Y[Rollback and return typed error]
   G -->|all valid| H[Insert sale header and snapshot lines]
   H --> I[Update each product balance]
   I --> J[Insert matching sale movement per product]
@@ -212,7 +253,7 @@ sequenceDiagram
   Staff->>UI: Confirm reviewed cart
   UI->>UI: Freeze intent + request UUID
   UI->>API: Submit UUID and normalized lines
-  API->>DB: Transaction; unique workspace + UUID
+  API->>DB: Transaction with unique workspace + UUID
   DB-->>API: Commit sale, lines, balances, movements
   API--xUI: Success response lost
   UI->>UI: Keep original pending intent and UUID

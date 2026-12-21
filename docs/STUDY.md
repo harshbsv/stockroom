@@ -115,3 +115,12 @@ A replacement HTTP transport needs a new Flutter repository adapter or
 a compatible RPC implementation. The generated Serverpod client requires
 its protocol, and the existing ViewModels can stay behind the repository
 boundary.
+
+## Presenting the release
+
+Show a client how one receipt explains a stock change and contributes to the
+weekly report. The [fixture and review](PUBLICATION.md) explain how the
+ledger reconciles and why deleted secrets persist in earlier commits.
+Distinguish repeatable CI checks from local browser and database rehearsals.
+Disclose fictional data, INR and IST, same-tab recovery, limited export size,
+and the absence of deployment, physical-device and load validation.

@@ -274,7 +274,7 @@ class _Movements extends StatelessWidget {
         fontWeight: FontWeight.bold,
       ),
     );
-    final balance = '${m.quantityBefore} → ${m.quantityAfter}';
+    final balance = '${m.quantityBefore} to ${m.quantityAfter}';
     return Padding(
       padding: const EdgeInsets.all(Design.lg),
       child: wide
@@ -343,7 +343,7 @@ class _Movements extends StatelessWidget {
                         'Product',
                         'Type',
                         'Change',
-                        'Before → After',
+                        'Before to After',
                         'Reason',
                         'Date',
                       ])

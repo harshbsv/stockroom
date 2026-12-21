@@ -230,7 +230,13 @@ marked in the index. No new database or application verification was claimed
 for M4.2.
 
 M4.2 added portfolio/release documentation and sanitized screenshot copies.
-No tag, push, deployment, or GitHub release publication occurred. License
-selection, public visibility, handling of credential-like values in earlier
-Git history, and publication approval remain owner decisions. Remote CI is
-still unrun.
+The owner subsequently pushed M4.2 to GitHub. The following section
+supersedes the historical publication and verification status above.
+
+## M4.2.1 publication update
+
+[GitHub Actions run 4](https://github.com/harshbsv/stockroom/actions/runs/50842672805/job/156918673550) passed for public source commit `04681db`. It checked locked dependencies, generation and tree consistency, formatting, Dart analysis and fresh server tests. The successful Flutter shell step included analysis, tests and a release Web build. Test counts here are local only. The preceding sections record earlier snapshots. Release and deployment remain pending.
+
+The owner confirmed the historical values were disposable development and
+test credentials and approved the [MIT License](../LICENSE). See the
+[final local verification and checklist](PUBLICATION.md).

@@ -14,7 +14,7 @@ Stockroom v0.1.0 is a feature-frozen independent portfolio project using fiction
 ## Hosting and operations limits
 
 - No public deployment or real TLS cookie delivery was performed.
-- Remote GitHub CI did not run; only workflow parsing/syntax and constituent local checks were recorded.
+- [GitHub Actions run 4](https://github.com/harshbsv/stockroom/actions/runs/50842672805/job/156918673550) passed for public source commit `04681db`. It checked locked dependencies, generation and tree consistency, formatting, Dart analysis and fresh server tests. The successful Flutter shell step included analysis, tests and a release Web build. Test counts here are local only.
 - Docker image build and deployment are unverified.
 - Full-host recovery including secrets and authentication against a restored database remains a manual rehearsal.
 - Production auth route filtering/rate limits, proxy isolation, log redaction, secret management, and first-operator bootstrap remain hosting gates.
@@ -23,6 +23,7 @@ Stockroom v0.1.0 is a feature-frozen independent portfolio project using fiction
 
 ## Evidence limits
 
-The reported 136 passing tests are local M4.1 results (59 server, 77 Flutter), not a remote CI result. The secret scan was heuristic and cannot prove the entire Git history or every encoding contains no sensitive material. The M4.1 report identified an earlier commit containing development/test values and did not rewrite history. Rotate any reused credentials before public exposure and decide whether history remediation is needed. Do not publish old logs, profiles, or database directories.
-
-See [RELEASE_READINESS.md](RELEASE_READINESS.md) and [SELF_HOSTING.md](SELF_HOSTING.md) for evidence and operator steps.
+M4.1 and M4.2.1 each recorded 59 server and 77 Flutter passes locally.
+Remote test counts were not verified. Historical credentials were confirmed
+disposable by the owner. See the [candidate review](PUBLICATION.md) for
+scan scope, shutdown diagnostics and remaining release checks.

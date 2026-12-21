@@ -46,7 +46,7 @@ The app adapts its navigation and content from a 360-pixel mobile viewport throu
 
 ## Verification
 
-The M4.1 local report records 59 Serverpod tests and 77 Flutter tests passing, plus clean Dart/Flutter analysis and format checks, a release Flutter Web build, a compiled AOT server run, Chrome role and lost-response recovery flows, and a PostgreSQL 16.13 backup/restore rehearsal. The run used an isolated disposable fixture and synthetic data. Remote CI was not run, and the evidence is not a security audit or production certification. See [release readiness](RELEASE_READINESS.md) and [test plan](TEST_PLAN.md).
+The M4.1 local report records 59 Serverpod tests and 77 Flutter tests passing, plus clean Dart/Flutter analysis and format checks, a release Flutter Web build, a compiled AOT server run, Chrome role and lost-response recovery flows, and a PostgreSQL 16.13 backup/restore rehearsal. The run used an isolated disposable fixture and synthetic data. The evidence is not a security audit or production certification. See [release readiness](RELEASE_READINESS.md) and [test plan](TEST_PLAN.md).
 
 ## Deployment readiness
 
@@ -54,8 +54,10 @@ The local release artifact and a staging-shaped external database rehearsal were
 
 ## Known limitations
 
-The demo assumes the `Asia/Kolkata` business time zone. Same-tab web recovery is not cross-tab or cross-device. Sales history uses offset pagination. There is no read-only operation-status endpoint. Physical devices, screen readers, remote CI, production-scale inventory valuation, real TLS cookie delivery, and the Docker image were not verified. Font requests failed in headless QA. Serverpod's schema comparison reports the known supplemental SQL objects as differences even though the rehearsal confirmed them in PostgreSQL. Full details are in [LIMITATIONS.md](LIMITATIONS.md).
+The demo assumes the `Asia/Kolkata` business time zone. Same-tab web recovery is not cross-tab or cross-device. Sales history uses offset pagination. There is no read-only operation-status endpoint. Physical devices, screen readers, production-scale inventory valuation, real TLS cookie delivery, and the Docker image were not verified. Font requests failed in headless QA. Serverpod's schema comparison reports the known supplemental SQL objects as differences even though the rehearsal confirmed them in PostgreSQL. Full details are in [LIMITATIONS.md](LIMITATIONS.md).
 
 ## Reusable portfolio summary
 
-> Built a responsive retail inventory and checkout application with Flutter, Serverpod, and PostgreSQL. The project combines role-scoped APIs, an append-only stock ledger, atomic server-priced sales, retry-safe request IDs, dashboard analytics, and CSV reporting. I verified the release Web app against an isolated PostgreSQL fixture with automated endpoint/UI tests and browser-driven lost-response recovery. It is an independent portfolio project using fictional data; public hosting and remote CI were not part of the verified release.
+> Built a responsive retail inventory and checkout application with Flutter, Serverpod, and PostgreSQL. The project combines role-scoped APIs, an append-only stock ledger, atomic server-priced sales, retry-safe request IDs, dashboard analytics, and CSV reporting. I verified the release Web app against an isolated PostgreSQL fixture with automated endpoint/UI tests and browser-driven lost-response recovery. It is an independent portfolio project using fictional data; public hosting was not part of the verified release.
+
+[Candidate verification and owner checklist](PUBLICATION.md)

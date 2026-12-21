@@ -1,30 +1,15 @@
-# Screenshot index
+# Stockroom v0.1.0 gallery
 
-All images show the original Stockroom Flutter application with fictional Cedar & Finch Supply data. No screenshot is a generated mockup.
+M4.2.1 · Chrome with only loopback networking · Flutter Web release build · Cedar & Finch Supply · 15–21 December 2026 IST. All captures use the same isolated [fixture](../scripts/demo.sql). The staff cart is an unsubmitted estimate. The manager reopened historical receipt #32 separately. The stock form is a preview.
 
-## M4.1 isolated release-mode browser run
-
-Captured from the release Web build in an isolated fictional workspace using Chrome. Desktop captures are 1440 × 900; mobile captures are 360 × 850.
-
-| View | Path |
-| --- | --- |
-| Manager dashboard · desktop · primary README visual | [manager-dashboard-desktop.png](screenshots/release-v0.1.0/manager-dashboard-desktop.png) |
-| Product catalog · desktop | [product-catalog-desktop.png](screenshots/release-v0.1.0/product-catalog-desktop.png) |
-| Inventory movement history · desktop | [inventory-history-desktop.png](screenshots/release-v0.1.0/inventory-history-desktop.png) |
-| Sales reporting · desktop | [sales-report-desktop.png](screenshots/release-v0.1.0/sales-report-desktop.png) |
-| Manager dashboard · mobile | [manager-dashboard-mobile.png](screenshots/release-v0.1.0/manager-dashboard-mobile.png) |
-| Sales screen after a completed sale · mobile | [mobile-sales-postsale.png](screenshots/release-v0.1.0/mobile-sales-postsale.png) |
-| Staff dashboard · desktop | [staff-dashboard-desktop.png](screenshots/release-v0.1.0/staff-dashboard-desktop.png) |
-
-## Earlier verified browser walkthroughs
-
-These files are retained captures from the earlier milestones, not new M4.1 captures. Their original source locations remain in the history folders.
-
-| View | Source | Release copy |
-| --- | --- | --- |
-| Stock receipt form | `docs/screenshots/m2.2/receipt.png` | [stock-receipt-form-walkthrough.png](screenshots/release-v0.1.0/stock-receipt-form-walkthrough.png) |
-| Stock adjustment form | `docs/screenshots/m2.2/adjustment.png` | [stock-adjustment-form-walkthrough.png](screenshots/release-v0.1.0/stock-adjustment-form-walkthrough.png) |
-| Completed sale receipt | `docs/screenshots/m2.4/receipt-1440.png` | [completed-sale-receipt-walkthrough.png](screenshots/release-v0.1.0/completed-sale-receipt-walkthrough.png) |
-| Populated mobile checkout | `docs/screenshots/m2.4/sales-360.png` | [mobile-checkout-walkthrough.png](screenshots/release-v0.1.0/mobile-checkout-walkthrough.png) |
-
-The multi-viewport M4.1 contact sheet is [here](screenshots/m4.1/contact-sheet.jpg). The older milestone screenshot sets are kept for history and responsive comparison.
+- [Checkout desktop](screenshots/release-v0.1.0/checkout-desktop.png) · 1440 × 900
+- [Checkout mobile](screenshots/release-v0.1.0/checkout-mobile.png) · 360 × 850
+- [Completed sale](screenshots/release-v0.1.0/completed-sale.png) · 1440 × 900
+- [Inventory history desktop](screenshots/release-v0.1.0/inventory-history-desktop.png) · 1440 × 900
+- [Inventory mobile](screenshots/release-v0.1.0/inventory-mobile.png) · 360 × 850
+- [Manager dashboard desktop](screenshots/release-v0.1.0/manager-dashboard-desktop.png) · 1440 × 900
+- [Manager dashboard mobile](screenshots/release-v0.1.0/manager-dashboard-mobile.png) · 360 × 850
+- [Product catalog desktop](screenshots/release-v0.1.0/product-catalog-desktop.png) · 1440 × 900
+- [Sales report desktop](screenshots/release-v0.1.0/sales-report-desktop.png) · 1440 × 900
+- [Staff dashboard desktop](screenshots/release-v0.1.0/staff-dashboard-desktop.png) · 1440 × 900
+- [Stock receipt](screenshots/release-v0.1.0/stock-receipt.png) · 1440 × 900

@@ -124,6 +124,24 @@ schema script checks the supplemental names and prints the business FKs
 and indexes for review. Never repair these objects away. See
 [readiness](RELEASE_READINESS.md) for the exact expected differences.
 
+## Optional portfolio week
+
+Use a separate fresh scratch clone following the steps above through check_seed.
+Keep the server isolated, with no other clients. From stockroom_server run twice.
+
+```bash
+psql -Xw -v expected="$PWD/.serverpod/development/pgdata" -f ../scripts/demo.sql
+```
+
+This historical test fixture requires the exact fresh 20-product seed with IDs
+1–20. It dates transactions relative to Kolkata today independently of catalog
+creation metadata. Repetition checks the same week without rolling dates forward.
+Use another fresh clone for a different week or for the empty-ledger smoke below.
+Serve the release build inside the same isolated environment with
+`python3 -m http.server 8181 --bind 127.0.0.1 --directory ../stockroom_flutter/build/web`
+and open http://localhost:8181 in an isolated browser. Use the private credentials
+described under Private demo accounts.
+
 ## Release browser verification
 
 Use only the fresh checkout above. Chrome and the Node server must run in
@@ -224,9 +242,8 @@ script with the workspace package configuration. No native builds were run.
 
 ## Git
 
-Use fresh original repo, initially private while in progress unless owner explicitly chooses public. Confirm generated project has a Git repository (some templates initialize one). Do not nest repositories. Review git status and .gitignore; ensure config/passwords.yaml, local data, build outputs, test artifacts and all real credentials are ignored. Do not remove generated ignores. Stage only reviewed files. Commit milestone by milestone; push only with owner approval, and choose license before public release.
-
-No repository was created by this planning kit; the owner creates stockroom in GitHub and connects the fresh generated project when ready.
+The source is public under the [MIT License](../LICENSE). Keep local secrets,
+profiles, database directories and build outputs outside Git.
 
 ## Local configuration and seed
 

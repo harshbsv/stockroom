@@ -204,7 +204,7 @@ void main() {
       await tap('Canvas tote');
       await t.enterText(find.byKey(const ValueKey('units')), '7');
       await t.pumpAndSettle();
-      expect(find.text('Preview: 0 → 7 units'), findsOneWidget);
+      expect(find.text('Preview: 0 to 7 units'), findsOneWidget);
       products.stock = 7;
       await tap('Receive stock');
       expect(find.textContaining('Current stock: 7'), findsOneWidget);

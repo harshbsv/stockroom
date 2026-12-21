@@ -16,20 +16,16 @@ Stockroom is an independent retail inventory portfolio project using a fictional
 
 ## Verification
 
-The local M4.1 final run recorded 59 server tests and 77 Flutter tests passing, plus clean analysis and format checks, release Web build, AOT server run, isolated Chrome workflows, and a PostgreSQL 16.13 backup/restore rehearsal. Remote CI was not run. Public deployment, Docker, physical devices, screen readers, and real HTTPS cookie delivery remain unverified. See [release readiness](RELEASE_READINESS.md) and [known limitations](LIMITATIONS.md).
+The local M4.1 final run recorded 59 server tests and 77 Flutter tests passing, plus clean analysis and format checks, release Web build, AOT server run, isolated Chrome workflows, and a PostgreSQL 16.13 backup/restore rehearsal. [GitHub Actions run 4](https://github.com/harshbsv/stockroom/actions/runs/50842672805/job/156918673550) passed for public source commit `04681db`. It checked locked dependencies, generation and tree consistency, formatting, Dart analysis and fresh server tests. The successful Flutter shell step included analysis, tests and a release Web build. Test counts here are local only. Public deployment, Docker, physical devices, screen readers, and real HTTPS cookie delivery remain unverified. See [release readiness](RELEASE_READINESS.md) and [known limitations](LIMITATIONS.md).
 
 ## Setup
 
 See [README](../README.md) and the [complete local setup](SETUP.md). Fresh databases require the generated Serverpod migrations followed by all three scripts in `stockroom_server/sql/`, in order. Provision random local credentials and the fictional development seed with the documented helper. No demo passwords are included.
 
-## License status
+## Portfolio walkthrough
 
-No license has been selected. The owner must choose before public source publication. Common options include MIT (permissive reuse with copyright/license notice conditions), Apache-2.0 (permissive terms with an express contributor patent grant), and GPL-3.0 (copyleft terms for conveying covered works). See [Choose a License: MIT](https://choosealicense.com/licenses/mit/), the [Apache Software Foundation license text](https://www.apache.org/licenses/LICENSE-2.0.html), and the [OSI GPL-3.0 text](https://opensource.org/license/GPL-3.0). This list is informational; no license file has been added. The owner should decide based on intended reuse and contribution terms.
+Explore [eleven desktop and mobile screenshots](SCREENSHOTS.md) from a fictional week with 32 sales across seven business days. The [demo script](DEMO_SCRIPT.md) follows one product through receipt, checkout and reporting.
 
-## Publication checklist
+## License
 
-- Confirm whether earlier Git history needs credential remediation; M4.1 found old development/test values in an earlier commit and did not rewrite history.
-- Select and add a license, or keep the repository private.
-- Review GitHub visibility and the final release diff.
-- Run GitHub CI after the owner enables or triggers it; do not treat local checks as remote CI.
-- Only then decide whether to tag or publish these notes.
+[MIT License](../LICENSE)
